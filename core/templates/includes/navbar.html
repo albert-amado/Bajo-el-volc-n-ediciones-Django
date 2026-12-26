@@ -2,7 +2,7 @@
 <nav class="navbar navbar-expand-lg navbar-light bev-navbar sticky-top">
   <!-- 1. Agregamos 'flex-lg-column' y 'align-items-center' para apilar y centrar en escritorio -->
   <div class="container-fluid bev-navbar-inner flex-lg-column align-items-center">
-    
+
     <!-- Marca de escritorio (Texto) -->
     <!-- 2. Cambiamos 'align-items-start' por 'align-items-center', agregamos 'w-100' y un margen inferior (mb-lg-2) -->
     <div class="d-none d-lg-flex flex-column align-items-center text-center w-100 mb-lg-2 bev-navbar-brand-text">
@@ -11,20 +11,13 @@
     </div>
 
     <!-- Logo para dispositivos móviles -->
-    <a class="navbar-brand d-lg-none" href="/">
+    <a class="navbar-brand d-lg-none" href="{% url 'home:index' %}">
       <img src="{% static 'assets/img/ui/logo.webp' %}" alt="Bajo el Volcán" class="bev-logo-mobile" />
     </a>
 
     <!-- Botón de menú responsive (Toggler) -->
-    <button
-      class="navbar-toggler ms-auto d-lg-none"
-      type="button"
-      data-bs-toggle="collapse"
-      data-bs-target="#navbarMenu"
-      aria-controls="navbarMenu"
-      aria-expanded="false"
-      aria-label="Abrir menú"
-    >
+    <button class="navbar-toggler ms-auto d-lg-none" type="button" data-bs-toggle="collapse"
+      data-bs-target="#navbarMenu" aria-controls="navbarMenu" aria-expanded="false" aria-label="Abrir menú">
       <span class="navbar-toggler-icon"></span>
     </button>
 
@@ -34,10 +27,10 @@
     <div class="collapse navbar-collapse w-100 justify-content-center" id="navbarMenu">
       <!-- 4. Cambiamos 'ms-lg-auto' por 'mx-auto' y 'justify-content-center' para que el <ul> quede en el centro -->
       <ul class="navbar-nav mx-auto align-items-lg-center justify-content-center gap-lg-1">
-        
+
         <!-- Inicio -->
         <li class="nav-item bev-nav-item">
-          <a class="nav-link" href="/">Inicio</a>
+          <a class="nav-link" href="{% url 'home:index' %}">Inicio</a>
         </li>
 
         <!-- Nosotros -->
@@ -47,24 +40,24 @@
 
         <!-- Contáctanos -->
         <li class="nav-item bev-nav-item">
-          <a class="nav-link" href="/contacto">CONTÁCTENOS</a>
+          <a class="nav-link" href="{% url 'contacto:contacto' %}">CONTÁCTENOS</a>
         </li>
 
         <!-- Noticias -->
         <li class="nav-item bev-nav-item">
-          <a class="nav-link" href="/noticias">Noticias</a>
+          <a class="nav-link" href="{% url 'noticias:lista' %}">Noticias</a>
         </li>
 
         <!-- Premio nacional de novela -->
         <li class="nav-item bev-nav-item">
-          <a class="nav-link" href="/doc/bases.pdf" target="_blank" rel="noopener noreferrer">
+          <a class="nav-link" href="{% static 'assets/doc/bases.pdf' %}" target="_blank" rel="noopener noreferrer">
             Premio nacional de novela
           </a>
         </li>
 
         <!-- Carrito de compras -->
         <li class="nav-item ms-lg-2 bev-nav-item">
-          <a class="nav-link bev-cart-btn position-relative" href="/carrito" aria-label="Carrito de compras">
+          <a class="nav-link bev-cart-btn position-relative" href="{% url 'carrito:ver' %}" aria-label="Carrito de compras">
             <i class="bi bi-bag fs-5"></i>
             <span class="bev-cart-badge" id="cartCount">0</span>
           </a>

@@ -17,12 +17,12 @@
     place-items: center;
     text-align: center;
     font-size: x-large;
-    font-family: var(--font-serif, Georgia, serif);
+    font-family: var(--font-heading);
 }
 
 .bev-hero-description {
     margin-bottom: 0;
-    font-family: var(--font-serif, Georgia, serif);
+    font-family: var(--font-heading);
     font-size: larger;
     font-weight: lighter;
 }
@@ -106,8 +106,6 @@
   transform: rotate(45deg);
 }
 
-<<<<<<< HEAD
-=======
 /* 2. PANTALLAS GIGANTES */
 @media (min-width: 2200px) {
   .bev-carousel-custom {
@@ -199,8 +197,6 @@
     width: calc(100% - 1rem);
   }
 }
-
->>>>>>> main
 .px-0 {
     padding-right: 0 !important;
     padding-left: 0 !important;

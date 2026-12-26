@@ -3,20 +3,11 @@
     padding: 1.2rem 0;
     backdrop-filter: blur(8px);
 }
-<<<<<<< HEAD
-
 .bev-navbar-inner {
   display: flex;
   align-items: center;
   position: relative;
 }
-=======
-  .bev-navbar-inner {
-    display: flex;
-    align-items: center;
-    position: relative;
-  }
->>>>>>> main
 
 .bev-navbar-brand-text {
   flex: 1;
@@ -24,18 +15,17 @@
 }
 
 .bev-brand-main {
-<<<<<<< HEAD
   font-family: var(--font-body);
-  font-size: clamp(1.1rem, 5vw, 1.55rem);
+  font-size: larger;
   font-weight: 800;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.48em;
   color: var(--text-primary);
   line-height: 1.1;
 }
 
 .bev-brand-sub {
-  font-size: clamp(0.7rem, 3vw, 1rem);
-  letter-spacing: clamp(0.15em, 2vw, 0.35em);
+  font-size: larger;
+  letter-spacing: 0.3rem;
   text-transform: uppercase;
   color: var(--pr-gray-1200);
   margin-top: -2px;
@@ -47,51 +37,6 @@
   object-fit: contain;
   filter: drop-shadow(0 0 6px var(--navbar-logo-glow));
   transition: opacity 0.2s ease;
-=======
-    font-family: var(--font-body);
-    font-size: larger;
-    font-weight: 800;
-    letter-spacing: 0.48em;
-    color: var(--text-primary);
-    line-height: 1.1;
-}
-
-  .bev-brand-sub {
-    font-size: larger;
-    letter-spacing: 0.3rem;
-    text-transform: uppercase;
-    color: var(--pr-gray-1200);
-    margin-top: -2px;
-}
-
-  .bev-logo-desktop {
-    width: 150px;
-    height: 150px;
-    object-fit: contain;
-    filter: drop-shadow(0 0 6px var(--navbar-logo-glow));
-    transition: opacity 0.2s ease;
-  }
-
-  .bev-logo-desktop:hover {
-    opacity: 0.9;
-  }
-
-  .bev-logo-mobile {
-    width: 100px;
-    height: 100px;
-    object-fit: contain;
-}
-
-  .bev-navbar .nav-link {
-    position: relative;
-    color: var(--navbar);
-    font-size: 1rem;
-    font-family: var(--font-family);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    padding: 0.6rem 0.9rem;
-    transition: color 0.2s ease, opacity 0.2s ease;
->>>>>>> main
 }
 
 .bev-logo-desktop:hover {
@@ -99,16 +44,16 @@
 }
 
 .bev-logo-mobile {
-  width: 95px;
-  height: 95px;
+  width: 100px;
+  height: 100px;
   object-fit: contain;
 }
 
 .bev-navbar .nav-link {
   position: relative;
-  color: var(--navbar);
+  color: var(--navbar-text);
   font-size: 1rem;
-  font-family: var(--font-heading);
+  font-family: var(--font-family);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   padding: 0.6rem 0.9rem;
@@ -134,7 +79,7 @@
   top: -6px;
   right: -10px;
   background-color: var(--pr-gray-1200);
-  color: var(--pr-w);
+  color: var(--pr-white);
   font-size: x-large;
   font-weight: 700;
   width: 23px;
@@ -144,6 +89,15 @@
   align-items: center;
   justify-content: center;
 }
+
+@media (max-width: 991px) {
+  .bev-navbar {
+    padding: 0.85rem 0;
+  }
+
+  .bev-navbar-inner {
+    gap: 0.5rem;
+  }
 
   .bev-logo-mobile {
     width: 52px;
@@ -180,3 +134,4 @@
   .bev-cart-btn {
     padding-left: 1.25rem;
   }
+}

@@ -1,7 +1,7 @@
 .bev-contact-form {
-  background-color: var(--pr-bg-card, transparent);
-  border: var(--pr-border-width, none);
-  border-radius: var(--pr-border-radius, 0);
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
   padding: 0;
 }
 
@@ -38,13 +38,14 @@
 }
 
 .bev-btn-submit {
+  background-color: var(--bg-surface-card);
   color: var(--text-primary);
-  border: none;
+  border: 1px solid var(--border-soft);
   padding: 0.8rem;
   border-radius: 8px;
   font-weight: bold;
   font-size: x-large;
-  transition: opacity 0.2s;
+  transition: opacity 0.2s, background-color 0.2s, border-color 0.2s;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -52,7 +53,10 @@
 }
 
 .bev-btn-submit:hover {
-  opacity: 0.85;
+  background-color: var(--bg-hover);
+  border-color: var(--text-primary);
+  color: var(--text-primary);
+  opacity: 0.9;
 }
 
 .bev-form-feedback {
@@ -94,8 +98,6 @@
   opacity: 0.75;
 }
 
-<<<<<<< HEAD
-=======
 @media (max-width: 575.98px) {
   .bev-contact-form {
     padding: 0;
@@ -131,4 +133,3 @@
     align-self: flex-start !important;
   }
 }
->>>>>>> main

@@ -29,7 +29,7 @@
 .bev-section-line {
     height: 4px;
     width: 255px;
-    background-color: var(--pr-test-red);
+    background-color: var(--pr-gray-1200);
     margin-top: 0.5rem;
     margin-bottom: 1.5rem;
     margin-left: 0;
@@ -113,12 +113,12 @@
 .bev-tech-row span {
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--pr-gray-700);
+    color: var(--text-primary);
     font-weight: 700;
     font-size: inherit;
 }
 .bev-tech-link {
-  color: var(--pr-gray-900);
+  color: var(--text-primary);
   font-weight: 600;
 }
 .bev-tech-row strong, .bev-tech-link {
@@ -139,7 +139,7 @@
     font-size: small;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--pr-text-primary);
+    color: var(--text-primary);
     font-weight: 900;
 }
 
@@ -193,7 +193,7 @@
     border-radius: 50%;
     object-fit: cover;
     object-position: top;
-    border: 3px solid var(--pr-gray-900);
+    border: 3px solid var(--text-primary);
     flex-shrink: 0;
 }
 
@@ -218,8 +218,8 @@
 }
 
 .bev-author-instagram:hover {
-  background: var(--pr-gray-900);
-  color: var(--pr-white);
+  background: var(--text-primary);
+  color: var(--bg-body);
 }
 
 .bev-author-name {
@@ -232,7 +232,7 @@
   font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: var(--pr-gray-700);
+  color: var(--text-body);
 }
 
 .bev-author-bio {
@@ -242,8 +242,6 @@
     font-weight: normal;
 }
 
-<<<<<<< HEAD
-=======
 @media (max-width: 991.98px) {
   .bev-book-detail-shell {
     grid-template-columns: 1fr;
@@ -320,4 +318,3 @@
     font-size: 1rem;
   }
 }
->>>>>>> main

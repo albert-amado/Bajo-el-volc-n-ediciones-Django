@@ -88,11 +88,11 @@
   letter-spacing: 1px;
 }
 
-.bev-cat-evento       { background-color: var(--pr-gray-400); color: var(--pr-gray-900); }
+.bev-cat-evento       { background-color: var(--pr-gray-400); color: var(--pr-black); }
 .bev-cat-lanzamiento  { background-color: var(--pr-gray-1500); color: var(--pr-white); }
-.bev-cat-convocatoria { background-color: var(--pr-gray-100); color: var(--pr-gray-900); }
-.bev-cat-entrevista   { background-color: var(--pr-gray-700); color: var(--pr-white); }
-.bev-cat-premio       { background-color: var(--pr-gray-200); color: var(--pr-gray-900); }
+.bev-cat-convocatoria { background-color: var(--pr-gray-100); color: var(--pr-black); }
+.bev-cat-entrevista   { background-color: var(--pr-black-1100); color: var(--pr-white); }
+.bev-cat-premio       { background-color: var(--pr-gray-200); color: var(--pr-black); }
 
 .bev-noticia-fecha {
   font-size: 0.78rem;
@@ -298,9 +298,6 @@
     background-color: var(--bg-body);
 }
 
-<<<<<<< HEAD
-=======
-
 /* === Responsive === */
 @media (max-width: 767px) {
   .bev-noticia-img {
@@ -349,4 +346,3 @@ p {
     font-family: var(--font-heading);
     color: var(--res-font-3000);
 }
->>>>>>> main

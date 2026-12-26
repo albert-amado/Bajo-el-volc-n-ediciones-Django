@@ -12,7 +12,7 @@
 .bev-divider {
   height: 4px;
   width: 60px;
-  background-color: var(--pr-gray-900);
+  background-color: var(--text-primary);
   border-radius: 2px;
 }
 
@@ -28,13 +28,13 @@
 }
 
 .bev-etiqueta-nuevo {
-  background: var(--pr-gray-900);
+  background: var(--pr-black);
   color: var(--pr-white);
 }
 
 .bev-etiqueta-destacado {
   background: var(--pr-gray-400);
-  color: var(--pr-gray-900);
+  color: var(--pr-black);
 }
 
 .bev-etiqueta-preventa {
@@ -44,8 +44,8 @@
 
 /* Botones */
 .bev-btn-gold {
-  background-color: var(--pr-gray-900);
-  color: var(--pr-white);
+  background-color: var(--text-primary);
+  color: var(--bg-body);
   border: none;
   padding: 0.75rem 1.75rem;
   font-size: 1rem;
@@ -57,13 +57,13 @@
 
 .bev-btn-gold:hover {
   background: var(--pr-gray-400);
-  color: var(--pr-gray-900);
+  color: var(--pr-black);
 }
 
 .bev-btn-outline {
   background: transparent;
-  border: 1px solid var(--pr-gray-900);
-  color: var(--pr-gray-900);
+  border: 1px solid var(--text-primary);
+  color: var(--text-primary);
   font-size: 0.82rem;
   padding: 0.45rem 1rem;
   letter-spacing: 0.06em;
@@ -72,8 +72,8 @@
 }
 
 .bev-btn-outline:hover {
-  background: var(--pr-gray-900);
-  color: var(--pr-white);
+  background: var(--text-primary);
+  color: var(--bg-body);
 }
 
 .bev-container {

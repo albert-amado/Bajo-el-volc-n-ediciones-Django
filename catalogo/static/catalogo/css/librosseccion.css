@@ -2,14 +2,6 @@
   background-color: var(--bg-body);
 }
 
-<<<<<<< HEAD
-
-.bev-section-line {
-  width: min(100%, 900px);
-}
-
-=======
->>>>>>> main
 .bev-section-title {
     font-family: var(--font-heading);
     font-size: clamp(1.8rem, 1.2rem + 2.5vw, 2.5rem);
@@ -23,26 +15,13 @@
 .bev-section-line {
   height: 3px;
   width: clamp(110px, 30vw, 342px);
-  background-color: var(--pr-test-red);
+  background-color: var(--pr-gray-1200);
   margin: 0.5rem auto 1.5rem;
   border-radius: 2px;
 }
 
 .libros-sidebar-right.bev-sticky {
   top: 5rem;
-<<<<<<< HEAD
-  margin-top: 4rem;
-  width: 100%;
-}
-
-  .bev-section-line {
-    width: 110px;
-    margin-bottom: 1.75rem;
-  }
-
-.mb-5 {
-    margin-bottom: 6rem !important;
-=======
 }
 
 .libros-seccion .bev-container > .mb-5 {
@@ -50,5 +29,4 @@
 }
 .gy-4 {
     background-color: var(--bg-surface-alt);
->>>>>>> main
 }

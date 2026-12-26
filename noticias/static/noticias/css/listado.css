@@ -72,23 +72,23 @@
 /* 6 clases nuevas, una por categoría de Noticia.Categoria */
 .bev-cat-eve {
   background-color: var(--pr-gray-400);
-  color: var(--pr-gray-900);
+  color: var(--pr-black);
 }
 .bev-cat-pro {
-  background-color: var(--pr-gray-900);
+  background-color: var(--pr-black);
   color: var(--pr-white);
 }
 .bev-cat-aut {
   background-color: var(--pr-gray-100);
-  color: var(--pr-gray-900);
+  color: var(--pr-black);
 }
 .bev-cat-fer {
-  background-color: var(--pr-gray-700);
+  background-color: var(--pr-black-1100);
   color: var(--pr-white);
 }
 .bev-cat-pre {
   background-color: var(--pr-gray-200);
-  color: var(--pr-gray-900);
+  color: var(--pr-black);
 }
 .bev-cat-prm {
   background-color: var(--discount-green);

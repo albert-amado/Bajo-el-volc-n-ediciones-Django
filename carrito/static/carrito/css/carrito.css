@@ -19,7 +19,7 @@
     font-size: 0.8rem;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: var(--pr-gray-700);
+    color: var(--text-primary);
     border-bottom-width: 1px;
 }
 
@@ -38,14 +38,14 @@
 }
 
 .bev-btn-remove {
-    color: var(--pr-gray-900);
+    color: var(--text-primary);
     border: 1px solid var(--pr-gray-200);
     background: transparent;
 }
 
 .bev-btn-remove:hover {
-    background: var(--pr-gray-900);
-    color: var(--pr-white);
+    background: var(--text-primary);
+    color: var(--bg-body);
 }
 
 .bev-checkout-actions .btn {
@@ -64,14 +64,14 @@
 
 .bev-btn-help {
     background: transparent;
-    color: var(--pr-gray-900);
+    color: var(--text-primary);
     border: 1px solid var(--pr-gray-200);
     font-weight: 600;
 }
 
 .bev-btn-help:hover {
-    background: var(--pr-gray-900);
-    color: var(--pr-white);
+    background: var(--text-primary);
+    color: var(--bg-body);
 }
 
 .bev-btn-whatsapp {
@@ -86,14 +86,14 @@
 }
 
 .bev-btn-email {
-    background: var(--pr-gray-900);
-    color: var(--pr-white);
-    border: 1px solid var(--pr-gray-900);
+    background: var(--text-primary);
+    color: var(--bg-body);
+    border: 1px solid var(--text-primary);
 }
 
 .bev-btn-email:hover {
     background: transparent;
-    color: var(--pr-gray-900);
+    color: var(--text-primary);
 }
 
 
@@ -103,7 +103,7 @@
 .bev-checkout-actions .btn {
     font-weight: 600;
     padding: 0.6rem 1rem;
-    color: var(--pr-test-black);
+    color: var(--pr-black);
     font-size: x-large;
     background-color: var(--pr-gray-200);
 }

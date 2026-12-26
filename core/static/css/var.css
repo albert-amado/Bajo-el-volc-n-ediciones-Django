@@ -18,13 +18,6 @@
   --pr-dark-800:      #19191A; /* tono central pedido — tarjetas/superficie alterna oscuro */
   --pr-dark-700:      #171717; /* más claro — hover/elementos flotantes oscuro */
 
-  /* Variables de prueba — libres para iterar diseño */
-  --pr-test-red:      #F23545;
-  --pr-test-pink:     #EE05F2;
-  --pr-test-blue:     #0511F2;
-  --pr-test-red-2:    #F20505;
-  --pr-test-black:    #0D0D0D;
-
   /* ============================================
      2. COLORES DE ETIQUETAS DE LIBROS (Intocable)
      ============================================ */
@@ -37,8 +30,6 @@
      3. COLORES DE Iconos (Intocable)
      ============================================ */
   --pr-icono-whatsapp:  #29D967; /* verde WhatsApp */
-  --pr-etiqueta-preventa:  #F23838;
-  --pr-etiqueta-preventa:  #F23838;
 
   /* ============================================
      3. SOMBRAS, TRANSPARENCIAS Y ESTÁTICAS
@@ -95,8 +86,8 @@
   --bg-surface-card:  var(--pr-white);             /* #FFFFFF — tarjetas */
   --bg-elevated:      var(--pr-gray-400);             /* #FFFFFF — modales/dropdowns */
   --bg-hover:         var(--pr-gray-100);          /* #FAFAFA — hover elementos */
-  --site-bg-image:    url("/static/assets/img/fondos/patron_claro.png");
-  --bg-patron-volcan: url("/static/assets/img/fondos/patron_claro.png");
+  --site-bg-image:    url("../assets/img/fondos/patron_claro.png");
+  --bg-patron-volcan: url("../assets/img/fondos/patron_claro.png");
 
   /* --- TEXTOS --- */
   --text-primary: var(--pr-black);   /* #000000 */
@@ -131,8 +122,8 @@
   --bg-surface-card:  var(--pr-dark-800);         /* #252626 — tarjetas */
   --bg-elevated:      var(--pr-dark-700);         /* #313333 — modales/dropdowns */
   --bg-hover:         var(--pr-dark-700);         /* #313333 — hover elementos */
-  --site-bg-image:    url("/static/assets/img/fondos/fondo_oscuro.png");
-  --bg-patron-volcan: url("/static/assets/img/fondos/fondo_oscuro.png");
+  --site-bg-image:    url("../assets/img/fondos/fondo_oscuro.png");
+  --bg-patron-volcan: url("../assets/img/fondos/fondo_oscuro.png");
 
   /* --- TEXTOS --- */
   --text-primary: #f4f4f4; /* gris casi blanco */
