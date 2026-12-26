@@ -1,67 +1,96 @@
 .bev-contact-form {
-  background-color: transparent;
-  border: none;
-  border-radius: 0;
-  padding: 0;
+  background-color: var(--bg-surface-card);
+  border: 1px solid var(--border-soft);
+  border-top: 3px solid var(--accent-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  padding: 1.5rem;
 }
 
 .bev-contact-form.mb-4 {
-  margin-right: -1.5rem;
+  margin-right: 0;
 }
 
 .bev-contact-form h5 {
   color: var(--text-primary);
-  font-family: var(--font-body);
-  font-size: x-large;
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  line-height: 1.35;
 }
 
 .bev-form-input {
   width: 100%;
   background-color: var(--bg-body);
   border: 1px solid var(--border-soft);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   color: var(--text-body);
-  padding: 0.75rem 1rem;
-  font-size: x-large;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.95rem;
   outline: none;
   resize: vertical;
-  transition: border-color 0.2s;
+  transition: border-color var(--duration-fast) var(--ease-editorial),
+    box-shadow var(--duration-fast) var(--ease-editorial);
 }
 
 .bev-form-input::placeholder {
   color: var(--text-primary);
-  opacity: 0.65;
+  opacity: 0.55;
 }
 
 .bev-form-input:focus {
-  border-color: var(--border-soft);
+  border-color: var(--text-primary);
+  box-shadow: 0 0 0 3px var(--pr-glass-dark-08);
 }
 
 .bev-btn-submit {
-  background-color: var(--bg-surface-card);
-  color: var(--text-primary);
-  border: 1px solid var(--border-soft);
-  padding: 0.8rem;
-  border-radius: 8px;
-  font-weight: bold;
-  font-size: x-large;
-  transition: opacity 0.2s, background-color 0.2s, border-color 0.2s;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--text-primary);
+  color: var(--bg-body);
+  border: 1px solid var(--text-primary);
+  padding: 0.72rem 1rem;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  transition: opacity var(--duration-fast) var(--ease-editorial),
+    border-color var(--duration-fast) var(--ease-editorial),
+    transform var(--duration-fast) var(--ease-editorial);
   display: flex;
   align-items: center;
   justify-content: center;
   text-decoration: none;
 }
 
+.bev-btn-submit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 20%, var(--btn-shine) 50%, transparent 80%);
+  transform: translateX(-120%) skewX(-20deg);
+  transition: transform 520ms var(--ease-editorial);
+  pointer-events: none;
+}
+
 .bev-btn-submit:hover {
-  background-color: var(--bg-hover);
-  border-color: var(--text-primary);
-  color: var(--text-primary);
-  opacity: 0.9;
+  background-color: var(--text-primary);
+  border-color: var(--accent-subtle);
+  color: var(--bg-body);
+  opacity: 0.92;
+  transform: translateY(-2px);
+}
+
+.bev-btn-submit:hover::before {
+  transform: translateX(120%) skewX(-20deg);
+}
+
+.bev-btn-submit .bi-send::before {
+  color: inherit;
 }
 
 .bev-form-feedback {
   padding: 0.75rem;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   font-size: 0.85rem;
   text-align: center;
 }
@@ -73,29 +102,28 @@
 }
 
 .bev-feedback-error {
-  background-color: var(--bg-body);
-  border: 1px solid var(--border-soft);
-  color: var(--text-primary);
-}
-
-.bi-send::before {
-  content: "\f6c0";
-  color: var(--pr-gray-1200);
+  background-color: var(--status-error-bg);
+  border: 1px solid var(--status-error-border);
+  color: var(--status-error-text);
 }
 
 .bev-contact-value {
-  border-radius: 9px;
+  padding: 0.45rem 0.95rem;
+  margin-top: 0.4rem;
+  border-radius: var(--radius-sm);
   color: var(--pr-white);
-  font-weight: 400;
+  font-weight: 600;
   text-decoration: none;
-  transition: color 0.2s;
-  font-size: x-large;
-  background-color: var(--pr-icono-whatsapp);
+  font-size: 0.92rem;
+  background-color: var(--wa-green);
+  transition: background-color var(--duration-fast) var(--ease-editorial),
+    transform var(--duration-fast) var(--ease-editorial);
 }
 
 .bev-contact-value:hover {
-  color: var(--text-primary);
-  opacity: 0.75;
+  background-color: var(--wa-green-hover);
+  color: var(--pr-white);
+  transform: translateY(-1px);
 }
 
 @media (max-width: 575.98px) {
@@ -128,8 +156,8 @@
   main .row > .bev-sticky {
     position: -webkit-sticky !important;
     position: sticky !important;
-    top: 100px !important;
-    z-index: 1020 !important;
+    top: 110px !important;
+    z-index: 10 !important;
     align-self: flex-start !important;
   }
 }

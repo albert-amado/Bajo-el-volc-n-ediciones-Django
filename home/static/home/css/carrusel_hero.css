@@ -1,9 +1,15 @@
+section:has(> .container-fluid > .bev-carousel-custom) {
+  background-color: var(--bg-band-alt);
+  padding-block: clamp(0.75rem, 1.5vw, 1.5rem);
+  border-bottom: 1px solid var(--border-soft);
+}
+
 .bev-carousel-custom {
   width: min(100%, 1280px);
   margin: 0 auto;
   overflow: hidden;
-  box-shadow: none;
-  border-radius: 0;
+  box-shadow: var(--shadow-lg-soft);
+  border-radius: var(--radius-md);
 }
 
 .bev-hero-title, .bev-hero-description {
@@ -196,9 +202,4 @@
   .bev-carousel-custom {
     width: calc(100% - 1rem);
   }
-}
-.px-0 {
-    padding-right: 0 !important;
-    padding-left: 0 !important;
-    margin-top: 1rem;
 }

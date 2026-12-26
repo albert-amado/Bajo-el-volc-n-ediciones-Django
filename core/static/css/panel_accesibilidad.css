@@ -34,9 +34,9 @@
 /* Botones del panel */
 .bev-btn-accesibilidad {
   text-align: left;
-  border: 1px solid var(--pr-gray-200);
+  border: 1px solid var(--border-soft);
   background: transparent;
-  color: var(--pr-gray-900);
+  color: var(--text-primary);
   padding: 0.6rem 1rem;
 }
 
@@ -54,14 +54,6 @@
 .texto-accesible {
   font-size: 120%;
 }
-<<<<<<< HEAD
-.libros-sidebar-left {
-    position: static;
-    width: 100%;
-    background-color: var(--bg-surface-alt);
-}
-=======
-
 @media (max-width: 576px) {
   .btn-accesibilidad-float {
     bottom: 1rem;
@@ -71,4 +63,3 @@
     font-size: 1.25rem;
   }
 }
->>>>>>> main

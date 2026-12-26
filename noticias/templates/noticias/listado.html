@@ -5,44 +5,46 @@
 {% block meta_description %}Eventos, lanzamientos, convocatorias y todo lo que sucede en Bajo el Volcán Editorial Literaria.{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'noticias/css/listado.css' %}" />
+<link rel="stylesheet" href="{% static 'noticias/css/listado.css' %}?v=noticias2" />
 {% endblock %}
 
 {% block content %}
-<main class="bev-noticias mt-0 pt-5">
-  <div class="container">
-    <div class="row mb-5">
-      <div class="col-lg-8 mx-auto text-center">
-        <div class="bev-divider mx-auto mb-4"></div>
-        <p class="lead bev-lead">
-          Eventos, lanzamientos y todo lo que pasa en Bajo el Volcán.
-        </p>
-      </div>
+<main class="bev-noticias">
+  <div class="bev-noticias__container">
+    <header class="bev-noticias__header">
+      <span class="bev-section-tag">Actualidad editorial</span>
+      <h1 class="bev-noticias__title">Noticias y Eventos</h1>
+      <div class="bev-divider js-reveal"></div>
+      <p class="bev-noticias__subtitle">
+        Eventos, lanzamientos y todo lo que pasa en Bajo el Volcán.
+      </p>
+    </header>
+
+    <div class="bev-filtros" role="group" aria-label="Filtrar noticias por categoría">
+      <button type="button" class="bev-filtro is-active active" data-filtro="todos" aria-pressed="true">
+        Todos
+      </button>
+      {% for value, label in categorias %}
+        <button type="button" class="bev-filtro" data-filtro="{{ value }}" aria-pressed="false">
+          {{ label }}
+        </button>
+      {% endfor %}
     </div>
 
-    <div class="row mb-4">
-      <div class="col-12 d-flex flex-wrap gap-2 justify-content-center">
-        <button class="bev-filtro active" data-filtro="todos">Todos</button>
-        {% for value, label in categorias %}
-          <button class="bev-filtro" data-filtro="{{ value }}">{{ label }}</button>
-        {% endfor %}
-      </div>
-    </div>
-
-    <div class="row g-4 mb-5" id="noticiasGrid">
+    <div class="bev-noticias-grid" id="noticiasGrid">
       {% for noticia in noticias %}
-        <div class="col-12 col-md-6 col-lg-4 bev-noticia-item" data-categoria="{{ noticia.categoria }}">
-          <a href="{% url 'noticias:detalle' noticia.slug %}" class="text-decoration-none d-block h-100">
-            <div class="bev-noticia-card h-100">
+        <div class="bev-noticia-item" data-categoria="{{ noticia.categoria }}">
+          <a href="{% url 'noticias:detalle' noticia.slug %}" class="bev-noticia-link">
+            <article class="bev-noticia-card bev-reveal bev-reveal--scale js-reveal" data-reveal-delay="{% cycle '0' '80' '160' %}">
               <div class="bev-noticia-img">
                 {% if noticia.imagen %}
                   <img
                     src="{{ noticia.imagen.url }}"
                     alt="{{ noticia.titulo }}"
-                    loading="lazy"
+                    {% if forloop.counter > 3 %}loading="lazy" {% endif %}decoding="async"
                   />
                 {% else %}
-                  <div class="bev-img-placeholder">
+                  <div class="bev-img-placeholder" aria-hidden="true">
                     <i class="bi bi-newspaper"></i>
                   </div>
                 {% endif %}
@@ -50,26 +52,81 @@
                   {{ noticia.get_categoria_display }}
                 </span>
               </div>
+
               <div class="bev-noticia-body">
-                <p class="bev-noticia-fecha mb-2">
-                  <i class="bi bi-calendar3 me-1"></i>
-                  {{ noticia.fecha }}
+                <p class="bev-noticia-fecha">
+                  <i class="bi bi-calendar3" aria-hidden="true"></i>
+                  <span>{{ noticia.fecha|date:"d M Y" }}</span>
                 </p>
-                <h5 class="bev-noticia-titulo mb-2">
+                <h2 class="bev-noticia-titulo">
                   {{ noticia.titulo|default:"Sin título" }}
-                </h5>
-                <p class="bev-noticia-resumen mb-0">
+                </h2>
+                <p class="bev-noticia-resumen">
                   {{ noticia.resumen|default:"Sin resumen disponible." }}
                 </p>
-                <p class="bev-noticia-cta mb-0 mt-3">
-                  Conoce mas <i class="bi bi-arrow-right-short" aria-hidden="true"></i>
-                </p>
+                <span class="bev-noticia-cta">
+                  Conoce más <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </span>
               </div>
-            </div>
+            </article>
           </a>
+        </div>
+      {% empty %}
+        <div class="bev-noticias-empty">
+          <i class="bi bi-journal-text" aria-hidden="true"></i>
+          <p>Aún no hay noticias publicadas.</p>
         </div>
       {% endfor %}
     </div>
+
+    <div class="bev-noticias-empty" id="noticiasFiltroVacio" hidden>
+      <i class="bi bi-funnel" aria-hidden="true"></i>
+      <p>No hay noticias disponibles en esta categoría por el momento.</p>
+    </div>
   </div>
 </main>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const botones = document.querySelectorAll(".bev-filtro");
+    const items = document.querySelectorAll(".bev-noticia-item");
+    const emptyMsg = document.getElementById("noticiasFiltroVacio");
+    if (!botones.length || !items.length) return;
+
+    function aplicarFiltro(categoria) {
+      let visibles = 0;
+      botones.forEach((btn) => {
+        const activo = btn.dataset.filtro === categoria;
+        btn.classList.toggle("is-active", activo);
+        btn.classList.toggle("active", activo);
+        btn.setAttribute("aria-pressed", String(activo));
+      });
+
+      items.forEach((item) => {
+        const coincide = categoria === "todos" || item.dataset.categoria === categoria;
+        item.hidden = !coincide;
+        if (coincide) {
+          visibles += 1;
+          item.querySelector(".bev-noticia-card")?.classList.add("is-visible");
+        }
+      });
+
+      if (emptyMsg) {
+        emptyMsg.hidden = visibles > 0;
+      }
+    }
+
+    botones.forEach((btn) => {
+      btn.addEventListener("click", () => aplicarFiltro(btn.dataset.filtro));
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const inicial = params.get("categoria");
+    if (inicial && [...botones].some((b) => b.dataset.filtro === inicial)) {
+      aplicarFiltro(inicial);
+    }
+  });
+</script>
 {% endblock %}

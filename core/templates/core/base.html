@@ -82,8 +82,9 @@
     <link rel="stylesheet" href="{% static 'css/var.css' %}" />
     <link rel="stylesheet" href="{% static 'css/body.css' %}" />
     <link rel="stylesheet" href="{% static 'css/components.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/animations.css' %}" />
     <link rel="stylesheet" href="{% static 'css/components/topbar.css' %}" />
-    <link rel="stylesheet" href="{% static 'css/components/navbar.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/components/navbar.css' %}?v=minicart3" />
     <link rel="stylesheet" href="{% static 'css/components/footer.css' %}" />
     <link rel="stylesheet" href="{% static 'css/panel_accesibilidad.css' %}" />
 
@@ -93,6 +94,8 @@
         agregar: "{% url 'carrito:agregar' %}",
         eliminar: "{% url 'carrito:eliminar' %}",
         vaciar: "{% url 'carrito:vaciar' %}",
+        ver: "{% url 'carrito:ver' %}",
+        ver_carrito: "{% url 'carrito:ver' %}",
       };
     </script>
   </head>
@@ -105,17 +108,20 @@
 
   {% include "includes/topbar.html" %}
   {% include "includes/navbar.html" %}
+  <div class="bev-scroll-progress js-scroll-progress" aria-hidden="true"></div>
 
-  {% block content %}{% endblock %}
+  <div class="bev-page-shell">
+    {% block content %}{% endblock %}
+  </div>
 
   {% include "includes/footer.html" %}
   {% include "includes/panel_accesibilidad.html" %}
 
-  <div id="bevToast" class="bev-toast-container"></div>
-
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="{% static 'js/panel_accesibilidad.js' %}"></script>
-  <script type="module" src="{% static 'carrito/js/carrito.js' %}"></script>
+  <script src="{% static 'js/scroll_reveal.js' %}" defer></script>
+  {{ carrito_items|json_script:"miniCartInitialData" }}
+  <script type="module" src="{% static 'carrito/js/carrito.js' %}?v=minicart3"></script>
   <script src="{% static 'catalogo/js/contacto_mail.js' %}"></script>
   {% block extra_js %}{% endblock %}
 </body>

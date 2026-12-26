@@ -1,0 +1,227 @@
+/* ============================================
+   Transiciones nativas entre vistas (View Transitions)
+   + respaldo fluido de entrada/salida (.bev-page-shell)
+   ============================================ */
+
+@view-transition {
+  navigation: auto;
+}
+
+.bev-navbar {
+  view-transition-name: bev-navbar;
+}
+
+.bev-scroll-progress {
+  view-transition-name: bev-scroll-progress;
+}
+
+.bev-page-shell {
+  view-transition-name: bev-main;
+  animation: bevPageEnter 360ms var(--ease-editorial);
+}
+
+.bev-page-shell.is-leaving {
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+@keyframes bevPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes bevViewOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes bevViewIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+::view-transition-old(bev-main) {
+  animation: bevViewOut 320ms var(--ease-editorial) both;
+}
+
+::view-transition-new(bev-main) {
+  animation: bevViewIn 320ms var(--ease-editorial) both;
+}
+
+/* Suavizado editorial de offcanvas, modales y menús */
+.offcanvas {
+  transition: transform 340ms var(--ease-editorial);
+}
+
+.modal.fade .modal-dialog {
+  transition: transform 300ms var(--ease-editorial), opacity 260ms var(--ease-editorial);
+}
+
+.dropdown-menu {
+  transition: opacity var(--duration-fast) var(--ease-editorial),
+    transform var(--duration-fast) var(--ease-editorial);
+}
+
+/* ============================================
+   Animaciones atómicas de scroll — Editorial
+   Fallback seguro: solo oculta cuando html.js-ready está activo
+   ============================================ */
+
+html.js-ready .bev-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity var(--duration-reveal) var(--ease-editorial),
+    transform var(--duration-reveal) var(--ease-editorial);
+  will-change: opacity, transform;
+}
+
+html.js-ready .bev-reveal--fade {
+  transform: none;
+}
+
+html.js-ready .bev-reveal--left {
+  transform: translateX(-20px);
+}
+
+html.js-ready .bev-reveal--right {
+  transform: translateX(20px);
+}
+
+html.js-ready .bev-reveal--scale {
+  opacity: 0;
+  transform: translateY(18px) scale(0.95);
+}
+
+html.js-ready .bev-reveal.is-visible {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
+
+/* Animación de trazo para separadores editoriales y su rombo central */
+html.js-ready .bev-divider.js-reveal,
+html.js-ready .bev-section-line.js-reveal {
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform var(--duration-reveal) var(--ease-editorial);
+}
+
+html.js-ready .bev-divider.js-reveal::after,
+html.js-ready .bev-section-line.js-reveal::after {
+  opacity: 0;
+  transform: translate(-50%, -50%) rotate(45deg) scale(0);
+  transition:
+    opacity var(--duration-fast) var(--ease-editorial) 240ms,
+    transform var(--duration-fast) var(--ease-editorial) 240ms;
+}
+
+html.js-ready .bev-divider.js-reveal.is-visible,
+html.js-ready .bev-section-line.js-reveal.is-visible {
+  transform: scaleX(1);
+}
+
+html.js-ready .bev-divider.js-reveal.is-visible::after,
+html.js-ready .bev-section-line.js-reveal.is-visible::after {
+  opacity: 1;
+  transform: translate(-50%, -50%) rotate(45deg) scale(1);
+}
+
+/* Micro-interacciones suaves en flechas e iconos de enlaces */
+.bev-noticia-cta i,
+.bev-btn-autor i,
+.bev-btn-outline i,
+.bev-btn-submit i,
+.bev-back-link i {
+  display: inline-block;
+  transition: transform var(--duration-fast) var(--ease-editorial);
+}
+
+.bev-noticia-card:hover .bev-noticia-cta i,
+.bev-noticia-cta:hover i,
+.bev-btn-autor:hover i,
+.bev-btn-outline:hover i,
+.bev-btn-submit:hover i {
+  transform: translateX(4px);
+}
+
+.bev-back-link:hover i {
+  transform: translateX(-4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js-ready .bev-reveal,
+  html.js-ready .bev-reveal--fade,
+  html.js-ready .bev-reveal--left,
+  html.js-ready .bev-reveal--right,
+  html.js-ready .bev-reveal--scale,
+  html.js-ready .bev-reveal.is-visible,
+  html.js-ready .bev-divider.js-reveal,
+  html.js-ready .bev-section-line.js-reveal,
+  html.js-ready .bev-divider.js-reveal.is-visible,
+  html.js-ready .bev-section-line.js-reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+
+  html.js-ready .bev-divider.js-reveal::after,
+  html.js-ready .bev-section-line.js-reveal::after,
+  html.js-ready .bev-divider.js-reveal.is-visible::after,
+  html.js-ready .bev-section-line.js-reveal.is-visible::after {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(45deg);
+    transition: none;
+  }
+
+  .bev-noticia-cta i,
+  .bev-btn-autor i,
+  .bev-btn-outline i,
+  .bev-btn-submit i,
+  .bev-back-link i,
+  .bev-noticia-card:hover .bev-noticia-cta i,
+  .bev-noticia-cta:hover i,
+  .bev-btn-autor:hover i,
+  .bev-btn-outline:hover i,
+  .bev-btn-submit:hover i,
+  .bev-back-link:hover i,
+  .bev-btn-gold::before,
+  .bev-btn-outline::before,
+  .bev-btn-submit::before,
+  .bev-btn-autor::before,
+  .bev-author-info-box::before,
+  .bev-noticia-card::before,
+  .libro-card__cover::after,
+  .bev-page-shell.is-leaving,
+  .offcanvas,
+  .modal.fade .modal-dialog,
+  .dropdown-menu {
+    transition: none;
+  }
+
+  .bev-page-shell,
+  ::view-transition-old(bev-main),
+  ::view-transition-new(bev-main) {
+    animation: none;
+  }
+}

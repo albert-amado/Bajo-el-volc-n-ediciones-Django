@@ -3,19 +3,21 @@
   <div class="bev-container">
     <div class="mb-5">
       <h2 class="bev-section-title bev-section-title-left libros-seccion__titulo">Nuestras Novelas</h2>
-      <div class="bev-section-line"></div>
+      <div class="bev-section-line js-reveal"></div>
     </div>
 
     <div class="row g-4">
-      <div class="col-12 col-lg-2">
+      <div class="col-12 col-lg-2 bev-reveal bev-reveal--left js-reveal">
         {% include "includes/panel_categorias.html" %}
       </div>
       <div class="col-12 col-lg-7">
         {% include "catalogo/includes/libros_grid.html" %}
       </div>
       <aside class="libros-sidebar-right bev-sticky col-12 col-lg-3 mt-4 mt-lg-5">
-        {% include "catalogo/includes/libros_contacto_form.html" %}
-        <!--{% include "noticias/libros_noticias_lateral.html" %}-->
+        <div class="bev-reveal bev-reveal--right js-reveal">
+          {% include "catalogo/includes/libros_contacto_form.html" %}
+          <!--{% include "noticias/libros_noticias_lateral.html" %}-->
+        </div>
       </aside>
     </div>
   </div>

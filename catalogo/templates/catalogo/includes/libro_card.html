@@ -1,6 +1,7 @@
 {% load humanize %}
+{% load l10n %}
 
-<article class="libro-card">
+<article class="libro-card bev-reveal bev-reveal--scale js-reveal" data-reveal-delay="{% cycle '0' '70' '140' '210' %}">
   {% if libro.etiqueta %}
     <span class="libro-card__etiqueta libro-card__etiqueta--{{ libro.etiqueta|lower }}">
       {{ libro.get_etiqueta_display }}
@@ -12,9 +13,11 @@
 
     <div class="libro-card__overlay">
       <button class="libro-card__overlay-btn libro-card__overlay-btn--carrito js-btn-carrito"
+        data-libro-id="{{ libro.id }}"
         data-id="{{ libro.id }}"
         data-titulo="{{ libro.titulo }}"
-        data-precio="{{ libro.precio }}"
+        data-precio="{{ libro.precio|unlocalize }}"
+        data-imagen="{% if libro.imagen %}{{ libro.imagen.url }}{% endif %}"
       >
         <i class="bi bi-bag-plus"></i> Agregar al carrito
       </button>

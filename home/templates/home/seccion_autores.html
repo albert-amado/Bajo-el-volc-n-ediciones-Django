@@ -1,9 +1,9 @@
 <section class="py-5 bev-section bev-section-dark">
   <div class="container">
-    <div class="text-center mb-5">
+    <div class="text-center mb-5 bev-reveal js-reveal">
       <h2 class="bev-section-title bev-section-title-left">Nuestros autores</h2>
 
-      <div class="bev-section-line"></div>
+      <div class="bev-section-line js-reveal"></div>
     </div>
 
     <div class="bev-authors-grid">
@@ -11,7 +11,7 @@
   {% for autor in autores %}
     <!-- Usamos col-12 en móviles y col-lg-6 en pantallas grandes (2 autores por fila) -->
     <div class="col-12 col-lg-6">
-      <div class="bev-author-card">
+      <div class="bev-author-card bev-reveal bev-reveal--scale js-reveal" data-reveal-delay="{% cycle '0' '80' '160' %}">
         
         <!-- Fotografía del autor (Superpuesta a la izquierda) -->
         <div class="bev-author-img-container">

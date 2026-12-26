@@ -1,94 +1,404 @@
 {% extends "core/base.html" %}
 {% load static %}
 {% load humanize %}
+{% load l10n %}
 
 {% block title %}Tu carrito - Bajo el Volcán{% endblock %}
 
 {% block extra_css %}
-  <link rel="stylesheet" href="{% static 'carrito/css/carrito.css' %}">
+  <link rel="stylesheet" href="{% static 'carrito/css/carrito.css' %}?v=checkout2">
 {% endblock %}
 
 {% block content %}
-<main class="bev-carrito mt-5 pt-5">
-  <div class="container py-5">
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
-      <div>
-        <span class="bev-section-tag">Compra</span>
-        <h1 class="fw-bold mt-3 mb-1">Tu carrito</h1>
-        <p class="mb-0 text-muted">Revisa tus libros antes de finalizar.</p>
-      </div>
-      <a href="{% url 'home:inicio' %}" class="btn bev-btn-outline">
-        <i class="bi bi-arrow-left me-2"></i>Seguir comprando
-      </a>
-    </div>
+<main class="bev-carrito">
+  <div class="bev-carrito__container">
 
-    <div class="bev-carrito-box p-4 p-lg-5">
+    <!-- Stepper editorial de 3 pasos -->
+    <nav class="bev-checkout-stepper" aria-label="Progreso de compra">
+      <ol class="bev-stepper-list">
+        <li class="bev-stepper-item is-active" data-step-item="1">
+          <button type="button" class="bev-stepper-btn js-step-trigger" data-step="1" aria-current="step">
+            <span class="bev-stepper-label">Tu Carrito</span>
+            <span class="bev-stepper-circle">1</span>
+          </button>
+        </li>
+        <li class="bev-stepper-item{% if not items %} is-pending{% endif %}" data-step-item="2">
+          <button type="button" class="bev-stepper-btn js-step-trigger" data-step="2"{% if not items %} disabled{% endif %}>
+            <span class="bev-stepper-label">Detalles del Pedido</span>
+            <span class="bev-stepper-circle">2</span>
+          </button>
+        </li>
+        <li class="bev-stepper-item is-pending" data-step-item="3">
+          <span class="bev-stepper-btn bev-stepper-btn--disabled" aria-disabled="true">
+            <span class="bev-stepper-label">Pedido Completado</span>
+            <span class="bev-stepper-circle">3</span>
+          </span>
+        </li>
+      </ol>
+    </nav>
+
+    {{ items_json|json_script:"cartData" }}
+
+    <!-- ==========================================
+         PASO 1: TU CARRITO
+         ========================================== -->
+    <section id="stepCarrito" class="bev-checkout-step is-active" data-step-panel="1" aria-label="Tu Carrito">
       {% if not items %}
-        <div class="text-center py-5">
-          <i class="bi bi-bag-x fs-1 d-block mb-3"></i>
-          <h3 class="fw-bold">Tu carrito está vacío</h3>
-          <p class="text-muted mb-4">Aún no has agregado libros.</p>
-          <a href="{% url 'home:inicio' %}" class="btn bev-btn-gold">Explorar catálogo</a>
+        <div class="bev-carrito-empty bev-reveal js-reveal">
+          <div class="bev-carrito-empty__icon" aria-hidden="true">
+            <i class="bi bi-bag-x"></i>
+          </div>
+          <h1 class="bev-carrito-empty__title">Tu carrito está vacío</h1>
+          <p class="bev-carrito-empty__text">Aún no has agregado libros a tu selección. Explora nuestras ediciones independientes.</p>
+          <a href="{% url 'home:inicio' %}" class="bev-checkout-btn bev-checkout-btn--primary">
+            Explorar catálogo
+          </a>
         </div>
       {% else %}
-        <div class="table-responsive">
-          <table class="table align-middle bev-carrito-table">
-            <thead>
-              <tr>
-                <th scope="col">Libro</th>
-                <th scope="col" class="text-center">Cantidad</th>
-                <th scope="col" class="text-end">Precio</th>
-                <th scope="col" class="text-end">Subtotal</th>
-                <th scope="col" class="text-center">Acciones</th>
-              </tr>
-            </thead>
-            <tbody id="cartRows">
-              {% for item in items %}
-                <tr>
-                  <td>{{ item.libro.titulo }}</td>
-                  <td class="text-center">{{ item.cantidad }}</td>
-                  <td class="text-end">${{ item.libro.precio|intcomma }}</td>
-                  <td class="text-end">${{ item.subtotal|intcomma }}</td>
-                  <td class="text-center">
-                    <button class="btn btn-sm bev-btn-remove" data-id="{{ item.libro.id }}" aria-label="Eliminar {{ item.libro.titulo }}">
-                      <i class="bi bi-x-lg"></i>
-                    </button>
-                  </td>
-                </tr>
-              {% endfor %}
-            </tbody>
-          </table>
-        </div>
-        {{ items_json|json_script:"cartData" }}
+        <div class="bev-step1-grid">
+          <!-- Tabla limpia de libros (izquierda ~68%) -->
+          <div class="bev-carrito-card">
+            <header class="bev-carrito-card__header">
+              <div>
+                <span class="bev-section-tag">Selección editorial</span>
+                <h1 class="bev-carrito-title">Tu carrito</h1>
+                <p class="bev-carrito-subtitle">Revisa los ejemplares antes de continuar con los datos de entrega.</p>
+              </div>
+            </header>
 
-        <div class="bev-checkout-layout mt-4 mb-2">
-          <div class="bev-checkout-actions d-flex flex-column gap-2">
-            <button id="buyWhatsApp" class="btn bev-btn-whatsapp">
-              <i class="bi bi-whatsapp me-2"></i>Enviar por WhatsApp
-            </button>
-            <button id="buyEmail" class="btn bev-btn-email">
-              <i class="bi bi-envelope me-2"></i>Enviar por Gmail
-            </button>
-            <a href="tel:+573144559506" class="btn bev-btn-help">
-              <i class="bi bi-telephone me-2"></i>¿Necesitas ayuda? Llámanos
-            </a>
+            <div class="table-responsive">
+              <table class="bev-carrito-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Libro</th>
+                    <th scope="col" class="bev-col-center">Cantidad</th>
+                    <th scope="col" class="bev-col-end">Precio</th>
+                    <th scope="col" class="bev-col-end">Subtotal</th>
+                    <th scope="col" class="bev-col-center">Quitar</th>
+                  </tr>
+                </thead>
+                <tbody id="cartRows">
+                  {% for item in items %}
+                    <tr class="bev-carrito-row" data-libro-id="{{ item.libro.id }}">
+                      <td>
+                        <div class="bev-carrito-book">
+                          {% if item.libro.imagen %}
+                            <img src="{{ item.libro.imagen.url }}" alt="{{ item.libro.titulo }}" class="bev-carrito-book__thumb" loading="lazy">
+                          {% endif %}
+                          <span class="bev-carrito-book__title">{{ item.libro.titulo }}</span>
+                        </div>
+                      </td>
+                      <td class="bev-col-center">
+                        <span class="bev-carrito-qty">{{ item.cantidad }}</span>
+                      </td>
+                      <td class="bev-col-end">${{ item.libro.precio|intcomma }} COP</td>
+                      <td class="bev-col-end bev-carrito-subtotal">${{ item.subtotal|intcomma }} COP</td>
+                      <td class="bev-col-center">
+                        <button type="button" class="bev-btn-remove" data-id="{{ item.libro.id }}" aria-label="Eliminar {{ item.libro.titulo }}">
+                          <i class="bi bi-x-lg" aria-hidden="true"></i>
+                        </button>
+                      </td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
           </div>
-        </div>
 
-        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mt-3">
-          <button id="clearCart" class="btn bev-btn-outline">
-            <i class="bi bi-trash me-2"></i>Vaciar carrito
-          </button>
-          <div class="text-end">
-            <p class="mb-1 text-muted" id="cartBooksCount">{{ total_libros }} {% if total_libros == 1 %}libro{% else %}libros{% endif %}</p>
-            <p class="bev-carrito-total mb-0" id="cartTotal">${{ total_valor|intcomma }}</p>
-          </div>
+          <!-- Resumen lateral Paso 1 (derecha ~32%) -->
+          <aside class="bev-step1-summary" aria-label="Resumen del carrito">
+            <h2 class="bev-summary-title">Resumen</h2>
+
+            <div class="bev-summary-rows">
+              <div class="bev-summary-row">
+                <span>Ejemplares</span>
+                <strong id="cartBooksCount">{{ total_libros }} {% if total_libros == 1 %}libro{% else %}libros{% endif %}</strong>
+              </div>
+              <div class="bev-summary-row bev-summary-row--total">
+                <span>Subtotal</span>
+                <strong id="cartTotal" class="bev-carrito-total">${{ total_valor|intcomma }} COP</strong>
+              </div>
+            </div>
+
+            <p class="bev-summary-note">El valor de envío se selecciona en el siguiente paso según tu ciudad o preferencia de entrega.</p>
+
+            <div class="bev-step1-actions">
+              <button type="button" class="bev-checkout-btn bev-checkout-btn--primary bev-checkout-btn--full js-go-checkout">
+                Continuar a Detalles del Pedido
+                <i class="bi bi-arrow-right" aria-hidden="true"></i>
+              </button>
+
+              <a href="{% url 'home:inicio' %}" class="bev-checkout-link">
+                <i class="bi bi-arrow-left" aria-hidden="true"></i>
+                Seguir comprando
+              </a>
+
+              <button type="button" id="clearCart" class="bev-checkout-btn bev-checkout-btn--ghost bev-checkout-btn--full">
+                <i class="bi bi-trash" aria-hidden="true"></i>
+                Vaciar carrito
+              </button>
+            </div>
+          </aside>
         </div>
       {% endif %}
-    </div>
+    </section>
+
+    <!-- ==========================================
+         PASO 2: DETALLES DEL PEDIDO
+         ========================================== -->
+    {% if items %}
+    <section id="stepDetalles" class="bev-checkout-step" data-step-panel="2" aria-label="Detalles del Pedido" hidden>
+      <form id="checkoutForm" class="bev-step2-grid" novalidate>
+        {% csrf_token %}
+
+        <!-- Columna izquierda (~58%): Formulario del comprador -->
+        <div class="bev-checkout-form">
+          <header class="bev-checkout-form__header">
+            <span class="bev-section-tag">Paso 2 de 3</span>
+            <h2 class="bev-checkout-form__title">Detalles del Pedido</h2>
+            <p class="bev-checkout-form__subtitle">Completa tus datos para preparar el envío y coordinar tu compra.</p>
+          </header>
+
+          <div id="checkoutFeedback" class="bev-checkout-feedback" role="status" aria-live="polite" hidden></div>
+
+          <div class="bev-form-row bev-form-row--2">
+            <div class="bev-field">
+              <label for="billingFirstName" class="bev-field__label">Nombre <span class="bev-required" aria-hidden="true">*</span></label>
+              <input type="text" id="billingFirstName" name="first_name" class="bev-field__input" autocomplete="given-name" required>
+            </div>
+            <div class="bev-field">
+              <label for="billingLastName" class="bev-field__label">Apellidos <span class="bev-required" aria-hidden="true">*</span></label>
+              <input type="text" id="billingLastName" name="last_name" class="bev-field__input" autocomplete="family-name" required>
+            </div>
+          </div>
+
+          <div class="bev-field">
+            <label for="billingCompany" class="bev-field__label">Nombre de la empresa <span class="bev-optional">(opcional)</span></label>
+            <input type="text" id="billingCompany" name="company" class="bev-field__input" autocomplete="organization">
+          </div>
+
+          <div class="bev-field">
+            <label for="billingCountry" class="bev-field__label">País / Región <span class="bev-required" aria-hidden="true">*</span></label>
+            <select id="billingCountry" name="country" class="bev-field__input bev-field__select" autocomplete="country-name" required>
+              <option value="Colombia" selected>Colombia</option>
+              <option value="Argentina">Argentina</option>
+              <option value="Bolivia">Bolivia</option>
+              <option value="Chile">Chile</option>
+              <option value="Costa Rica">Costa Rica</option>
+              <option value="Ecuador">Ecuador</option>
+              <option value="El Salvador">El Salvador</option>
+              <option value="España">España</option>
+              <option value="Guatemala">Guatemala</option>
+              <option value="Honduras">Honduras</option>
+              <option value="México">México</option>
+              <option value="Nicaragua">Nicaragua</option>
+              <option value="Panamá">Panamá</option>
+              <option value="Paraguay">Paraguay</option>
+              <option value="Perú">Perú</option>
+              <option value="República Dominicana">República Dominicana</option>
+              <option value="Uruguay">Uruguay</option>
+              <option value="Venezuela">Venezuela</option>
+              <option value="Otro">Otro país</option>
+            </select>
+          </div>
+
+          <div class="bev-field">
+            <label for="billingAddress1" class="bev-field__label">Dirección <span class="bev-required" aria-hidden="true">*</span></label>
+            <input type="text" id="billingAddress1" name="address_1" class="bev-field__input" placeholder="Nombre de la calle y número" autocomplete="address-line1" required>
+            <input type="text" id="billingAddress2" name="address_2" class="bev-field__input bev-field__input--stacked" placeholder="Apartamento, conjunto, oficina, etc. (opcional)" autocomplete="address-line2" aria-label="Complemento de dirección opcional">
+          </div>
+
+          <div class="bev-form-row bev-form-row--2">
+            <div class="bev-field">
+              <label for="billingCity" class="bev-field__label">Ciudad / Población <span class="bev-required" aria-hidden="true">*</span></label>
+              <input type="text" id="billingCity" name="city" class="bev-field__input" autocomplete="address-level2" required>
+            </div>
+            <div class="bev-field">
+              <label for="billingState" class="bev-field__label">Departamento / Región <span class="bev-required" aria-hidden="true">*</span></label>
+              <input type="text" id="billingState" name="state" class="bev-field__input" autocomplete="address-level1" required>
+            </div>
+          </div>
+
+          <div class="bev-form-row bev-form-row--2">
+            <div class="bev-field">
+              <label for="billingPostcode" class="bev-field__label">Código postal <span class="bev-optional">(opcional)</span></label>
+              <input type="text" id="billingPostcode" name="postcode" class="bev-field__input" autocomplete="postal-code">
+            </div>
+            <div class="bev-field">
+              <label for="billingPhone" class="bev-field__label">Teléfono <span class="bev-required" aria-hidden="true">*</span></label>
+              <input type="tel" id="billingPhone" name="phone" class="bev-field__input" placeholder="Ej. 314 455 9506" autocomplete="tel" required>
+            </div>
+          </div>
+
+          <div class="bev-field">
+            <label for="billingEmail" class="bev-field__label">Dirección de correo electrónico <span class="bev-required" aria-hidden="true">*</span></label>
+            <input type="email" id="billingEmail" name="email" class="bev-field__input" placeholder="correo@ejemplo.com" autocomplete="email" required>
+          </div>
+
+          <!-- Dirección de envío alternativa -->
+          <div class="bev-alt-shipping-wrap">
+            <label class="bev-check-field" for="shipToDifferent">
+              <input type="checkbox" id="shipToDifferent" name="ship_different" class="bev-check-input js-alt-shipping-toggle">
+              <span>¿Enviar a una dirección diferente?</span>
+            </label>
+
+            <div id="altShippingFields" class="bev-alt-shipping" hidden>
+              <div class="bev-field">
+                <label for="shippingRecipient" class="bev-field__label">Nombre de quien recibe</label>
+                <input type="text" id="shippingRecipient" name="shipping_recipient" class="bev-field__input" placeholder="Nombre completo del destinatario">
+              </div>
+              <div class="bev-field">
+                <label for="shippingAddress1" class="bev-field__label">Dirección de entrega</label>
+                <input type="text" id="shippingAddress1" name="shipping_address_1" class="bev-field__input" placeholder="Nombre de la calle y número">
+                <input type="text" id="shippingAddress2" name="shipping_address_2" class="bev-field__input bev-field__input--stacked" placeholder="Apartamento, conjunto, oficina, etc. (opcional)" aria-label="Complemento de dirección alternativa">
+              </div>
+              <div class="bev-form-row bev-form-row--2">
+                <div class="bev-field">
+                  <label for="shippingCity" class="bev-field__label">Ciudad / Población</label>
+                  <input type="text" id="shippingCity" name="shipping_city" class="bev-field__input">
+                </div>
+                <div class="bev-field">
+                  <label for="shippingState" class="bev-field__label">Departamento / Región</label>
+                  <input type="text" id="shippingState" name="shipping_state" class="bev-field__input">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bev-field">
+            <label for="orderNotes" class="bev-field__label">Notas del pedido <span class="bev-optional">(opcional)</span></label>
+            <textarea id="orderNotes" name="order_notes" rows="3" class="bev-field__input bev-field__textarea" placeholder="Notas sobre tu pedido, por ejemplo, indicaciones especiales para la entrega."></textarea>
+          </div>
+        </div>
+
+        <!-- Columna derecha (~42%): Tarjeta sticky "Tu pedido" -->
+        <aside class="bev-order-summary" aria-label="Tu pedido">
+          <h2 class="bev-order-summary__title">Tu pedido</h2>
+
+          <div class="bev-order-table-head">
+            <span>Producto</span>
+            <span>Subtotal</span>
+          </div>
+
+          <ul class="bev-order-items" id="summaryOrderList">
+            {% for item in items %}
+              <li class="bev-order-item" data-libro-id="{{ item.libro.id }}">
+                <span class="bev-order-item__name">
+                  {{ item.libro.titulo }} <strong class="bev-order-item__qty">&times; {{ item.cantidad }}</strong>
+                </span>
+                <span class="bev-order-item__price">${{ item.subtotal|intcomma }} COP</span>
+              </li>
+            {% endfor %}
+          </ul>
+
+          <div class="bev-order-subtotal-row">
+            <span>Subtotal</span>
+            <strong id="summarySubtotal">${{ total_valor|intcomma }} COP</strong>
+          </div>
+
+          <!-- Envío -->
+          <fieldset class="bev-shipping-group">
+            <legend class="bev-group-legend">Envío</legend>
+
+            <label class="bev-radio-card is-selected">
+              <input type="radio" name="shipping_method" value="domicilio" data-shipping-cost="12000" checked>
+              <span class="bev-radio-card__body">
+                <span class="bev-radio-card__title">Envío a domicilio (tarifa estimada)</span>
+                <span class="bev-radio-card__price">$12.000 COP</span>
+              </span>
+            </label>
+
+            <label class="bev-radio-card">
+              <input type="radio" name="shipping_method" value="retiro" data-shipping-cost="0">
+              <span class="bev-radio-card__body">
+                <span class="bev-radio-card__title">Acordar entrega / Retiro directo</span>
+                <span class="bev-radio-card__price">$0 COP</span>
+              </span>
+            </label>
+          </fieldset>
+
+          <!-- Total -->
+          <div class="bev-order-total-row">
+            <span>Total</span>
+            <strong id="summaryTotal" class="bev-order-total-value">${{ total_valor|intcomma }} COP</strong>
+          </div>
+
+          <!-- Método de pago / coordinación -->
+          <fieldset class="bev-payment-group">
+            <legend class="bev-group-legend">Método de pago / coordinación</legend>
+
+            <div class="bev-payment-option is-selected" data-payment-option="transferencia">
+              <label class="bev-payment-option__label">
+                <input type="radio" name="payment_method" value="transferencia" checked>
+                <span>Transferencia bancaria directa</span>
+              </label>
+              <div class="bev-payment-option__desc">
+                <p>Realiza tu transferencia directamente a nuestra cuenta bancaria editorial. Te enviaremos los datos exactos y la confirmación de despacho una vez validado el pedido.</p>
+              </div>
+            </div>
+
+            <div class="bev-payment-option" data-payment-option="whatsapp">
+              <label class="bev-payment-option__label">
+                <input type="radio" name="payment_method" value="whatsapp">
+                <span>Coordinar pago y envío por WhatsApp</span>
+              </label>
+              <div class="bev-payment-option__desc" hidden>
+                <p>Envía el resumen de tus libros directamente a nuestro WhatsApp editorial para confirmar disponibilidad, envío y método de pago al instante.</p>
+                <button type="button" id="buyWhatsApp" class="bev-checkout-btn bev-btn-whatsapp bev-checkout-btn--full">
+                  <i class="bi bi-whatsapp" aria-hidden="true"></i>
+                  Enviar pedido por WhatsApp
+                </button>
+              </div>
+            </div>
+
+            <div class="bev-payment-option" data-payment-option="gmail">
+              <label class="bev-payment-option__label">
+                <input type="radio" name="payment_method" value="gmail">
+                <span>Coordinar por correo electrónico (Gmail)</span>
+              </label>
+              <div class="bev-payment-option__desc" hidden>
+                <p>Abre un borrador de correo con el listado detallado de tu selección para coordinar el envío con nuestro equipo.</p>
+                <button type="button" id="buyEmail" class="bev-checkout-btn bev-btn-email bev-checkout-btn--full">
+                  <i class="bi bi-envelope" aria-hidden="true"></i>
+                  Enviar pedido por Gmail
+                </button>
+              </div>
+            </div>
+          </fieldset>
+
+          <a href="tel:+573144559506" class="bev-btn-help">
+            <i class="bi bi-telephone" aria-hidden="true"></i>
+            ¿Necesitas ayuda? Llámanos
+          </a>
+
+          <p class="bev-privacy-note">
+            Tus datos personales se utilizarán únicamente para gestionar tu pedido, coordinar la entrega de tus ejemplares y brindarte soporte editorial.
+          </p>
+
+          <label class="bev-check-field bev-check-field--terms" for="acceptTerms">
+            <input type="checkbox" id="acceptTerms" name="accept_terms" class="bev-check-input" required>
+            <span>He leído y estoy de acuerdo con los términos y condiciones <span class="bev-required" aria-hidden="true">*</span></span>
+          </label>
+
+          <button type="submit" id="placeOrderBtn" class="bev-checkout-btn bev-checkout-btn--primary bev-checkout-btn--full">
+            Realizar el pedido
+          </button>
+
+          <div class="bev-order-back">
+            <button type="button" class="bev-checkout-link js-go-cart">
+              <i class="bi bi-arrow-left" aria-hidden="true"></i>
+              Volver al carrito
+            </button>
+          </div>
+        </aside>
+      </form>
+    </section>
+    {% endif %}
+
   </div>
 </main>
 {% endblock %}
+
 {% block extra_js %}
-  <script type="module" src="{% static 'carrito/js/carritopage.js' %}"></script>
+  <script type="module" src="{% static 'carrito/js/carritopage.js' %}?v=checkout2"></script>
 {% endblock %}

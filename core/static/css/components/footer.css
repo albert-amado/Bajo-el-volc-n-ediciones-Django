@@ -50,8 +50,6 @@
   background-color: var(--bg-body);
 }
 
-<<<<<<< HEAD
-=======
 @media (max-width: 767px) {
   .bev-footer {
     padding-top: 2.25rem;
@@ -88,4 +86,3 @@
 .text-footer.text-md-footer {
     background-color: var(--footer-bg);
 }
->>>>>>> main

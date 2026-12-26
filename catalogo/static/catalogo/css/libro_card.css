@@ -12,12 +12,37 @@
   overflow: hidden;
   cursor: pointer;
   aspect-ratio: 2 / 3;
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.18);
-  transition: box-shadow 0.3s ease;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-md);
+  transition: transform var(--duration-fast) var(--ease-editorial),
+    box-shadow var(--duration-fast) var(--ease-editorial),
+    border-color var(--duration-fast) var(--ease-editorial);
+}
+
+.libro-card__cover::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background-color: var(--accent-subtle);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--duration-fast) var(--ease-editorial);
+  z-index: 3;
+  pointer-events: none;
 }
 
 .libro-card:hover .libro-card__cover {
-  box-shadow: 0 14px 26px rgba(0, 0, 0, 0.24);
+  transform: translateY(-6px);
+  border-color: var(--accent-subtle-soft);
+  box-shadow: var(--shadow-xl-soft);
+}
+
+.libro-card:hover .libro-card__cover::after {
+  transform: scaleX(1);
 }
 
 .libro-card__cover img {
@@ -25,12 +50,13 @@
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.4s ease, filter 0.4s ease;
+  transition: transform var(--duration-fast) var(--ease-editorial),
+    filter var(--duration-fast) var(--ease-editorial);
 }
 
 .libro-card:hover .libro-card__cover img {
-  transform: scale(1.05);
-  filter: brightness(0.45);
+  transform: scale(1.03);
+  filter: brightness(0.5);
 }
 
 .libro-card__overlay {
@@ -40,10 +66,10 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+  gap: 0.55rem;
   padding: 1rem;
   opacity: 0;
-  transition: opacity 0.35s ease;
+  transition: opacity var(--duration-fast) var(--ease-editorial);
 }
 
 .libro-card:hover .libro-card__overlay {
@@ -52,57 +78,60 @@
 
 .libro-card__overlay-btn {
   width: 100%;
-  padding: 9px 12px;
+  padding: 0.55rem 0.75rem;
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   border: none;
+  border-radius: var(--radius-sm);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  transition: background 0.2s, color 0.2s;
+  transition: background-color var(--duration-fast) var(--ease-editorial),
+    color var(--duration-fast) var(--ease-editorial),
+    opacity var(--duration-fast) var(--ease-editorial);
   text-decoration: none;
 }
 
 .libro-card__overlay-btn--carrito {
-  background: var(--bg-body);
+  background-color: var(--bg-surface-card);
   color: var(--text-primary);
 }
 
 .libro-card__overlay-btn--carrito:hover {
-  background: var(--bg-body);
-  color: var(--text-primary);
+  opacity: 0.92;
 }
 
 .libro-card__overlay-btn--detalle {
-  background: transparent;
-  color: var(--text-primary);
-  border: 1px solid var(--border-soft);
+  background-color: transparent;
+  color: var(--pr-white);
+  border: 1px solid var(--pr-white);
 }
 
 .libro-card__overlay-btn--detalle:hover {
-  background: var(--bg-body);
+  background-color: var(--bg-surface-card);
   color: var(--text-primary);
+  border-color: var(--bg-surface-card);
 }
 
 .libro-card__etiqueta {
-    position: absolute;
-    top: -15px;
-    left: 0px;
-    z-index: 3;
-    display: flex;
-    align-items: center;
-    gap: 0px;
-    font-size: xx-small;
-    font-weight: 800;
-    padding: 8px 83px 8px 1px;
-    text-transform: uppercase;
-    letter-spacing: 0.2em;
-    color: var(--pr-white);
-    clip-path: polygon(0 0, 100% 0, 88% 50%, 100% 100%, 0 100%);
+  position: absolute;
+  top: -15px;
+  left: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  font-size: xx-small;
+  font-weight: 800;
+  padding: 8px 83px 8px 1px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--pr-white);
+  clip-path: polygon(0 0, 100% 0, 88% 50%, 100% 100%, 0 100%);
 }
 
 .libro-card__etiqueta i {
@@ -112,16 +141,16 @@
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.25);
+  background: var(--pr-glass-light-25);
   font-size: 0.6rem;
 }
 
 .libro-card__etiqueta--pre {
-  background: var( --pr-etiqueta-preventa);
+  background: var(--pr-etiqueta-preventa);
 }
 
 .libro-card__etiqueta--nue {
-  background: var( --pr-etiqueta-nuevo);
+  background: var(--pr-etiqueta-nuevo);
 }
 
 .libro-card__etiqueta--des {
@@ -129,13 +158,22 @@
 }
 
 .libro-card__titulo {
-    font-family: var(--font-body);
-    font-size: 1.4rem;
-    font-weight: 200;
-    letter-spacing: 0.01em;
-    color: var(--text-primary);
-    margin: 0.65rem 0 0;
-    line-height: 1.75;
-    text-align: center;
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--text-primary);
+  margin: 0.85rem 0 0.25rem;
+  line-height: 1.38;
+  text-align: center;
+}
+
+.libro-card__precio {
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text-body);
+  letter-spacing: 0.02em;
+  text-align: center;
 }
 

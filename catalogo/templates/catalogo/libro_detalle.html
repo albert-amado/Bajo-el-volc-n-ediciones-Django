@@ -1,6 +1,7 @@
 {% extends "core/base.html" %}
 {% load static %}
 {% load humanize %}
+{% load l10n %}
 
 {% block title %}{{ libro.titulo }} - Bajo el Volcán{% endblock %}
 
@@ -14,7 +15,7 @@
     <div class="bev-book-hero mb-4 mb-lg-5">
       <p class="bev-book-kicker mb-2 mt-3">Detalle del libro</p>
       <h1 class="bev-book-page-title mb-3">{{ libro.titulo }}</h1>
-      <div class="bev-section-line"></div>
+      <div class="bev-section-line js-reveal"></div>
     </div>
 
     <div class="mb-4">
@@ -37,7 +38,7 @@
           class="bev-book-detail-image"
         />
 
-        <section class="bev-detail-block bev-detail-block--under-cover">
+        <section class="bev-detail-block bev-detail-block--under-cover bev-reveal js-reveal">
           <p class="bev-detail-label mb-2">Ficha técnica</p>
           <div class="bev-tech-sheet mb-0">
             <div class="bev-tech-row">
@@ -101,12 +102,12 @@
           <span class="bev-eyebrow mb-0">Detalle del libro</span>
         </div>
 
-        <section class="bev-detail-block mb-4">
+        <section class="bev-detail-block mb-4 bev-reveal js-reveal">
           <p class="bev-detail-label mb-2">Frase destacada</p>
           <blockquote class="bev-detail-quote mb-0">{{ libro.frase }}</blockquote>
         </section>
 
-        <section class="bev-detail-block mb-4">
+        <section class="bev-detail-block mb-4 bev-reveal js-reveal" data-reveal-delay="80">
           <p class="bev-detail-label mb-2">Descripción</p>
           <p class="bev-detail-description mb-0">{{ libro.descripcion }}</p>
         </section>
@@ -115,9 +116,11 @@
           <button
             id="addToCartBtn"
             class="btn bev-btn-gold js-btn-carrito"
+            data-libro-id="{{ libro.id }}"
             data-id="{{ libro.id }}"
             data-titulo="{{ libro.titulo }}"
-            data-precio="{{ libro.precio }}"
+            data-precio="{{ libro.precio|unlocalize }}"
+            data-imagen="{% if libro.imagen %}{{ libro.imagen.url }}{% endif %}"
           >
             <i class="bi bi-bag-plus me-2"></i>Agregar al carrito
           </button>
@@ -126,7 +129,7 @@
           </a>
         </div>
 
-        <section class="bev-author-box mt-4 pt-4">
+        <section class="bev-author-box mt-4 pt-4 bev-reveal bev-reveal--fade js-reveal">
           <div class="d-flex align-items-start gap-4 flex-column flex-md-row">
             {% if autor.foto %}
               <img

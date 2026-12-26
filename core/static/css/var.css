@@ -71,6 +71,14 @@
   --site-bg-repeat:   repeat;
   --site-bg-size:     950px;
   --site-bg-position: top left;
+
+  /* Radios y movimiento editorial */
+  --radius-sm:        6px;
+  --radius-md:        12px;
+  --radius-lg:        18px;
+  --ease-editorial:   cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast:    220ms;
+  --duration-reveal:  650ms;
 }
 
 /* ============================================
@@ -79,13 +87,20 @@
 :root,
 [data-bs-theme="light"] {
   /* --- FONDOS --- */
-  --navbar-bg-image-book: var(--pr-white);        /* #FFFFFF */
-  --bg-body:          var(--pr-white);             /* #FFFFFF — fondo general */
-  --bg-surface:       var(--pr-white);             /* #FFFFFF — superficie base */
-  --bg-surface-alt:   var(--pr-gray-100);          /* #FAFAFA — separación sutil de secciones */
-  --bg-surface-card:  var(--pr-white);             /* #FFFFFF — tarjetas */
-  --bg-elevated:      var(--pr-gray-400);             /* #FFFFFF — modales/dropdowns */
-  --bg-hover:         var(--pr-gray-100);          /* #FAFAFA — hover elementos */
+  --navbar-bg-image-book: var(--pr-white);         /* #FFFFFF */
+  --bg-body:          #F7F4EE;                     /* papel editorial cálido */
+  --bg-surface:       #FBF9F5;                     /* superficie papel elevado */
+  --bg-surface-alt:   #EFECE6;                     /* arena suave */
+  --bg-surface-card:  var(--pr-white);             /* #FFFFFF — tarjetas con contraste real */
+  --bg-elevated:      var(--pr-gray-400);          /* modales/dropdowns */
+  --bg-hover:         #EFECE6;                     /* hover suave sobre papel */
+  --bg-band-alt:      #EFECE6;                     /* banda alterna arena/piedra */
+  --brand-accent:     var(--pr-gray-1200);         /* #F23838 — acento focal de marca */
+  --brand-petrol:     var(--pr-gray-1500);         /* #182B3A — azul petróleo marca */
+  --accent-subtle:    #4A6073;                     /* azul pizarra editorial sutil para ornamentos y hover */
+  --accent-subtle-soft: rgba(24, 43, 58, 0.35);    /* borde sutil en hover */
+  --btn-shine:        rgba(255, 255, 255, 0.24);   /* brillo diagonal sutil en botones */
+  --navbar-scrolled-bg: rgba(247, 244, 238, 0.88);
   --site-bg-image:    url("../assets/img/fondos/patron_claro.png");
   --bg-patron-volcan: url("../assets/img/fondos/patron_claro.png");
 
@@ -93,7 +108,7 @@
   --text-primary: var(--pr-black);   /* #000000 */
   --text-body:    var(--pr-black);   /* #000000 */
   --text-heading: var(--pr-black);   /* #000000 */
-  --border-soft:  var(--pr-gray-200); /* #E5E5E5 */
+  --border-soft:  #E2DDD3;           /* borde cálido editorial */
 
   /* --- TOPBAR --- */
   --topbar-bg:     var(--pr-gray-1500); /* #182B3A */
@@ -117,11 +132,18 @@
   /* --- FONDOS --- */
   --navbar-bg-image-book: var(--pr-black);       /* #000000 */
   --bg-body:          var(--pr-dark-900);         /* #141414 — fondo general */
-  --bg-surface:       var(--pr-dark-900);         /* #141414 — superficie base */
-  --bg-surface-alt:   var(--pr-dark-800);         /* #252626 — tono central, separación de secciones */
-  --bg-surface-card:  var(--pr-dark-800);         /* #252626 — tarjetas */
-  --bg-elevated:      var(--pr-dark-700);         /* #313333 — modales/dropdowns */
-  --bg-hover:         var(--pr-dark-700);         /* #313333 — hover elementos */
+  --bg-surface:       #18181B;                    /* superficie base elevada */
+  --bg-surface-alt:   var(--pr-dark-800);         /* #19191A — superficie alterna */
+  --bg-surface-card:  #202124;                    /* tarjetas con contraste real en oscuro */
+  --bg-elevated:      var(--pr-dark-700);         /* modales/dropdowns */
+  --bg-hover:         #27282C;                    /* hover elementos oscuro */
+  --bg-band-alt:      #1B1C20;                    /* banda alterna oscura */
+  --brand-accent:     #FF5252;                    /* acento focal en oscuro */
+  --brand-petrol:     #2B4C66;
+  --accent-subtle:    #7B9BB3;                    /* azul pizarra claro sutil en oscuro */
+  --accent-subtle-soft: rgba(123, 155, 179, 0.45);
+  --btn-shine:        rgba(255, 255, 255, 0.16);  /* brillo diagonal sutil en oscuro */
+  --navbar-scrolled-bg: rgba(20, 20, 20, 0.86);
   --site-bg-image:    url("../assets/img/fondos/fondo_oscuro.png");
   --bg-patron-volcan: url("../assets/img/fondos/fondo_oscuro.png");
 

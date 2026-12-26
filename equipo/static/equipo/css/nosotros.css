@@ -1,233 +1,261 @@
-.bev-nosotros {
+.bev-nosotros-section {
+  background-color: var(--bg-body);
   background-image: var(--bg-patron-volcan);
   min-height: 100vh;
   color: var(--text-primary);
 }
 
-.bev-info-card {
-    border: 1px solid var(--border-soft);
-    border-radius: 12px;
-    transition: transform 0.3s ease;
-    position: relative;
-    overflow: hidden;
-    background-color: var(--bg-surface-alt);
+.bev-nosotros-container {
+  max-width: 1320px;
+}
+
+.bev-nosotros-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 1.4rem + 2vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  color: var(--text-heading);
+}
+
+/* === Sello de agua fuera del flujo normal === */
+.bev-watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 140px;
+  max-width: 45%;
+  height: auto;
+  opacity: 0.08;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+/* === Columna izquierda: ¿Quiénes somos? === */
+@media (min-width: 992px) {
+  .bev-about-col {
+    position: sticky;
+    top: 110px;
+    z-index: 10;
+  }
+}
+
+.bev-about-card {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-surface-card);
+  border: 1px solid var(--border-soft);
+  border-top: 3px solid var(--brand-accent);
+  border-radius: var(--radius-md);
+  padding: 2rem;
+  box-shadow: var(--shadow-md);
+  transition: box-shadow var(--duration-fast) var(--ease-editorial);
+}
+
+.bev-about-card:hover {
+  box-shadow: var(--shadow-xl-soft);
+}
+
+.bev-about-card__content {
+  position: relative;
+  z-index: 1;
+}
+
+.bev-about-card__icon {
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--brand-accent);
+}
+
+.bev-about-card__title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.4rem, 1.15rem + 0.8vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text-heading);
+  text-align: left;
+}
+
+.bev-about-card__text {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.78;
+  color: var(--text-body);
 }
 
 .bev-social-section {
-  background-color: transparent;
-  border-left: 2px solid var(--pr-gray-1200);
-  padding: 1.5rem 2rem;
-  margin-top: 1.5rem;
-  border-radius: 2px;
+  background-color: var(--bg-hover);
+  border-left: 3px solid var(--brand-accent);
+  border-radius: var(--radius-sm);
+  padding: 0.95rem 1.15rem;
 }
 
-.bev-social-section p {
-  font-size: 1.15rem;
+.bev-social-text {
+  font-family: var(--font-body);
+  font-size: 0.94rem;
   font-weight: 500;
-  color: var(--pr-gray-1200);
+  color: var(--text-body);
   line-height: 1.6;
-  letter-spacing: 0.01em;
 }
 
 .bev-instagram-link {
   display: inline-flex;
   align-items: center;
-  color: var(--pr-gray-1200);
+  gap: 0.35rem;
+  margin-left: 0.25rem;
+  color: var(--brand-accent);
   text-decoration: none;
-  font-weight: 600;
+  font-weight: 700;
   border-bottom: 1px solid transparent;
-  transition: border-color 0.25s ease, opacity 0.25s ease;
-  letter-spacing: 0.02em;
+  transition: border-color var(--duration-fast) var(--ease-editorial),
+    opacity var(--duration-fast) var(--ease-editorial);
 }
 
 .bev-instagram-link:hover {
-  border-bottom-color: var(--pr-gray-1200);
+  border-bottom-color: var(--brand-accent);
   opacity: 0.85;
 }
 
-.bev-info-sello {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 220px;
-  height: 220px;
-  opacity: 0.15;
-  pointer-events: none;
-  z-index: 0;
+.bev-instagram-icon {
+  flex-shrink: 0;
 }
 
-.bev-info-sello img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+/* === Columna derecha: Equipo === */
+.bev-team-header {
+  text-align: left;
 }
 
-.bev-info-icon {
-  font-size: 2.5rem;
-  color: var(--pr-gray-1500);
-  position: relative;
-  z-index: 1;
+.bev-team-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.45rem, 1.2rem + 0.9vw, 1.9rem);
+  font-weight: 700;
+  color: var(--text-heading);
+  line-height: 1.25;
 }
 
-.bev-info-card h4 {
-    font-family: var(--font-heading);
-    font-weight: 700;
-    line-height: 1.2;
-    color: var(--text-primary);
-    position: relative;
-    z-index: 1;
-    text-align: center;
-}
-
-.bev-info-card p {
-  font-size: 1.2rem;
-  font-weight: 500;
-  line-height: 1.7;
-  color: var(--text-primary);
-  position: relative;
-  z-index: 1;
+.bev-team-line {
+  height: 2px;
+  width: 64px;
+  background-color: var(--brand-accent);
+  border-radius: var(--radius-sm);
 }
 
 .bev-team-card {
-    background-color: var(--bg-surface-alt);
-    border: 1px solid var(--border-soft);
-    border-radius: 16px;
-    border-left: 5px solid var(--pr-gray-1500);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    position: relative;
-    overflow: hidden;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-surface-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  transition: transform var(--duration-fast) var(--ease-editorial),
+    box-shadow var(--duration-fast) var(--ease-editorial),
+    border-color var(--duration-fast) var(--ease-editorial);
+}
+
+.bev-team-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 4px;
+  background-color: var(--brand-accent);
+  transform: scaleY(0);
+  transform-origin: top center;
+  transition: transform var(--duration-fast) var(--ease-editorial);
+  z-index: 2;
+  pointer-events: none;
 }
 
 .bev-team-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 12px 32px var(--pr-glass-dark-12);
-  border-left-color: var(--pr-gray-400);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-xl-soft);
 }
 
-.bev-team-sello {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 160px;
-  height: 160px;
-  opacity: 0.25;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.bev-team-sello img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.bev-team-cargo {
-    color: var(--text-primary);
-    background-color: var(--bg-body);
-    font-size: larger;
+.bev-team-card:hover::before {
+  transform: scaleY(1);
 }
 
 .bev-team-avatar {
-  width: clamp(90px, 12vw, 160px);
-  height: clamp(90px, 12vw, 160px);
+  width: 100px;
+  height: 100px;
+  min-width: 100px;
+  min-height: 100px;
+  flex-shrink: 0;
   border-radius: 50%;
-  overflow: hidden;
-  border: 4px solid var(--pr-gray-1500);
-  position: relative;
-  z-index: 1;
-  box-shadow: 0 6px 20px var(--pr-glass-dark-15);
-}
-
-.bev-team-avatar img {
-  width: 100%;
-  height: 100%;
   object-fit: cover;
   object-position: top;
-}
-
-.bev-team-card h4 {
-  font-size: 1.1rem;
-  color: var(--text-primary);
+  display: block;
+  border: 3px solid var(--border-soft);
   position: relative;
   z-index: 1;
+  box-shadow: var(--shadow-md);
+  transition: border-color var(--duration-fast) var(--ease-editorial);
 }
 
+.bev-team-card:hover .bev-team-avatar {
+  border-color: var(--brand-accent);
+}
 
-.bev-team-divider {
-  height: 2px;
-  width: 40px;
-  background-color: var(--pr-gray-1500);
-  border-radius: 2px;
+.bev-team-body {
   position: relative;
   z-index: 1;
+  flex: 1;
+  min-width: 0;
+}
+
+.bev-team-name {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-heading);
+  line-height: 1.3;
+}
+
+.bev-team-role {
+  display: inline-block;
+  padding: 0.2rem 0.7rem;
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-hover);
+  border: 1px solid var(--border-soft);
+  color: var(--brand-accent);
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.3;
 }
 
 .bev-team-bio {
-    font-size: larger;
-    color: var(--text-body);
-    line-height: 1.65;
-    position: relative;
-    z-index: 1;
-    margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--text-body);
 }
-<<<<<<< HEAD
 
-=======
-@media (min-width: 1200px) {
-    .h1, h1 {
-        font-size: xx-large;
-        font-weight: 700;
-        font-family: var(--font-heading);
-        background-color: var(--bg-body);
-        color: var(--pr-gray-1200);
-    }
-}
-/* === Responsive === */
-@media (max-width: 575px) {
-  .bev-info-card,
-  .bev-team-card {
-    padding: 1.25rem !important;
+@media (max-width: 991.98px) {
+  .bev-team-header {
+    text-align: center;
   }
 
-  .bev-info-card h4 {
-    font-size: 1.4rem;
-  }
-
-  .bev-info-card p {
-    font-size: 1rem;
-  }
-
-  .bev-info-sello {
-    width: 150px;
-    height: 150px;
-  }
-
-  .bev-team-sello {
-    width: 120px;
-    height: 120px;
-  }
-
-  .bev-team-avatar {
-    width: 120px;
-    height: 120px;
-  }
-
-  .bev-team-card h4 {
-    font-size: 1rem;
+  .bev-team-line {
+    margin-inline: auto;
   }
 }
->>>>>>> main
-.bev-display-4{
-  background-color: var(--pr-gray-1500)
-}
-.fw-bold {
-    color: var(--text-primary);
-    font-family: var(--font-heading);
-}
-.bev-quienes-text {
-    font-size: larger;
-    font-weight: 200;
-    color: var(--text-primary);
+
+@media (prefers-reduced-motion: reduce) {
+  .bev-about-card,
+  .bev-team-card,
+  .bev-team-card::before,
+  .bev-team-avatar,
+  .bev-instagram-link {
+    transition: none;
+  }
+
+  .bev-team-card:hover {
+    transform: none;
+  }
 }

@@ -20,7 +20,9 @@
 {% block content %}
 <main>
     {% include "includes/carrusel_hero.html" %}<!--Linea corregir-->
-    {% include "catalogo/includes/libros_seccion.html" %}
+    <div class="bev-reveal bev-reveal--fade js-reveal">
+      {% include "catalogo/includes/libros_seccion.html" %}
+    </div>
     {% include "noticias/listado_inicio.html" %}
     {% include "home/seccion_autores.html" %}
 </main>

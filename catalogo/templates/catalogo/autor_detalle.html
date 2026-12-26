@@ -32,10 +32,10 @@
         {% endif %}
       </div>
 
-      <div class="autor-info-card">
+      <div class="autor-info-card bev-reveal bev-reveal--right js-reveal">
         <span class="bev-section-tag">{{ autor.nacionalidad }}</span>
         <h1 class="display-5 fw-bold mb-3">{{ autor.nombre }}</h1>
-        <div class="bev-divider mb-4"></div>
+        <div class="bev-divider mb-4 js-reveal"></div>
         <p class="bev-author-bio mb-0">{{ autor.bio }}</p>
       </div>
     </div>
@@ -51,7 +51,8 @@
       {% for libro in autor.libros.all %}
         <div class="col-12 col-sm-6 col-md-4 col-lg-3 mb-4">
           <a href="{% url 'catalogo:detalle_libro' libro.slug %}"
-            class="card h-100 bev-book-card-v2 text-decoration-none d-block"
+            class="card h-100 bev-book-card-v2 text-decoration-none d-block bev-reveal bev-reveal--scale js-reveal"
+            data-reveal-delay="{% cycle '0' '70' '140' '210' %}"
           >
             <div class="bev-book-cover-v2">
               <img

@@ -2,146 +2,239 @@
 {% load static %}
 
 {% block title %}{{ noticia.titulo }} - Noticias | Bajo el Volcán{% endblock %}
+{% block meta_description %}{{ noticia.resumen|default:noticia.titulo }}{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" />
-
-<link rel="stylesheet" href="{% static 'noticias/css/noticia_detalle.css' %}" />
+<link rel="stylesheet" href="{% static 'noticias/css/noticia_detalle.css' %}?v=noticias2" />
 {% endblock %}
+
 {% block content %}
-<main class="bev-noticia-detalle mt-0 pt-5">
-  <article class="container py-5">
-    <a href="{% url 'noticias:lista' %}" class="bev-back-link mb-4 d-inline-flex align-items-center gap-2">
-      <i class="bi bi-arrow-left"></i> Volver a noticias
-    </a>
+<main class="bev-noticia-detalle">
+  <article class="bev-detalle-shell">
+    <div class="bev-article-column">
+      <a href="{% url 'noticias:lista' %}" class="bev-back-link">
+        <i class="bi bi-arrow-left" aria-hidden="true"></i>
+        <span>Volver a noticias</span>
+      </a>
 
-    <div class="bev-noticia-card-detalle">
-      <header class="mb-4">
-        <span class="bev-categoria-badge bev-cat-{{ noticia.categoria }}">
-          {{ noticia.get_categoria_display }}
-        </span>
-        <h1 class="display-5 fw-bold mt-3 mb-2">{{ noticia.titulo }}</h1>
-        <p class="bev-noticia-fecha mb-0">
-          <i class="bi bi-calendar3 me-1"></i>{{ noticia.fecha|date:"d M Y" }}
-        </p>
-      </header>
+      <div class="bev-article-card">
+        <header class="bev-article-header">
+          <div class="bev-article-meta">
+            <span class="bev-detalle-badge bev-cat-{{ noticia.categoria|lower }}">
+              {{ noticia.get_categoria_display }}
+            </span>
+            <time class="bev-detalle-fecha" datetime="{{ noticia.fecha|date:'Y-m-d' }}">
+              <i class="bi bi-calendar3" aria-hidden="true"></i>
+              <span>{{ noticia.fecha|date:"d M Y" }}</span>
+            </time>
+          </div>
 
-      {% if noticia.imagen %}
-        <figure class="bev-noticia-figure mb-4">
-          <img src="{{ noticia.imagen.url }}" alt="{{ noticia.titulo }}" loading="lazy">
-        </figure>
-      {% endif %}
+          <h1 class="bev-article-title">{{ noticia.titulo }}</h1>
+        </header>
 
-      <p class="lead">{{ noticia.resumen }}</p>
-      <div class="bev-noticia-contenido mt-3">
-        <p>{{ noticia.contenido }}</p>
+        {% if noticia.imagen %}
+          <figure class="bev-noticia-figure">
+            <img src="{{ noticia.imagen.url }}" alt="{{ noticia.titulo }}" decoding="async" />
+          </figure>
+        {% endif %}
+
+        {% if noticia.resumen %}
+          <p class="bev-noticia-lead">{{ noticia.resumen }}</p>
+        {% endif %}
+
+        <div class="bev-noticia-contenido">{{ noticia.contenido }}</div>
+
+        {% if noticia.enlace_pdf %}
+          <div class="bev-article-pdf">
+            <a class="bev-btn-noticia-pdf" href="{{ noticia.enlace_pdf }}" target="_blank" rel="noopener noreferrer">
+              <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>
+              <span>Ver PDF relacionado</span>
+              <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+            </a>
+          </div>
+        {% endif %}
       </div>
+    </div>
 
-      {% if noticia.albumes.all %}
-        <section class="bev-noticia-galeria my-5">
-          <h2 class="h3 mb-4">Galería del evento</h2>
+    {% if noticia.albumes.all %}
+      <section class="bev-noticia-galeria bev-reveal js-reveal" aria-label="Galería del evento">
+        <header class="bev-galeria-header">
+          <span class="bev-section-tag">Registro visual</span>
+          <h2 class="bev-galeria-title">Galería del evento</h2>
+          <div class="bev-divider js-reveal"></div>
+        </header>
 
-          {% for album in noticia.albumes.all %}
-            <div class="mb-5">
-              <div class="mb-3">
-                <h5 class="text-dark mb-1">{{ album.titulo }}</h5>
-                {% if album.libro %}
-                  <p class="text-muted mb-1 small"><strong>Libro:</strong> {{ album.libro }}</p>
-                {% endif %}
-                {% if album.autor %}
-                  <span class="text-danger fw-bold">{{ album.autor }}</span>
-                {% endif %}
-              </div>
-
-              <div class="row g-3">
-                {% for item in album.multimedia.all %}
-
-                  {% if item.tipo == "imagen" and item.imagen %}
-                    <div class="col-12 col-md-4">
-                      <a href="{{ item.imagen.url }}"
-                         class="glightbox d-block rounded overflow-hidden shadow-sm"
-                         data-gallery="gallery-{{ album.id }}"
-                         data-title="{{ item.titulo_o_descripcion }}">
-                        <img src="{{ item.imagen.url }}" alt="{{ item.titulo_o_descripcion }}" class="w-100" style="height: 500px; object-fit: cover;" loading="lazy">
-                      </a>
-                    </div>
-
-                  {% elif item.tipo == "video" %}
-                    <div class="col-12 col-md-4">
-                      {% if item.video_url %}
-                        <a href="{{ item.video_url }}"
-                           class="glightbox bev-video-thumb d-block rounded overflow-hidden shadow-sm position-relative"
-                           data-gallery="gallery-{{ album.id }}"
-                           data-type="video"
-                           data-title="{{ item.titulo_o_descripcion }}">
-                          <span class="bev-play-icon"><i class="bi bi-play-circle-fill"></i></span>
-                        </a>
-                      {% elif item.video_archivo %}
-                        <a href="{{ item.video_archivo.url }}"
-                           class="glightbox bev-video-thumb d-block rounded overflow-hidden shadow-sm position-relative"
-                           data-gallery="gallery-{{ album.id }}"
-                           data-type="video"
-                           data-title="{{ item.titulo_o_descripcion }}">
-                          <span class="bev-play-icon"><i class="bi bi-play-circle-fill"></i></span>
-                        </a>
-                      {% endif %}
-                    </div>
-
-                  {% elif item.tipo == "documento" and item.archivo_documento %}
-                    <div class="col-12 col-md-4">
-                      <a href="{{ item.archivo_documento.url }}" target="_blank" rel="noopener noreferrer"
-                         class="bev-documento-card d-flex align-items-center gap-2 p-3 rounded shadow-sm h-100">
-                        <i class="bi bi-file-earmark-arrow-down fs-3"></i>
-                        <span>Descargar {{ item.titulo_o_descripcion|default:"documento" }}</span>
-                      </a>
-                    </div>
+        {% for album in noticia.albumes.all %}
+          <div class="bev-album-block">
+            <div class="bev-album-header">
+              <div class="bev-album-info">
+                <h3 class="bev-album-title">{{ album.titulo }}</h3>
+                <div class="bev-album-submeta">
+                  {% if album.libro %}
+                    <span><strong>Libro:</strong> {{ album.libro }}</span>
                   {% endif %}
-
-                {% endfor %}
-              </div>
-            </div>
-          {% endfor %}
-        </section>
-      {% endif %}
-
-      {% if noticia.participacion_set.all %}
-        <section class="bev-noticia-participantes my-5">
-          <h2 class="h3 mb-4 text-center">Participantes</h2>
-          <div class="row justify-content-center g-4">
-            {% for participacion in noticia.participacion_set.all %}
-              <div class="col-6 col-md-4 text-center">
-                <div class="bev-participante-avatar mx-auto mb-3">
-                  {% if participacion.autor.foto %}
-                    <img src="{{ participacion.autor.foto.url }}" alt="{{ participacion.autor.nombre }}" class="w-100 h-100 object-fit-cover">
+                  {% if album.autor %}
+                    <span class="bev-album-author">{{ album.autor }}</span>
                   {% endif %}
                 </div>
-                <h5 class="mb-1">{{ participacion.autor.nombre }}</h5>
-                {% if participacion.etiqueta %}
-                  <span class="bev-etiqueta-rol" style="background-color: var({{ participacion.etiqueta.color_css }}, var(--pr-gray-1500));">
-                    {{ participacion.etiqueta.nombre }}
+              </div>
+              {% with total_media=album.multimedia.all|length %}
+                {% if total_media %}
+                  <span class="bev-album-count">
+                    {{ total_media }} {% if total_media == 1 %}elemento{% else %}elementos{% endif %}
+                  </span>
+                {% endif %}
+              {% endwith %}
+            </div>
+
+            <div class="bev-gallery-grid">
+              {% for item in album.multimedia.all %}
+                {% if item.tipo == "imagen" and item.imagen %}
+                  <a
+                    href="{{ item.imagen.url }}"
+                    class="glightbox bev-gallery-item bev-gallery-item--image"
+                    data-gallery="gallery-{{ album.id }}"
+                    data-title="{{ item.titulo_o_descripcion }}"
+                  >
+                    <img
+                      src="{{ item.imagen.url }}"
+                      alt="{{ item.titulo_o_descripcion|default:album.titulo }}"
+                      class="bev-gallery-media"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span class="bev-gallery-overlay" aria-hidden="true">
+                      <span class="bev-gallery-overlay__icon">
+                        <i class="bi bi-zoom-in"></i>
+                      </span>
+                      {% if item.titulo_o_descripcion %}
+                        <span class="bev-gallery-overlay__caption">{{ item.titulo_o_descripcion }}</span>
+                      {% endif %}
+                    </span>
+                  </a>
+
+                {% elif item.tipo == "video" %}
+                  {% if item.video_url %}
+                    <a
+                      href="{{ item.video_url }}"
+                      class="glightbox bev-gallery-item bev-gallery-item--video"
+                      data-gallery="gallery-{{ album.id }}"
+                      data-type="video"
+                      data-title="{{ item.titulo_o_descripcion }}"
+                    >
+                      <span class="bev-video-placeholder" aria-hidden="true">
+                        <i class="bi bi-film"></i>
+                      </span>
+                      <span class="bev-gallery-overlay bev-gallery-overlay--video" aria-hidden="true">
+                        <span class="bev-gallery-overlay__icon bev-gallery-overlay__icon--play">
+                          <i class="bi bi-play-circle-fill"></i>
+                        </span>
+                        {% if item.titulo_o_descripcion %}
+                          <span class="bev-gallery-overlay__caption">{{ item.titulo_o_descripcion }}</span>
+                        {% endif %}
+                      </span>
+                    </a>
+                  {% elif item.video_archivo %}
+                    <a
+                      href="{{ item.video_archivo.url }}"
+                      class="glightbox bev-gallery-item bev-gallery-item--video"
+                      data-gallery="gallery-{{ album.id }}"
+                      data-type="video"
+                      data-title="{{ item.titulo_o_descripcion }}"
+                    >
+                      <video
+                        class="bev-gallery-media"
+                        preload="metadata"
+                        muted
+                        playsinline
+                        aria-hidden="true"
+                      >
+                        <source src="{{ item.video_archivo.url }}" />
+                      </video>
+                      <span class="bev-gallery-overlay bev-gallery-overlay--video" aria-hidden="true">
+                        <span class="bev-gallery-overlay__icon bev-gallery-overlay__icon--play">
+                          <i class="bi bi-play-circle-fill"></i>
+                        </span>
+                        {% if item.titulo_o_descripcion %}
+                          <span class="bev-gallery-overlay__caption">{{ item.titulo_o_descripcion }}</span>
+                        {% endif %}
+                      </span>
+                    </a>
+                  {% endif %}
+                {% endif %}
+              {% endfor %}
+            </div>
+
+            <div class="bev-docs-grid">
+              {% for item in album.multimedia.all %}
+                {% if item.tipo == "documento" and item.archivo_documento %}
+                  <a
+                    href="{{ item.archivo_documento.url }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="bev-documento-card"
+                  >
+                    <span class="bev-documento-card__icon" aria-hidden="true">
+                      <i class="bi bi-file-earmark-text"></i>
+                    </span>
+                    <span class="bev-documento-card__body">
+                      <span class="bev-documento-card__label">Documento adjunto</span>
+                      <span class="bev-documento-card__title">{{ item.titulo_o_descripcion|default:"Descargar documento" }}</span>
+                    </span>
+                    <span class="bev-documento-card__arrow" aria-hidden="true">
+                      <i class="bi bi-download"></i>
+                    </span>
+                  </a>
+                {% endif %}
+              {% endfor %}
+            </div>
+          </div>
+        {% endfor %}
+      </section>
+    {% endif %}
+
+    {% if noticia.participacion_set.all %}
+      <section class="bev-noticia-participantes bev-reveal js-reveal" aria-label="Participantes">
+        <header class="bev-galeria-header">
+          <span class="bev-section-tag">Voces del encuentro</span>
+          <h2 class="bev-galeria-title">Participantes</h2>
+          <div class="bev-divider js-reveal"></div>
+        </header>
+
+        <div class="bev-participantes-grid">
+          {% for participacion in noticia.participacion_set.all %}
+            <div class="bev-participante-card bev-reveal bev-reveal--scale js-reveal" data-reveal-delay="{% cycle '0' '80' '160' %}">
+              <div class="bev-participante-avatar">
+                {% if participacion.autor.foto %}
+                  <img
+                    src="{{ participacion.autor.foto.url }}"
+                    alt="{{ participacion.autor.nombre }}"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                {% else %}
+                  <span class="bev-participante-fallback" aria-hidden="true">
+                    <i class="bi bi-person"></i>
                   </span>
                 {% endif %}
               </div>
-            {% endfor %}
-          </div>
-        </section>
-      {% endif %}
-
-      {% if noticia.enlace_pdf %}
-        <div class="mt-4">
-          <a class="btn bev-btn-noticia-pdf" href="{{ noticia.enlace_pdf }}" target="_blank" rel="noopener noreferrer">
-            <i class="bi bi-file-earmark-pdf me-2"></i>Ver PDF relacionado
-          </a>
+              <h3 class="bev-participante-nombre">{{ participacion.autor.nombre }}</h3>
+              {% if participacion.etiqueta %}
+                <span class="bev-etiqueta-rol" style="background-color: var({{ participacion.etiqueta.color_css }}, var(--pr-gray-1500));">
+                  {{ participacion.etiqueta.nombre }}
+                </span>
+              {% endif %}
+            </div>
+          {% endfor %}
         </div>
-      {% endif %}
-    </div>
+      </section>
+    {% endif %}
   </article>
 </main>
 {% endblock %}
 
 {% block extra_js %}
-<script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
-
-<!-- Tu lógica separada -->
-<script src="{% static 'noticias/js/noticia_detalle.js' %}"></script>
+<script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js" defer></script>
+<script src="{% static 'noticias/js/noticia_detalle.js' %}?v=noticias2" defer></script>
 {% endblock %}
