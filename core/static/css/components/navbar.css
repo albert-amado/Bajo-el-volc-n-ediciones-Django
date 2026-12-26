@@ -1,15 +1,22 @@
 .bev-navbar {
-  background-color: var(--bg-body);
-  border-bottom: 3px solid var(--border-soft);
-  padding: 1.2rem 0;
-  backdrop-filter: blur(8px);
+    background-color: var(--bg-body);
+    padding: 1.2rem 0;
+    backdrop-filter: blur(8px);
 }
+<<<<<<< HEAD
 
 .bev-navbar-inner {
   display: flex;
   align-items: center;
   position: relative;
 }
+=======
+  .bev-navbar-inner {
+    display: flex;
+    align-items: center;
+    position: relative;
+  }
+>>>>>>> main
 
 .bev-navbar-brand-text {
   flex: 1;
@@ -17,6 +24,7 @@
 }
 
 .bev-brand-main {
+<<<<<<< HEAD
   font-family: var(--font-body);
   font-size: clamp(1.1rem, 5vw, 1.55rem);
   font-weight: 800;
@@ -39,6 +47,51 @@
   object-fit: contain;
   filter: drop-shadow(0 0 6px var(--navbar-logo-glow));
   transition: opacity 0.2s ease;
+=======
+    font-family: var(--font-body);
+    font-size: larger;
+    font-weight: 800;
+    letter-spacing: 0.48em;
+    color: var(--text-primary);
+    line-height: 1.1;
+}
+
+  .bev-brand-sub {
+    font-size: larger;
+    letter-spacing: 0.3rem;
+    text-transform: uppercase;
+    color: var(--pr-gray-1200);
+    margin-top: -2px;
+}
+
+  .bev-logo-desktop {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 6px var(--navbar-logo-glow));
+    transition: opacity 0.2s ease;
+  }
+
+  .bev-logo-desktop:hover {
+    opacity: 0.9;
+  }
+
+  .bev-logo-mobile {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+}
+
+  .bev-navbar .nav-link {
+    position: relative;
+    color: var(--navbar);
+    font-size: 1rem;
+    font-family: var(--font-family);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.6rem 0.9rem;
+    transition: color 0.2s ease, opacity 0.2s ease;
+>>>>>>> main
 }
 
 .bev-logo-desktop:hover {

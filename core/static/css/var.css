@@ -11,11 +11,12 @@
   --pr-gray-1500:     #182B3A; /* azul oscuro — usado en topbar claro */
   --pr-black:         #000000; /* unifica: pr-gray-700, pr-gray-900, pr-black (mismo hex) */
   --pr-black-1100:    #111111; /* negro suave */
+  --res-font-3000:    #abaeb6; /* gris azulado — usado en textos secundarios */
 
   /* Primitivos modo oscuro — escala de superficie */
   --pr-dark-900:      #141414; /* fondo general oscuro, más oscuro que el central */
   --pr-dark-800:      #19191A; /* tono central pedido — tarjetas/superficie alterna oscuro */
-  --pr-dark-700:      #313333; /* más claro — hover/elementos flotantes oscuro */
+  --pr-dark-700:      #171717; /* más claro — hover/elementos flotantes oscuro */
 
   /* Variables de prueba — libres para iterar diseño */
   --pr-test-red:      #F23545;
@@ -74,6 +75,7 @@
   --font-display: "Playfair Display", serif;
   --font-body:    "Lato", sans-serif;
   --font-heading: "Libre Baskerville", serif;
+  --font-family: 'Open Sans', Arial, sans-serif;
 
   --site-bg-repeat:   repeat;
   --site-bg-size:     950px;
@@ -91,7 +93,7 @@
   --bg-surface:       var(--pr-white);             /* #FFFFFF — superficie base */
   --bg-surface-alt:   var(--pr-gray-100);          /* #FAFAFA — separación sutil de secciones */
   --bg-surface-card:  var(--pr-white);             /* #FFFFFF — tarjetas */
-  --bg-elevated:      var(--pr-white);             /* #FFFFFF — modales/dropdowns */
+  --bg-elevated:      var(--pr-gray-400);             /* #FFFFFF — modales/dropdowns */
   --bg-hover:         var(--pr-gray-100);          /* #FAFAFA — hover elementos */
   --site-bg-image:    url("/static/assets/img/fondos/patron_claro.png");
   --bg-patron-volcan: url("/static/assets/img/fondos/patron_claro.png");
@@ -113,8 +115,10 @@
   --navbar-text:      var(--pr-black);  /* #000000 */
   --navbar-accent:    var(--pr-black);  /* #000000 */
   --navbar-logo-glow: rgba(255, 255, 255, 0.3);
-}
 
+   /*---Footer --*/
+   --footer-bg: var(--pr-gray-1500);
+}
 /* ============================================
    5. VARIABLES SEMÁNTICAS — MODO OSCURO
    ============================================ */
@@ -147,6 +151,7 @@
   --navbar-text:      var(--text-primary); /* #f4f4f4 */
   --navbar-accent:    var(--text-primary); /* #f4f4f4 */
   --navbar-logo-glow: rgba(255, 255, 255, 0.15);
+  --footer-bg: var(--bg-body);
 }
 
 /* --- Base de la página --- */

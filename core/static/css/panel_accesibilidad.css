@@ -22,7 +22,7 @@
 }
 .bev-categorias-titulo {
     font-family: var(--font-body);
-    font-size: 0.9rem;
+    font-size: larger;
     font-weight: 900;
     letter-spacing: 0.4em;
     color: var(--text-primary);
@@ -54,8 +54,21 @@
 .texto-accesible {
   font-size: 120%;
 }
+<<<<<<< HEAD
 .libros-sidebar-left {
     position: static;
     width: 100%;
     background-color: var(--bg-surface-alt);
 }
+=======
+
+@media (max-width: 576px) {
+  .btn-accesibilidad-float {
+    bottom: 1rem;
+    right: 1rem;
+    width: 48px;
+    height: 48px;
+    font-size: 1.25rem;
+  }
+}
+>>>>>>> main

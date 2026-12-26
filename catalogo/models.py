@@ -30,10 +30,6 @@ class Autor(models.Model):
         return self.instagram_url.rstrip("/").split("/")[-1].split("?")[0]
 
 class Libro(models.Model):
-    """
-    Catálogo de libros. FK a Autor (M:1) porque el JSON original
-    ya normaliza esta relación vía 'libros_ids' en autores.json.
-    """
 
     class Formato(models.TextChoices):
         FISICO = "FIS", "Libro Físico"
@@ -53,12 +49,10 @@ class Libro(models.Model):
     titulo = models.CharField(max_length=200)
     slug = models.SlugField(max_length=220, unique=True, blank=True)
     autor = models.ForeignKey(
-        Autor, on_delete=models.PROTECT, related_name="libros"
-    )
+        Autor, on_delete=models.PROTECT, related_name="libros")
     genero = models.CharField(max_length=3, choices=Genero.choices)
     formato = models.CharField(
-        max_length=3, choices=Formato.choices, default=Formato.FISICO
-    )
+        max_length=3, choices=Formato.choices, default=Formato.FISICO)
     editorial = models.CharField(max_length=150, default="Bajo el Volcán")
     precio = models.PositiveIntegerField(help_text="Precio en COP, sin decimales")
     anio = models.PositiveSmallIntegerField()
@@ -71,8 +65,7 @@ class Libro(models.Model):
     descripcion = models.TextField()
     frase = models.TextField(blank=True, help_text="Cita destacada del libro")
     separador = models.BooleanField(
-        default=False, help_text="Equivale a 'Si'/'No'/'' del JSON original"
-    )
+        default=False, help_text="Equivale a 'Si'/'No'/'' del JSON original")
     nuevo = models.BooleanField(default=False)
     destacado = models.BooleanField(default=False)
 
