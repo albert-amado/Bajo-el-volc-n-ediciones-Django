@@ -1,22 +1,23 @@
 .libros-seccion {
   background-color: var(--bg-body);
-  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+  border: none;
+  padding-block: clamp(2.75rem, 5vw, 4.5rem);
 }
 
 .libros-seccion .bev-container {
-  max-width: 1380px;
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius-lg);
-  padding-block: clamp(2rem, 4vw, 3.5rem);
-  padding-inline: clamp(1rem, 2.5vw, 2.5rem);
-  box-shadow: var(--shadow-md);
+  max-width: var(--container-max);
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0;
+  padding-block: 0;
+  padding-inline: var(--gutter-x);
+  box-shadow: none !important;
 }
 
 .bev-section-title {
   position: relative;
   font-family: var(--font-heading);
-  font-size: clamp(1.8rem, 1.2rem + 2.2vw, 2.5rem);
+  font-size: clamp(1.75rem, 1.2rem + 2vw, 2.45rem);
   font-weight: 700;
   letter-spacing: 0.015em;
   line-height: 1.2;
@@ -30,9 +31,9 @@
 
 .bev-section-line {
   position: relative;
-  height: 2px;
+  height: 1px;
   width: clamp(72px, 14vw, 120px);
-  background-color: var(--border-soft);
+  background-color: var(--hairline);
   margin: 0.75rem auto 1.5rem;
   border-radius: var(--radius-sm);
   overflow: visible;
@@ -45,12 +46,12 @@
   left: 50%;
   width: 7px;
   height: 7px;
-  background-color: var(--accent-subtle);
+  background-color: var(--brand-accent);
   transform: translate(-50%, -50%) rotate(45deg);
 }
 
 .libros-sidebar-right.bev-sticky {
-  top: 110px;
+  top: 108px;
   z-index: 10;
 }
 

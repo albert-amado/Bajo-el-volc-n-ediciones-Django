@@ -2,7 +2,7 @@
 {% load static %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'contacto/css/contacto.css' %}" />
+<link rel="stylesheet" href="{% static 'contacto/css/contacto.css' %}?v=contacto2" />
 {% endblock %}
 
 {% block title %}Contacto{% endblock %}
@@ -10,162 +10,184 @@
 {% block meta_description %}Contáctanos para consultas sobre nuestro catálogo, envíos o cualquier pregunta sobre Bajo el Volcán Editorial Literaria.{% endblock %}
 
 {% block content %}
-<main class="bev-contacto mt-0 pt-5">
-  <div class="container">
-    <div class="row mb-5">
-      <div class="col-lg-8 mx-auto text-center">
-        <div class="bev-divider mx-auto mb-4 js-reveal"></div>
-        <p class="lead bev-lead">
-          ¿Tienes dudas? Estamos aquí para escucharte.
-        </p>
-      </div>
-    </div>
+<main class="bev-contacto">
+  <div class="bev-contacto-container">
+    <header class="bev-contacto-header">
+      <h1 class="bev-contacto-title">Contáctenos</h1>
+      <div class="bev-divider mx-auto js-reveal"></div>
+      <p class="bev-contacto-lead">
+        ¿Tienes dudas sobre nuestro catálogo, envíos o publicaciones? Estamos aquí para escucharte.
+      </p>
+    </header>
 
-    <div class="row g-5 mb-5">
-      <div class="col-12 col-lg-5">
-        <div class="bev-contact-info h-100 p-4 bev-reveal bev-reveal--left js-reveal">
-          <div class="text-center mb-4">
+    <div class="bev-contacto-grid">
+      <section class="bev-contact-info bev-reveal bev-reveal--left js-reveal" aria-label="Canales de contacto">
+        <div class="bev-contact-logo-wrap">
+          <div class="bev-contact-logo-badge">
             <img
               src="{% static 'assets/img/ui/logo.webp' %}"
-              alt="Bajo el Volcán"
+              alt="Bajo el Volcán Ediciones"
               class="bev-contact-logo"
             />
           </div>
-
-          <hr class="border-secondary mb-4" />
-
-          <ul class="list-unstyled bev-contact-list">
-            <li class="d-flex align-items-start gap-3 mb-4">
-              <div class="bev-contact-icon">
-                <i class="bi bi-whatsapp"></i>
-              </div>
-              <div>
-                <p class="bev-contact-label">WhatsApp</p>
-                <a
-                  href="https://wa.me/573144559506"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="bev-contact-value"
-                >
-                  +57 314 455 9506
-                </a>
-              </div>
-            </li>
-
-            <li class="d-flex align-items-start gap-3 mb-4">
-              <div class="bev-contact-icon">
-                <i class="bi bi-envelope"></i>
-              </div>
-              <div>
-                <p class="bev-contact-label">Correo</p>
-                <a
-                  href="mailto:bajoelvolcane@gmail.com"
-                  class="bev-contact-value"
-                >
-                  bajoelvolcane@gmail.com
-                </a>
-              </div>
-            </li>
-
-            <li>
-              <div class="bev-contact-item">
-                <span class="bev-contact-label">Instagram</span>
-                <a href="https://www.instagram.com/bajoelvolcane" target="_blank" rel="noopener noreferrer" class="bev-contact-value">
-                  @bajoelvolcane
-                </a>
-              </div>
-            </li>
-
-            <li class="d-flex align-items-start gap-3 mb-4">
-              <div class="bev-contact-icon">
-                <i class="bi bi-geo-alt"></i>
-              </div>
-              <div>
-                <p class="bev-contact-label">Ubicación</p>
-                <p class="bev-contact-value mb-0">Duitama, Boyacá — Colombia</p>
-              </div>
-            </li>
-          </ul>
         </div>
-      </div>
 
-      <div class="col-12 col-lg-7">
-        <div class="bev-contact-form p-4 p-lg-5 h-100 bev-reveal bev-reveal--right js-reveal">
-          <h4 class="fw-bold mb-4">Déjanos tu mensaje</h4>
+        <hr class="bev-contact-divider" />
 
-          <form method="post" novalidate>
-            {% csrf_token %}
-            <div class="row g-3">
-              <div class="col-12 col-md-6">
-                <label
-                  class="bev-form-label"
-                  for="{{ form.nombre.id_for_label }}"
-                  >Nombre</label
-                >
-                {{ form.nombre }}
-              </div>
-
-              <div class="col-12 col-md-6">
-                <label
-                  class="bev-form-label"
-                  for="{{ form.correo.id_for_label }}"
-                  >Correo electrónico</label
-                >
-                {{ form.correo }}
-              </div>
-
-              <div class="col-12">
-                <label
-                  class="bev-form-label"
-                  for="{{ form.asunto.id_for_label }}"
-                  >Asunto</label
-                >
-                {{ form.asunto }}
-              </div>
-
-              <div class="col-12">
-                <label
-                  class="bev-form-label"
-                  for="{{ form.mensaje.id_for_label }}"
-                  >Mensaje</label
-                >
-                {{ form.mensaje }}
-              </div>
-
-              <button type="button" id="btnEnviarContacto" class="btn bev-btn-submit w-100">
-  <i class="bi bi-send me-2"></i>Enviar mensaje
-</button>
-
-              <div class="col-12 text-center">
-                <a
-                  href="https://wa.me/573144559506"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="bev-contact-value"
-                >
-                  También puedes escribirnos por WhatsApp: +57 314 455 9506
-                </a>
-              </div>
-
-              {% if messages %}
-              <div class="col-12">
-                {% for message in messages %}
-                <div class="bev-form-feedback bev-feedback-ok">
-                  {{ message }}
-                </div>
-                {% endfor %}
-              </div>
-              {% endif %} {% if form.errors %}
-              <div class="col-12">
-                <div class="bev-form-feedback bev-feedback-error">
-                  Por favor completa los campos obligatorios correctamente.
-                </div>
-              </div>
-              {% endif %}
+        <ul class="list-unstyled bev-contact-list m-0">
+          <li class="bev-contact-channel">
+            <div class="bev-contact-icon" aria-hidden="true">
+              <i class="bi bi-whatsapp"></i>
             </div>
-          </form>
+            <div class="bev-contact-channel__body">
+              <span class="bev-contact-label">WhatsApp</span>
+              <a
+                href="https://wa.me/573144559506"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="bev-contact-value"
+              >
+                +57 314 455 9506
+              </a>
+            </div>
+          </li>
+
+          <li class="bev-contact-channel">
+            <div class="bev-contact-icon" aria-hidden="true">
+              <i class="bi bi-envelope"></i>
+            </div>
+            <div class="bev-contact-channel__body">
+              <span class="bev-contact-label">Correo</span>
+              <a
+                href="mailto:bajoelvolcane@gmail.com"
+                class="bev-contact-value"
+              >
+                bajoelvolcane@gmail.com
+              </a>
+            </div>
+          </li>
+
+          <li class="bev-contact-channel">
+            <div class="bev-contact-icon" aria-hidden="true">
+              <i class="bi bi-instagram"></i>
+            </div>
+            <div class="bev-contact-channel__body">
+              <span class="bev-contact-label">Instagram</span>
+              <a
+                href="https://www.instagram.com/bajoelvolcane"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="bev-contact-value"
+              >
+                @bajoelvolcane
+              </a>
+            </div>
+          </li>
+
+          <li class="bev-contact-channel">
+            <div class="bev-contact-icon" aria-hidden="true">
+              <i class="bi bi-geo-alt"></i>
+            </div>
+            <div class="bev-contact-channel__body">
+              <span class="bev-contact-label">Ubicación</span>
+              <span class="bev-contact-value bev-contact-value--static">
+                Duitama, Boyacá — Colombia
+              </span>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="bev-contact-form bev-reveal bev-reveal--right js-reveal" aria-labelledby="contactoFormTitulo">
+        <div class="bev-contact-form__header">
+          <h2 id="contactoFormTitulo" class="bev-contact-form__title">Déjanos tu mensaje</h2>
+          <p class="bev-contact-form__subtitle">
+            Completa el formulario y te responderemos a la mayor brevedad.
+          </p>
         </div>
-      </div>
+
+        <form method="post" novalidate>
+          {% csrf_token %}
+          <div class="row g-3">
+            <div class="col-12 col-md-6">
+              <label
+                class="bev-form-label"
+                for="{{ form.nombre.id_for_label }}"
+              >
+                Nombre
+              </label>
+              {{ form.nombre }}
+            </div>
+
+            <div class="col-12 col-md-6">
+              <label
+                class="bev-form-label"
+                for="{{ form.correo.id_for_label }}"
+              >
+                Correo electrónico
+              </label>
+              {{ form.correo }}
+            </div>
+
+            <div class="col-12">
+              <label
+                class="bev-form-label"
+                for="{{ form.asunto.id_for_label }}"
+              >
+                Asunto
+              </label>
+              {{ form.asunto }}
+            </div>
+
+            <div class="col-12">
+              <label
+                class="bev-form-label"
+                for="{{ form.mensaje.id_for_label }}"
+              >
+                Mensaje
+              </label>
+              {{ form.mensaje }}
+            </div>
+
+            <div class="col-12 mt-2">
+              <button type="button" id="btnEnviarContacto" class="bev-btn-submit">
+                <i class="bi bi-send" aria-hidden="true"></i>
+                <span>Enviar mensaje</span>
+              </button>
+            </div>
+
+            <div class="col-12 text-center mt-2">
+              <a
+                href="https://wa.me/573144559506"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="bev-contact-wa-link"
+              >
+                <i class="bi bi-whatsapp bev-contact-wa-link__icon" aria-hidden="true"></i>
+                <span>También puedes escribirnos por WhatsApp: +57 314 455 9506</span>
+              </a>
+            </div>
+
+            {% if messages %}
+            <div class="col-12">
+              {% for message in messages %}
+              <div class="bev-form-feedback bev-feedback-ok" role="status">
+                {{ message }}
+              </div>
+              {% endfor %}
+            </div>
+            {% endif %}
+
+            {% if form.errors %}
+            <div class="col-12">
+              <div class="bev-form-feedback bev-feedback-error" role="alert">
+                Por favor completa los campos obligatorios correctamente.
+              </div>
+            </div>
+            {% endif %}
+          </div>
+        </form>
+      </section>
     </div>
   </div>
 </main>

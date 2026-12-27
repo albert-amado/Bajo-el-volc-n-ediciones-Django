@@ -1,160 +1,436 @@
+/* ============================================
+   PERFIL EDITORIAL DEL AUTOR (/catalogo/autores/<pk>/)
+   ============================================ */
+
 .bev-author-profile {
-    /* background-image: var(--bg-patron-volcan); */
-    min-height: 100vh;
-    background-color: var(--bg-surface-alt);
-    color: var(--text-primary);
+  min-height: 100vh;
+  background-color: var(--bg-body);
+  color: var(--text-primary);
 }
 
-.bev-back-link {
-    background-color: var(--bg-body);
-    color: var(--text-primary);
-    display: inline-block;
-    padding: 9px 12px;
-    border-radius: 20px;
-    text-decoration: none;
-    transition: all 0.3s ease;
-    font-weight: 900;
-    font-size: larger;
+.bev-autor-container {
+  max-width: 1180px;
+  margin-inline: auto;
+  padding: clamp(2rem, 4vw, 3.5rem) var(--gutter-x, 1.5rem) clamp(3.5rem, 6vw, 5.5rem);
 }
 
-.bev-back-link:hover {
-  transform: translateX(-5px);
-  opacity: 0.7;
+/* Breadcrumb / enlace de retorno */
+.bev-autor-breadcrumb {
+  margin-bottom: clamp(1.25rem, 2.5vw, 1.85rem);
 }
 
-.bev-author-header {
-  display: flex;
+.bev-autor-back,
+.bev-autor-back:link,
+.bev-autor-back:visited {
+  display: inline-flex;
   align-items: center;
-  flex-wrap: wrap;
-  flex-wrap: nowrap;
+  gap: 0.45rem;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-body);
+  text-decoration: none;
+  padding: 0.3rem 0;
+  transition: color var(--duration-fast) var(--ease-editorial);
 }
 
-.bev-author-detail-avatar {
-  width: min(100%, 280px);
-  height: min(100vw, 280px);
-  max-height: 280px;
+.bev-autor-back__arrow {
+  display: inline-block;
+  transition: transform var(--duration-fast) var(--ease-editorial);
+}
+
+.bev-autor-back:hover,
+.bev-autor-back:focus-visible {
+  color: var(--brand-accent);
+  text-decoration: none;
+}
+
+.bev-autor-back:hover .bev-autor-back__arrow,
+.bev-autor-back:focus-visible .bev-autor-back__arrow {
+  transform: translateX(-4px);
+}
+
+.bev-autor-back:focus-visible {
+  outline: 2px solid var(--brand-accent);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* Ficha unificada del autor */
+.bev-autor-hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  text-align: center;
+  background-color: var(--bg-surface-card);
+  border: 1px solid var(--hairline, var(--border-soft));
+  border-top: 3px solid var(--brand-accent);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-ambient, var(--shadow-md));
+  padding: clamp(1.75rem, 3.5vw, 2.75rem);
+}
+
+.bev-autor-hero__media {
+  display: flex;
+  justify-content: center;
+}
+
+.bev-autor-avatar {
+  width: 184px;
+  height: 184px;
+  border-radius: 50%;
+  overflow: hidden;
   flex-shrink: 0;
-  position: relative;
-  z-index: 2;
+  border: 3px solid var(--border-soft);
+  box-shadow: var(--shadow-md);
+  background-color: var(--bg-band-alt);
+  transition: border-color var(--duration-fast) var(--ease-editorial),
+    box-shadow var(--duration-fast) var(--ease-editorial);
 }
 
-.bev-author-detail-avatar img {
+.bev-autor-hero:hover .bev-autor-avatar {
+  border-color: var(--brand-accent);
+  box-shadow: var(--shadow-xl-soft);
+}
+
+.bev-autor-avatar__img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 50%;
+  object-position: top;
+  display: block;
 }
 
-.bev-avatar-fallback-large {
+.bev-autor-avatar__fallback {
   width: 100%;
   height: 100%;
-  background: var(--pr-gray-400);
-  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-heading);
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-heading);
+  background-color: var(--bg-band-alt);
+}
+
+.bev-autor-hero__body {
+  min-width: 0;
+}
+
+/* Cápsula refinada de nacionalidad */
+.bev-autor-pais {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.8rem;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  background-color: var(--bg-hover);
+  border: 1px solid var(--border-soft);
+  color: var(--brand-accent);
+  margin-bottom: 0.75rem;
+}
+
+/* Nombre protagonista */
+.bev-autor-nombre {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.85rem, 3.2vw, 2.65rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text-heading);
+}
+
+/* Divisor editorial con rombo en acento */
+.bev-autor-divider {
+  position: relative;
+  width: 72px;
+  height: 1px;
+  background-color: var(--hairline, var(--border-soft));
+  margin: 1rem auto 1.25rem;
+}
+
+.bev-autor-divider::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  background-color: var(--brand-accent);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* Biografía con medida cómoda de lectura */
+.bev-autor-bio {
+  max-width: 65ch;
+  margin: 0 auto;
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  line-height: 1.72;
+  color: var(--text-body);
+}
+
+/* Acciones editoriales debajo del autor */
+.bev-autor-actions {
+  margin-top: 1.5rem;
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.bev-autor-btn,
+.bev-autor-btn:link,
+.bev-autor-btn:visited {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 4rem;
-  font-weight: bold;
-  color: var(--text-primary);
+  gap: 0.5rem;
+  padding: 0.65rem 1.25rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color var(--duration-fast) var(--ease-editorial),
+    border-color var(--duration-fast) var(--ease-editorial),
+    color var(--duration-fast) var(--ease-editorial),
+    transform var(--duration-fast) var(--ease-editorial),
+    box-shadow var(--duration-fast) var(--ease-editorial);
 }
 
-.autor-info-card {
-    background-color: var(--bg-body);
-    color: var(--text-primary);
-    padding: 10px 40px 40px 140px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-    margin-left: -140px;
-    position: relative;
-    z-index: 1;
-    flex: 1 1 400px;
-    min-width: 280px;
-}
-
-.autor-info-card h1 {
-    color: var(--text-primary);
-    font-family: var(--font-heading);
-}
-
-.autor-info-card .bev-author-bio {
-    color: var(--text-primary);
-    line-height: 1.65;
-    font-size: larger;
-    text-align: right;
-    font-weight: normal;
-    text-align: justify;
-    font-weight: lighter;
-}
-.autor-info-card .bev-divider {
-    height: 6px;
-    width: 60px;
-    background-color: var(--pr-gray-1200);
-    align-items: center;
-}
-
-.bev-badge-pill {
-    background-color: var(--bg-body);
-    color: var(--text-primary);
-    display: inline-block;
-    padding: 6px 16px;
-    border-radius: 20px;
-    margin-bottom: 0.5rem;
-}
-
-h1,
-h3,
-h6 {
-  color: var(--text-primary);
-}
-
-.bev-author-bio {
-    color: var(--text-body);
-    line-height: 1.90;
-    font-size: larger;
-    font-weight: normal;
-}
-.bev-author-subtext {
-    background-color: var(--bg-surface-alt);
-    color: var(--text-primary);
-    display: inline-block;
-    padding: 6px 16px;
-    border-radius: 20px;
-    font-size: xx-large!important;
-    font-weight: 600!important;
-}
-
-.bev-book-price {
-    color: var(--text-primary);
-    font-weight: 700;
-    margin: 0;
-    font-size: larger;
-}
-
-.bev-divider {
-  height: 4px;
-  width: 60px;
+.bev-autor-btn--primary,
+.bev-autor-btn--primary:link,
+.bev-autor-btn--primary:visited {
   background-color: var(--text-primary);
-  border-radius: 2px;
+  border: 1px solid var(--text-primary);
+  color: var(--bg-surface-card);
 }
 
-
-.bev-section-tag {
-    background-color: var(--text-primary);
-    color: var(--bg-body);
-    padding: 5px 15px;
-    border-radius: 20px;
-    font-size: smaller;
-    text-transform: uppercase;
-    /* letter-spacing: 1.5px; */
-    font-weight: 800;
-    text-align: -webkit-center;
+.bev-autor-btn--primary:hover,
+.bev-autor-btn--primary:focus-visible {
+  background-color: var(--brand-accent);
+  border-color: var(--brand-accent);
+  color: var(--pr-white);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
 }
 
-hr {
-  border-color: var(--border-soft);
+.bev-autor-btn--secondary,
+.bev-autor-btn--secondary:link,
+.bev-autor-btn--secondary:visited {
+  background-color: transparent;
+  border: 1px solid var(--border-soft);
+  color: var(--text-heading);
 }
 
-.mb-1 {
-    margin-bottom: .25rem !important;
-    font-size: x-large;
-    font-weight: unset;
+.bev-autor-btn--secondary:hover,
+.bev-autor-btn--secondary:focus-visible {
+  background-color: var(--bg-hover);
+  border-color: var(--brand-accent);
+  color: var(--brand-accent);
+  transform: translateY(-2px);
+}
+
+.bev-autor-btn:focus-visible {
+  outline: 2px solid var(--brand-accent);
+  outline-offset: 2px;
+}
+
+.bev-autor-btn__arrow {
+  display: inline-block;
+  transition: transform var(--duration-fast) var(--ease-editorial);
+}
+
+.bev-autor-btn:hover .bev-autor-btn__arrow,
+.bev-autor-btn:focus-visible .bev-autor-btn__arrow {
+  transform: translateX(4px);
+}
+
+.bev-autor-btn:hover .bev-autor-btn__arrow--down,
+.bev-autor-btn:focus-visible .bev-autor-btn__arrow--down {
+  transform: translateY(3px);
+}
+
+/* ============================================
+   SECCIÓN DE OBRAS DEL AUTOR (#obras-autor)
+   ============================================ */
+
+.bev-autor-obras {
+  border-top: 1px solid var(--hairline, var(--border-soft));
+  padding-top: clamp(2.25rem, 4vw, 3.25rem);
+  margin-top: clamp(2.25rem, 4vw, 3.25rem);
+  scroll-margin-top: 108px;
+}
+
+.bev-autor-obras__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.bev-autor-obras__title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 1rem + 0.9vw, 1.65rem);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text-heading);
+}
+
+.bev-autor-obras__count {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background-color: var(--bg-surface-card);
+  border: 1px solid var(--hairline, var(--border-soft));
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* Grilla responsive que respeta la proporción natural del libro */
+.bev-autor-libros-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 245px));
+  gap: 2rem 1.75rem;
+  align-items: start;
+}
+
+.bev-autor-libro-slot {
+  min-width: 0;
+}
+
+.bev-autor-obras__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2.75rem 1.5rem;
+  text-align: center;
+  background-color: var(--bg-surface-card);
+  border: 1px dashed var(--hairline, var(--border-soft));
+  border-radius: var(--radius-md);
+}
+
+.bev-autor-obras__empty-icon {
+  font-size: 2rem;
+  color: var(--brand-accent);
+  margin-bottom: 0.65rem;
+}
+
+.bev-autor-obras__empty-text {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  color: var(--text-body);
+}
+
+/* Escritorio (>= 768px): ficha en 2 columnas */
+@media (min-width: 768px) {
+  .bev-autor-hero {
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: clamp(1.75rem, 4vw, 3rem);
+    text-align: left;
+  }
+
+  .bev-autor-divider {
+    margin: 1rem 0 1.25rem;
+  }
+
+  .bev-autor-divider::after {
+    left: 0;
+    transform: translate(0, -50%) rotate(45deg);
+  }
+
+  .bev-autor-bio {
+    margin: 0;
+  }
+
+  .bev-autor-actions {
+    justify-content: flex-start;
+  }
+}
+
+/* Móvil (< 576px): 2 libros por fila y retrato compacto */
+@media (max-width: 575.98px) {
+  .bev-autor-avatar {
+    width: 148px;
+    height: 148px;
+  }
+
+  .bev-autor-libros-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 0.85rem;
+  }
+
+  .bev-autor-actions {
+    flex-direction: column;
+  }
+
+  .bev-autor-btn {
+    width: 100%;
+  }
+}
+
+/* Alto contraste */
+[data-a11y-contrast="high"] .bev-autor-hero,
+[data-a11y-contrast="high"] .bev-autor-obras__count,
+[data-a11y-contrast="high"] .bev-autor-obras__empty {
+  border: 2px solid var(--pr-white);
+}
+
+[data-a11y-contrast="high"] .bev-autor-btn--primary,
+[data-a11y-contrast="high"] .bev-autor-btn--secondary {
+  background-color: var(--pr-black);
+  border: 2px solid var(--pr-white);
+  color: var(--pr-white);
+}
+
+[data-a11y-contrast="high"] .bev-autor-btn--primary:hover,
+[data-a11y-contrast="high"] .bev-autor-btn--primary:focus-visible,
+[data-a11y-contrast="high"] .bev-autor-btn--secondary:hover,
+[data-a11y-contrast="high"] .bev-autor-btn--secondary:focus-visible {
+  background-color: var(--pr-white);
+  border-color: var(--pr-white);
+  color: var(--pr-black);
+}
+
+/* Reducción de movimiento */
+@media (prefers-reduced-motion: reduce) {
+  .bev-autor-back,
+  .bev-autor-back__arrow,
+  .bev-autor-avatar,
+  .bev-autor-btn,
+  .bev-autor-btn__arrow {
+    transition: none;
+  }
+
+  .bev-autor-back:hover .bev-autor-back__arrow,
+  .bev-autor-btn:hover,
+  .bev-autor-btn:focus-visible,
+  .bev-autor-btn:hover .bev-autor-btn__arrow,
+  .bev-autor-btn:focus-visible .bev-autor-btn__arrow,
+  .bev-autor-btn:hover .bev-autor-btn__arrow--down,
+  .bev-autor-btn:focus-visible .bev-autor-btn__arrow--down {
+    transform: none;
+  }
 }

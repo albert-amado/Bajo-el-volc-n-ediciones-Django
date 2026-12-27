@@ -1,74 +1,105 @@
 {% extends "core/base.html" %}
 {% load static %}
-{% load humanize %}
 
 {% block title %}{{ autor.nombre }} - Bajo el Volcán{% endblock %}
 
+{% block meta_description %}Conoce la biografía y los títulos publicados de {{ autor.nombre }} en Bajo el Volcán Ediciones.{% endblock %}
+
 {% block extra_css %}
-  <link rel="stylesheet" href="{% static 'catalogo/css/autor_detalle.css' %}">
+  <link rel="stylesheet" href="{% static 'catalogo/css/libro_card.css' %}?v=2d" />
+  <link rel="stylesheet" href="{% static 'catalogo/css/autor_detalle.css' %}?v=autor2" />
 {% endblock %}
 
 {% block content %}
-<main class="bev-author-profile mt-0 pt-5">
-  <div class="container">
-    <div class="mb-4">
-      <a href="{% url 'home:inicio' %}" class="bev-back-link">
-        <i class="bi bi-arrow-left"></i> Volver al inicio
+{% with libros=autor.libros.all %}
+<main class="bev-author-profile">
+  <div class="bev-autor-container">
+    <nav class="bev-autor-breadcrumb" aria-label="Navegación de regreso">
+      <a href="{% url 'home:inicio' %}" class="bev-autor-back">
+        <i class="bi bi-arrow-left bev-autor-back__arrow" aria-hidden="true"></i>
+        <span>Volver al inicio</span>
       </a>
-    </div>
+    </nav>
 
-    <div class="bev-author-header mb-5">
-      <div class="bev-author-detail-avatar">
-        {% if autor.foto %}
-          <img
-            src="{{ autor.foto.url }}"
-            alt="{{ autor.nombre }}"
-            class="img-fluid"
-          />
-        {% else %}
-          <div class="bev-avatar-fallback-large">
-            {{ autor.obtener_iniciales }}
-          </div>
-        {% endif %}
-      </div>
-
-      <div class="autor-info-card bev-reveal bev-reveal--right js-reveal">
-        <span class="bev-section-tag">{{ autor.nacionalidad }}</span>
-        <h1 class="display-5 fw-bold mb-3">{{ autor.nombre }}</h1>
-        <div class="bev-divider mb-4 js-reveal"></div>
-        <p class="bev-author-bio mb-0">{{ autor.bio }}</p>
-      </div>
-    </div>
-
-    <hr class="my-5" />
-
-    <div class="row">
-      <div class="col-12 mb-4">
-    <p class="bev-author-subtext fs-4 fw-bold mb-0">
-        Explora los títulos de {{ autor.nombre }} en nuestra editorial.
-    </p>
-</div>
-      {% for libro in autor.libros.all %}
-        <div class="col-12 col-sm-6 col-md-4 col-lg-3 mb-4">
-          <a href="{% url 'catalogo:detalle_libro' libro.slug %}"
-            class="card h-100 bev-book-card-v2 text-decoration-none d-block bev-reveal bev-reveal--scale js-reveal"
-            data-reveal-delay="{% cycle '0' '70' '140' '210' %}"
-          >
-            <div class="bev-book-cover-v2">
-              <img
-                src="{{ libro.imagen.url }}"
-                alt="{{ libro.titulo }}"
-                class="card-img-top rounded shadow"
-              />
+    <section class="bev-autor-hero bev-reveal bev-reveal--fade js-reveal" aria-labelledby="autorNombreTitulo">
+      <div class="bev-autor-hero__media">
+        <div class="bev-autor-avatar">
+          {% if autor.foto %}
+            <img
+              src="{{ autor.foto.url }}"
+              alt="{{ autor.nombre }}"
+              class="bev-autor-avatar__img"
+            />
+          {% else %}
+            <div class="bev-autor-avatar__fallback" aria-hidden="true">
+              {{ autor.obtener_iniciales }}
             </div>
-            <div class="card-body px-0">
-              <h6 class="mb-1">{{ libro.titulo }}</h6>
-              <p class="bev-book-price">${{ libro.precio|intcomma }}</p>
-            </div>
-          </a>
+          {% endif %}
         </div>
-      {% endfor %}
-    </div>
+      </div>
+
+      <div class="bev-autor-hero__body">
+        {% if autor.nacionalidad %}
+          <span class="bev-autor-pais">
+            <i class="bi bi-geo-alt" aria-hidden="true"></i>
+            <span>{{ autor.nacionalidad }}</span>
+          </span>
+        {% endif %}
+
+        <h1 id="autorNombreTitulo" class="bev-autor-nombre">{{ autor.nombre }}</h1>
+
+        <div class="bev-autor-divider" aria-hidden="true"></div>
+
+        <p class="bev-autor-bio">{{ autor.bio }}</p>
+
+        <div class="bev-autor-actions">
+          {% if libros %}
+            <a href="#obras-autor" class="bev-autor-btn bev-autor-btn--primary">
+              <span>Explorar sus obras</span>
+              <span class="bev-autor-btn__arrow bev-autor-btn__arrow--down" aria-hidden="true">↓</span>
+            </a>
+            <a href="{% url 'contacto:contacto' %}" class="bev-autor-btn bev-autor-btn--secondary">
+              <span>Contactar sobre este autor</span>
+              <span class="bev-autor-btn__arrow" aria-hidden="true">→</span>
+            </a>
+          {% else %}
+            <a href="{% url 'contacto:contacto' %}" class="bev-autor-btn bev-autor-btn--primary">
+              <span>Contactar sobre este autor</span>
+              <span class="bev-autor-btn__arrow" aria-hidden="true">→</span>
+            </a>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+
+    <section id="obras-autor" class="bev-autor-obras" aria-labelledby="obrasAutorTitulo">
+      <header class="bev-autor-obras__header">
+        <h2 id="obrasAutorTitulo" class="bev-autor-obras__title">
+          Explora los títulos de {{ autor.nombre }} en nuestra editorial.
+        </h2>
+        <span class="bev-autor-obras__count">
+          {{ libros|length }} obra{{ libros|length|pluralize }}
+        </span>
+      </header>
+
+      {% if libros %}
+        <div class="bev-autor-libros-grid">
+          {% for libro in libros %}
+            <div class="bev-autor-libro-slot">
+              {% include "catalogo/includes/libro_card.html" with libro=libro %}
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="bev-autor-obras__empty" role="status">
+          <i class="bi bi-book bev-autor-obras__empty-icon" aria-hidden="true"></i>
+          <p class="bev-autor-obras__empty-text">
+            Próximamente publicaremos nuevos títulos de {{ autor.nombre }}.
+          </p>
+        </div>
+      {% endif %}
+    </section>
   </div>
 </main>
+{% endwith %}
 {% endblock %}

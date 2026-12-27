@@ -1,13 +1,8 @@
-<div class="libros-main">
-  <div class="row row-cols-2 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-3 g-lg-4" id="librosGrid">
-    {% for libro in libros %}
-      <article
-        class="col libro-item"
-        data-etiqueta="{{ libro.etiqueta|lower }}"
-        data-genero="{{ libro.genero|lower }}"
-      >
-        {% include "catalogo/includes/libro_card.html" %}
-      </article>
-    {% endfor %}
-  </div>
+<div
+  id="bevLibrosGridContainer"
+  class="libros-main bev-libros-grid-container"
+  data-libros-container
+  aria-live="polite"
+>
+  {% include "catalogo/includes/libros_grid_items.html" %}
 </div>

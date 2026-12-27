@@ -5,15 +5,15 @@
 .bev-noticias {
   background-color: var(--bg-body);
   min-height: 75vh;
-  padding: clamp(2.25rem, 4.5vw, 3.75rem) 0 clamp(3.5rem, 6vw, 5rem);
+  padding-block: var(--section-py);
   color: var(--text-primary);
 }
 
 .bev-noticias__container {
   width: 100%;
-  max-width: 1320px;
+  max-width: var(--container-max);
   margin-inline: auto;
-  padding-inline: clamp(1rem, 3vw, 2rem);
+  padding-inline: var(--gutter-x);
 }
 
 /* Encabezado */
@@ -50,11 +50,11 @@
 }
 
 .bev-filtro {
-  background-color: var(--bg-surface-card);
-  border: 1px solid var(--border-soft);
+  background-color: transparent;
+  border: 1px solid var(--hairline);
   color: var(--text-body);
   border-radius: 999px;
-  padding: 0.48rem 1.15rem;
+  padding: 0.5rem 1.15rem;
   font-size: 0.82rem;
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -97,7 +97,7 @@
 .bev-noticias-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.5rem;
+  gap: clamp(1.25rem, 2.2vw, 1.85rem);
 }
 
 @media (min-width: 576px) {
@@ -109,6 +109,12 @@
 @media (min-width: 992px) {
   .bev-noticias-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1440px) {
+  .bev-noticias-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
@@ -130,9 +136,9 @@
   flex-direction: column;
   height: 100%;
   background-color: var(--bg-surface-card);
-  border: 1px solid var(--border-soft);
+  border: 1px solid var(--hairline);
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-ambient);
   overflow: hidden;
   transition: transform var(--duration-fast) var(--ease-editorial),
     box-shadow var(--duration-fast) var(--ease-editorial),
@@ -154,8 +160,8 @@
 }
 
 .bev-noticia-card:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--shadow-xl-soft);
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-ambient-hover);
   border-color: var(--accent-subtle-soft);
 }
 
@@ -293,7 +299,7 @@
 .bev-noticia-cta {
   margin-top: auto;
   padding-top: 0.85rem;
-  border-top: 1px solid var(--border-soft);
+  border-top: 1px solid var(--hairline);
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
@@ -322,10 +328,15 @@
   grid-column: 1 / -1;
   text-align: center;
   padding: 3rem 1.5rem;
-  background-color: var(--bg-surface-card);
-  border: 1px solid var(--border-soft);
+  background-color: var(--bg-surface);
+  border: 1px dashed var(--hairline);
   border-radius: var(--radius-md);
   color: var(--text-body);
+}
+
+[data-a11y-contrast="high"] .bev-noticia-card,
+[data-a11y-contrast="high"] .bev-filtro {
+  border: 2px solid var(--pr-white);
 }
 
 .bev-noticias-empty i {

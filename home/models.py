@@ -1,13 +1,13 @@
 # models.py
 from django.db import models
-from cloudinary_storage.storage import RawMediaCloudinaryStorage
+from core.storage import get_raw_storage
 
 class PremiosCarrusel(models.Model):
     titulo = models.CharField(max_length=200, blank=True, null=True)
     descripcion = models.TextField(blank=True, null=True)
     imagen = models.ImageField(upload_to="premios_carrusel/")
     enlace_url = models.URLField(blank=True)
-    archivo_pdf = models.FileField(upload_to="premios_carrusel/pdfs/", blank=True, null=True, storage=RawMediaCloudinaryStorage())
+    archivo_pdf = models.FileField(upload_to="premios_carrusel/pdfs/", blank=True, null=True, storage=get_raw_storage)
     texto_boton = models.CharField(max_length=50, blank=True)
     orden = models.PositiveSmallIntegerField(default=0)
     activo = models.BooleanField(default=True)
@@ -23,7 +23,7 @@ class PremiosCarrusel(models.Model):
 class SlideHero(models.Model):
     titulo_interno = models.CharField(max_length=100)
     imagen_fondo = models.ImageField(upload_to="home/hero/")
-    documento_descarga = models.FileField(upload_to="home/hero/documentos/", blank=True, null=True, storage=RawMediaCloudinaryStorage())
+    documento_descarga = models.FileField(upload_to="home/hero/documentos/", blank=True, null=True, storage=get_raw_storage)
     etiqueta = models.CharField(max_length=50, blank=True, null=True)
     orden = models.PositiveIntegerField(default=0)
     activo = models.BooleanField(default=True)
@@ -53,7 +53,7 @@ class BannerCarrusel(models.Model):
     descripcion = models.TextField(blank=True, null=True)
     imagen = models.ImageField(upload_to="carrusel/")
     enlace_url = models.URLField(blank=True)
-    archivo_pdf = models.FileField(upload_to="carrusel/pdfs/", blank=True, null=True, storage=RawMediaCloudinaryStorage())
+    archivo_pdf = models.FileField(upload_to="carrusel/pdfs/", blank=True, null=True, storage=get_raw_storage)
     texto_boton = models.CharField(max_length=50, blank=True)
     orden = models.PositiveSmallIntegerField(default=0)
     activo = models.BooleanField(default=True)

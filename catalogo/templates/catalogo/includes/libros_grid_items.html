@@ -1,0 +1,20 @@
+{% if libros %}
+  <div class="row row-cols-2 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-3 g-lg-4" id="librosGrid">
+    {% for libro in libros %}
+      <article
+        class="col libro-item"
+        data-etiqueta="{{ libro.etiqueta|lower }}"
+        data-genero="{{ libro.genero|lower }}"
+      >
+        {% include "catalogo/includes/libro_card.html" %}
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="bev-libros-empty" role="status">
+    <i class="bi bi-book bev-libros-empty__icon" aria-hidden="true"></i>
+    <p class="bev-libros-empty__text mb-0">
+      No hay libros disponibles en esta categoría por el momento.
+    </p>
+  </div>
+{% endif %}

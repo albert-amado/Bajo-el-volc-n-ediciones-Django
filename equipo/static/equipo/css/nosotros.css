@@ -2,11 +2,13 @@
   background-color: var(--bg-body);
   background-image: var(--bg-patron-volcan);
   min-height: 100vh;
+  padding-block: var(--section-py);
   color: var(--text-primary);
 }
 
 .bev-nosotros-container {
-  max-width: 1320px;
+  max-width: var(--container-max);
+  padding-inline: var(--gutter-x);
 }
 
 .bev-nosotros-title {
@@ -45,16 +47,16 @@
   position: relative;
   overflow: hidden;
   background-color: var(--bg-surface-card);
-  border: 1px solid var(--border-soft);
+  border: 1px solid var(--hairline);
   border-top: 3px solid var(--brand-accent);
-  border-radius: var(--radius-md);
-  padding: 2rem;
-  box-shadow: var(--shadow-md);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  box-shadow: var(--shadow-ambient);
   transition: box-shadow var(--duration-fast) var(--ease-editorial);
 }
 
 .bev-about-card:hover {
-  box-shadow: var(--shadow-xl-soft);
+  box-shadow: var(--shadow-ambient-hover);
 }
 
 .bev-about-card__content {
@@ -146,9 +148,9 @@
   position: relative;
   overflow: hidden;
   background-color: var(--bg-surface-card);
-  border: 1px solid var(--border-soft);
+  border: 1px solid var(--hairline);
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-ambient);
   transition: transform var(--duration-fast) var(--ease-editorial),
     box-shadow var(--duration-fast) var(--ease-editorial),
     border-color var(--duration-fast) var(--ease-editorial);
@@ -171,7 +173,7 @@
 
 .bev-team-card:hover {
   transform: translateY(-3px);
-  box-shadow: var(--shadow-xl-soft);
+  box-shadow: var(--shadow-ambient-hover);
 }
 
 .bev-team-card:hover::before {
@@ -188,10 +190,10 @@
   object-fit: cover;
   object-position: top;
   display: block;
-  border: 3px solid var(--border-soft);
+  border: 2px solid var(--hairline);
   position: relative;
   z-index: 1;
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-ambient);
   transition: border-color var(--duration-fast) var(--ease-editorial);
 }
 
@@ -244,6 +246,20 @@
   .bev-team-line {
     margin-inline: auto;
   }
+}
+
+@media (max-width: 575.98px) {
+  .bev-team-avatar {
+    width: 84px;
+    height: 84px;
+    min-width: 84px;
+    min-height: 84px;
+  }
+}
+
+[data-a11y-contrast="high"] .bev-about-card,
+[data-a11y-contrast="high"] .bev-team-card {
+  border: 2px solid var(--pr-white);
 }
 
 @media (prefers-reduced-motion: reduce) {

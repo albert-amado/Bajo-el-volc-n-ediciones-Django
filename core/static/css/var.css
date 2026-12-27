@@ -79,6 +79,29 @@
   --ease-editorial:   cubic-bezier(0.22, 1, 0.36, 1);
   --duration-fast:    220ms;
   --duration-reveal:  650ms;
+
+  /* Ritmo editorial, contenedor y líneas guía */
+  --container-max:        1400px;
+  --gutter-x:             clamp(1rem, 3.5vw, 3rem);
+  --section-py:           clamp(3.25rem, 6vw, 5.75rem);
+  --hairline:             rgba(24, 43, 58, 0.11);
+  --shadow-ambient:       0 12px 32px -12px rgba(24, 24, 27, 0.08);
+  --shadow-ambient-hover: 0 20px 44px -14px rgba(24, 24, 27, 0.14);
+
+  /* Superficie glass editorial sobre fotografía (Hero) */
+  --hero-glass-bg:          rgba(18, 24, 31, 0.72);
+  --hero-glass-bg-fallback: rgba(18, 24, 31, 0.88);
+  --hero-glass-border:      rgba(255, 255, 255, 0.16);
+  --hero-glass-shadow:      0 14px 36px rgba(0, 0, 0, 0.34);
+  --hero-glass-title:       var(--pr-white);
+  --hero-glass-subtitle:    rgba(255, 255, 255, 0.86);
+  --hero-veil-start:        rgba(12, 18, 24, 0.55);
+  --hero-veil-mid:          rgba(12, 18, 24, 0.12);
+  --hero-cta-bg:            rgba(255, 255, 255, 0.12);
+  --hero-cta-bg-hover:      var(--brand-accent);
+  --hero-cta-border:        rgba(255, 255, 255, 0.28);
+  --hero-cta-text:          var(--pr-white);
+  --hero-cta-focus-ring:    rgba(255, 255, 255, 0.72);
 }
 
 /* ============================================
@@ -108,7 +131,22 @@
   --text-primary: var(--pr-black);   /* #000000 */
   --text-body:    var(--pr-black);   /* #000000 */
   --text-heading: var(--pr-black);   /* #000000 */
+  --text-muted:   #5A626E;           /* texto secundario legible en modo claro */
   --border-soft:  #E2DDD3;           /* borde cálido editorial */
+  --hairline:     rgba(24, 43, 58, 0.11);
+  --hairline:     color-mix(in srgb, var(--border-soft) 55%, transparent);
+  --shadow-ambient:       0 12px 32px -12px rgba(24, 24, 27, 0.08);
+  --shadow-ambient-hover: 0 20px 44px -14px rgba(24, 24, 27, 0.14);
+  --contact-logo-bg: var(--bg-body); /* marco suave del logo en modo claro */
+  --focus-ring-accent: rgba(242, 56, 56, 0.22);
+
+  /* --- ACCESIBILIDAD --- */
+  --a11y-active-bg:     rgba(242, 56, 56, 0.1);
+  --a11y-guide-bg:      rgba(24, 43, 58, 0.12);
+  --a11y-guide-edge:    rgba(24, 43, 58, 0.28);
+  --a11y-guide-line:    var(--brand-accent);
+  --a11y-link-outline:  var(--brand-accent);
+  --a11y-focus-ring:    var(--brand-accent);
 
   /* --- TOPBAR --- */
   --topbar-bg:     var(--pr-gray-1500); /* #182B3A */
@@ -151,7 +189,22 @@
   --text-primary: #f4f4f4; /* gris casi blanco */
   --text-body:    #e6e6e6; /* gris claro */
   --text-heading: #f4f4f4; /* gris casi blanco */
+  --text-muted:   #a8aeb8; /* texto secundario legible en modo oscuro */
   --border-soft:  #2e2e2e; /* gris oscuro */
+  --hairline:     rgba(255, 255, 255, 0.1);
+  --hairline:     color-mix(in srgb, var(--border-soft) 55%, transparent);
+  --shadow-ambient:       0 14px 36px -14px rgba(0, 0, 0, 0.45);
+  --shadow-ambient-hover: 0 22px 48px -14px rgba(0, 0, 0, 0.62);
+  --contact-logo-bg: var(--pr-gray-100); /* insignia clara para legibilidad del logo oscuro */
+  --focus-ring-accent: rgba(255, 82, 82, 0.28);
+
+  /* --- ACCESIBILIDAD --- */
+  --a11y-active-bg:     rgba(255, 82, 82, 0.16);
+  --a11y-guide-bg:      rgba(255, 255, 255, 0.1);
+  --a11y-guide-edge:    rgba(255, 255, 255, 0.26);
+  --a11y-guide-line:    var(--brand-accent);
+  --a11y-link-outline:  var(--brand-accent);
+  --a11y-focus-ring:    var(--brand-accent);
 
   /* --- TOPBAR --- */
   --topbar-bg:     #0d0d0d; /* negro suave */
@@ -165,6 +218,61 @@
   --navbar-accent:    var(--text-primary); /* #f4f4f4 */
   --navbar-logo-glow: rgba(255, 255, 255, 0.15);
   --footer-bg: var(--bg-body);
+
+  /* --- HERO GLASS --- */
+  --hero-glass-bg:          rgba(14, 18, 24, 0.78);
+  --hero-glass-bg-fallback: rgba(14, 18, 24, 0.92);
+  --hero-glass-border:      rgba(255, 255, 255, 0.14);
+  --hero-veil-start:        rgba(8, 12, 16, 0.65);
+  --hero-veil-mid:          rgba(8, 12, 16, 0.16);
+}
+
+/* ============================================
+   6. ALTO CONTRASTE (Accesibilidad)
+   ============================================ */
+[data-a11y-contrast="high"] {
+  --bg-body:                var(--pr-black);
+  --bg-surface:             var(--pr-black);
+  --bg-surface-alt:         var(--pr-black);
+  --bg-surface-card:        var(--pr-black);
+  --bg-elevated:            var(--pr-black);
+  --bg-hover:               var(--pr-dark-700);
+  --bg-band-alt:            var(--pr-black);
+  --navbar-scrolled-bg:     var(--pr-black);
+  --footer-bg:              var(--pr-black);
+  --topbar-bg:              var(--pr-black);
+  --topbar-border:          var(--pr-white);
+  --site-bg-image:          none;
+  --bg-patron-volcan:       none;
+  --text-primary:           var(--pr-white);
+  --text-body:              var(--pr-white);
+  --text-heading:           var(--pr-white);
+  --text-muted:             var(--pr-white);
+  --navbar-text:            var(--pr-white);
+  --navbar-accent:          #FFE600;
+  --border-soft:            var(--pr-white);
+  --hairline:               var(--pr-white);
+  --shadow-ambient:         none;
+  --shadow-ambient-hover:   none;
+  --contact-logo-bg:        var(--pr-white);
+  --focus-ring-accent:      rgba(255, 230, 0, 0.55);
+  --a11y-active-bg:         var(--pr-dark-700);
+  --a11y-guide-bg:          rgba(255, 230, 0, 0.16);
+  --a11y-guide-edge:        #FFE600;
+  --a11y-guide-line:        #FFE600;
+  --a11y-link-outline:      #FFE600;
+  --a11y-focus-ring:        #FFE600;
+  --hero-glass-bg:          var(--pr-black);
+  --hero-glass-bg-fallback: var(--pr-black);
+  --hero-glass-border:      var(--pr-white);
+  --hero-glass-title:       var(--pr-white);
+  --hero-glass-subtitle:    var(--pr-white);
+  --hero-veil-start:        rgba(0, 0, 0, 0.75);
+  --hero-veil-mid:          rgba(0, 0, 0, 0.25);
+  --hero-cta-bg:            var(--pr-black);
+  --hero-cta-bg-hover:      var(--pr-white);
+  --hero-cta-border:        var(--pr-white);
+  --hero-cta-text:          var(--pr-white);
 }
 
 /* --- Base de la página --- */

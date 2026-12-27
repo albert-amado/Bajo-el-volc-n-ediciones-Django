@@ -1,5 +1,6 @@
 # views.py
 from django.shortcuts import render
+from django.utils.cache import patch_vary_headers
 from catalogo.models import Libro, Autor
 from noticias.models import Noticia
 from home.models import SlideHero, BannerCarrusel, PremiosCarrusel
@@ -18,6 +19,22 @@ def index(request):
         libros = queryset.all()
         categoria = 'todos'
 
+    es_parcial = (
+        request.headers.get('X-Requested-With') == 'XMLHttpRequest'
+        or request.GET.get('partial') == '1'
+    )
+    if es_parcial:
+        response = render(
+            request,
+            "catalogo/includes/libros_grid_items.html",
+            {
+                "libros": libros,
+                "categoria_actual": categoria,
+            },
+        )
+        patch_vary_headers(response, ("X-Requested-With",))
+        return response
+
     context = {
         "page_title": "Bajo el Volcán Editorial Literaria",
         "description": "Editorial literaria independiente...",
@@ -29,4 +46,6 @@ def index(request):
         "slides": SlideHero.objects.filter(activo=True).order_by('orden'),
         "premios": PremiosCarrusel.objects.filter(activo=True),
     }
-    return render(request, "home/index.html", context)
+    response = render(request, "home/index.html", context)
+    patch_vary_headers(response, ("X-Requested-With",))
+    return response

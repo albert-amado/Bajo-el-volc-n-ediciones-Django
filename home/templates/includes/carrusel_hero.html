@@ -22,7 +22,7 @@
 
       <div class="carousel-inner">
         {% for banner in banners %}
-          <div class="carousel-item bev-slide{% if forloop.first %} active{% endif %}">
+          <div class="carousel-item bev-slide{% if forloop.first %} active{% endif %}{% if banner.titulo or banner.descripcion or banner.texto_boton and banner.archivo_pdf or banner.texto_boton and banner.enlace_url %} has-caption{% endif %}">
             <img
               src="{{ banner.imagen.url }}"
               alt="{{ banner.titulo|default:'' }}"
@@ -31,34 +31,27 @@
               fetchpriority="{% if forloop.first %}high{% else %}auto{% endif %}"
               decoding="{% if forloop.first %}sync{% else %}async{% endif %}"
             />
-            <div class="bev-slide-overlay"></div>
-            <div class="container bev-slide-content-wrapper">
-              <div class="row w-100 justify-content-center">
-                <div class="col-11 col-lg-10 bev-slide-content text-center mx-auto">
-                  <div class="bev-text-container">
-                    {% if banner.titulo %}
-                      <h2 class="bev-hero-title">{{ banner.titulo }}</h2>
-                    {% endif %}
-                    {% if banner.descripcion %}
-                      <p class="bev-hero-description">{{ banner.descripcion }}</p>
-                    {% endif %}
-                  </div>
-                  <div class="bev-action-container mt-4">
-                    {% if banner.texto_boton %}
-                      {% if banner.archivo_pdf %}
-                        <a href="{{ banner.archivo_pdf.url }}" class="btn bev-btn-gold" download>
-                          {{ banner.texto_boton }}
-                        </a>
-                      {% elif banner.enlace_url %}
-                        <a href="{{ banner.enlace_url }}" class="btn bev-btn-gold">
-                          {{ banner.texto_boton }}
-                        </a>
-                      {% endif %}
-                    {% endif %}
-                  </div>
-                </div>
+            {% if banner.titulo or banner.descripcion or banner.texto_boton and banner.archivo_pdf or banner.texto_boton and banner.enlace_url %}
+              <div class="bev-hero-card">
+                {% if banner.titulo %}
+                  <h2 class="bev-hero-card__title">{{ banner.titulo }}</h2>
+                {% endif %}
+                {% if banner.descripcion %}
+                  <p class="bev-hero-card__subtitle">{{ banner.descripcion }}</p>
+                {% endif %}
+                {% if banner.texto_boton and banner.archivo_pdf %}
+                  <a href="{{ banner.archivo_pdf.url }}" class="bev-hero-card__cta" download>
+                    <span>{{ banner.texto_boton }}</span>
+                    <span class="bev-hero-card__arrow" aria-hidden="true">→</span>
+                  </a>
+                {% elif banner.texto_boton and banner.enlace_url %}
+                  <a href="{{ banner.enlace_url }}" class="bev-hero-card__cta">
+                    <span>{{ banner.texto_boton }}</span>
+                    <span class="bev-hero-card__arrow" aria-hidden="true">→</span>
+                  </a>
+                {% endif %}
               </div>
-            </div>
+            {% endif %}
           </div>
         {% endfor %}
       </div>

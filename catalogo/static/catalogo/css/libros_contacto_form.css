@@ -1,10 +1,9 @@
 .bev-contact-form {
   background-color: var(--bg-surface-card);
-  border: 1px solid var(--border-soft);
-  border-top: 3px solid var(--accent-subtle);
+  border: none;
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-md);
-  padding: 1.5rem;
+  box-shadow: var(--shadow-ambient);
+  padding: clamp(1.25rem, 2.2vw, 1.6rem);
 }
 
 .bev-contact-form.mb-4 {
@@ -12,9 +11,9 @@
 }
 
 .bev-contact-form h5 {
-  color: var(--text-primary);
+  color: var(--text-heading);
   font-family: var(--font-heading);
-  font-size: 1.15rem;
+  font-size: 1.08rem;
   line-height: 1.35;
 }
 
@@ -23,9 +22,9 @@
   background-color: var(--bg-body);
   border: 1px solid var(--border-soft);
   border-radius: var(--radius-sm);
-  color: var(--text-body);
+  color: var(--text-primary);
   padding: 0.65rem 0.9rem;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   outline: none;
   resize: vertical;
   transition: border-color var(--duration-fast) var(--ease-editorial),
@@ -33,13 +32,13 @@
 }
 
 .bev-form-input::placeholder {
-  color: var(--text-primary);
-  opacity: 0.55;
+  color: var(--text-muted);
+  opacity: 0.85;
 }
 
 .bev-form-input:focus {
-  border-color: var(--text-primary);
-  box-shadow: 0 0 0 3px var(--pr-glass-dark-08);
+  border-color: var(--brand-accent);
+  box-shadow: 0 0 0 3px var(--focus-ring-accent);
 }
 
 .bev-btn-submit {
@@ -51,10 +50,11 @@
   padding: 0.72rem 1rem;
   border-radius: var(--radius-sm);
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   letter-spacing: 0.04em;
-  transition: opacity var(--duration-fast) var(--ease-editorial),
+  transition: background-color var(--duration-fast) var(--ease-editorial),
     border-color var(--duration-fast) var(--ease-editorial),
+    color var(--duration-fast) var(--ease-editorial),
     transform var(--duration-fast) var(--ease-editorial);
   display: flex;
   align-items: center;
@@ -72,11 +72,11 @@
   pointer-events: none;
 }
 
-.bev-btn-submit:hover {
-  background-color: var(--text-primary);
-  border-color: var(--accent-subtle);
-  color: var(--bg-body);
-  opacity: 0.92;
+.bev-btn-submit:hover,
+.bev-btn-submit:focus-visible {
+  background-color: var(--brand-accent);
+  border-color: var(--brand-accent);
+  color: var(--pr-white);
   transform: translateY(-2px);
 }
 
@@ -97,7 +97,7 @@
 
 .bev-feedback-ok {
   background-color: var(--bg-body);
-  border: 1px solid var(--border-soft);
+  border: 1px solid var(--hairline);
   color: var(--text-primary);
 }
 
@@ -114,36 +114,36 @@
   color: var(--pr-white);
   font-weight: 600;
   text-decoration: none;
-  font-size: 0.92rem;
-  background-color: var(--wa-green);
+  font-size: 0.88rem;
+  background-color: var(--wa-green-strong);
   transition: background-color var(--duration-fast) var(--ease-editorial),
     transform var(--duration-fast) var(--ease-editorial);
 }
 
-.bev-contact-value:hover {
+.bev-contact-value:hover,
+.bev-contact-value:focus-visible {
   background-color: var(--wa-green-hover);
   color: var(--pr-white);
   transform: translateY(-1px);
 }
 
+[data-a11y-contrast="high"] .bev-contact-form {
+  border: 2px solid var(--pr-white);
+}
+
 @media (max-width: 575.98px) {
   .bev-contact-form {
-    padding: 0;
-  }
-
-  .bev-contact-form.mb-4 {
-    margin-right: 0;
+    padding: 1.25rem;
   }
 
   .bev-contact-form h5 {
     font-size: 1rem;
   }
 
-  /* Reducción táctil: x-large en inputs/botón desborda en pantallas angostas */
   .bev-form-input,
   .bev-btn-submit,
   .bev-contact-value {
-    font-size: 1rem;
+    font-size: 0.95rem;
   }
 
   .bev-contact-value {
@@ -152,12 +152,25 @@
 }
 
 @media (min-width: 992px) {
-  /* Corregido: el HTML usa .bev-sticky, nunca existió .sticky-lg-top en el markup real */
   main .row > .bev-sticky {
     position: -webkit-sticky !important;
     position: sticky !important;
-    top: 110px !important;
+    top: 108px !important;
     z-index: 10 !important;
     align-self: flex-start !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bev-form-input,
+  .bev-btn-submit,
+  .bev-btn-submit::before,
+  .bev-contact-value {
+    transition: none;
+  }
+
+  .bev-btn-submit:hover,
+  .bev-contact-value:hover {
+    transform: none;
   }
 }

@@ -5,14 +5,14 @@
 .bev-carrito {
   min-height: 75vh;
   background-color: var(--bg-body);
-  padding: clamp(2rem, 4vw, 3.5rem) 0 clamp(3.5rem, 6vw, 5rem);
+  padding-block: clamp(2rem, 4vw, 3.5rem) var(--section-py);
 }
 
 .bev-carrito__container {
   width: 100%;
-  max-width: 1280px;
+  max-width: min(1320px, var(--container-max));
   margin-inline: auto;
-  padding-inline: clamp(1rem, 3vw, 2rem);
+  padding-inline: var(--gutter-x);
 }
 
 /* ============================================
@@ -181,9 +181,9 @@
   padding: clamp(2.5rem, 5vw, 4rem) 2rem;
   text-align: center;
   background-color: var(--bg-surface-card);
-  border: 1px solid var(--border-soft);
+  border: 1px solid var(--hairline);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-ambient);
 }
 
 .bev-carrito-empty__icon {
@@ -233,9 +233,9 @@
 
 .bev-carrito-card {
   background-color: var(--bg-surface-card);
-  border: 1px solid var(--border-soft);
+  border: 1px solid var(--hairline);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-ambient);
   padding: clamp(1.25rem, 3vw, 2.25rem);
 }
 
@@ -270,10 +270,9 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.09em;
-  color: var(--text-body);
-  opacity: 0.72;
+  color: var(--text-muted);
   padding: 0.85rem 0.75rem;
-  border-bottom: 1px solid var(--border-soft);
+  border-bottom: 1px solid var(--hairline);
   background-color: transparent;
   white-space: nowrap;
 }
@@ -290,7 +289,7 @@
 .bev-carrito-table tbody td {
   padding: 1.05rem 0.75rem;
   vertical-align: middle;
-  border-bottom: 1px solid var(--border-soft);
+  border-bottom: 1px solid var(--hairline);
   background-color: transparent;
   color: var(--text-primary);
   font-size: 0.96rem;
@@ -380,9 +379,9 @@
 /* Resumen lateral Paso 1 */
 .bev-step1-summary {
   background-color: var(--bg-surface-card);
-  border: 1px solid var(--border-soft);
+  border: 1px solid var(--hairline);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-ambient);
   padding: clamp(1.4rem, 2.5vw, 1.85rem);
 }
 
@@ -466,9 +465,9 @@
 
 .bev-checkout-form {
   background-color: var(--bg-surface-card);
-  border: 1px solid var(--border-soft);
+  border: 1px solid var(--hairline);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-ambient);
   padding: clamp(1.4rem, 3vw, 2.25rem);
   display: flex;
   flex-direction: column;
@@ -640,9 +639,9 @@
 
 .bev-order-summary {
   background-color: var(--bg-band-alt);
-  border: 1px solid var(--border-soft);
+  border: 1px solid var(--hairline);
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-ambient);
   padding: 1.75rem;
 }
 
@@ -992,6 +991,14 @@
 /* ============================================
    RESPONSIVE Y ACCESIBILIDAD
    ============================================ */
+
+[data-a11y-contrast="high"] .bev-carrito-card,
+[data-a11y-contrast="high"] .bev-step1-summary,
+[data-a11y-contrast="high"] .bev-checkout-form,
+[data-a11y-contrast="high"] .bev-order-summary,
+[data-a11y-contrast="high"] .bev-carrito-empty {
+  border: 2px solid var(--pr-white);
+}
 
 @media (max-width: 575.98px) {
   .bev-stepper-label {

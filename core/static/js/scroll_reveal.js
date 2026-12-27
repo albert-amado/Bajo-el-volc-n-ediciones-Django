@@ -102,6 +102,8 @@ document.addEventListener('DOMContentLoaded', () => {
         rawHref.startsWith('javascript:') ||
         link.target === '_blank' ||
         link.hasAttribute('download') ||
+        link.hasAttribute('data-no-transition') ||
+        link.classList.contains('js-categoria-link') ||
         link.classList.contains('glightbox')
       ) {
         return;

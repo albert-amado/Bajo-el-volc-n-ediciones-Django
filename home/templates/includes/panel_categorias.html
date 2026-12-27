@@ -3,28 +3,28 @@
     <p class="bev-categorias-titulo text-uppercase fw-bold mb-2">CATEGORÍAS</p>
     <ul class="bev-categorias-lista list-unstyled m-0" id="listaCategorias">
       <li class="bev-categoria-item mb-2 {% if categoria_actual == 'todos' %}activo{% endif %}">
-        <a href="?categoria=todos" class="text-decoration-none">Todos</a>
+        <a href="?categoria=todos" class="text-decoration-none js-categoria-link" data-categoria="todos" data-no-transition{% if categoria_actual == 'todos' %} aria-current="true"{% endif %}>Todos</a>
       </li>
       <li class="bev-categoria-item mb-2 {% if categoria_actual == 'NUE' %}activo{% endif %}">
-        <a href="?categoria=NUE" class="text-decoration-none">Nuevos</a>
+        <a href="?categoria=NUE" class="text-decoration-none js-categoria-link" data-categoria="NUE" data-no-transition{% if categoria_actual == 'NUE' %} aria-current="true"{% endif %}>Nuevos</a>
       </li>
       <li class="bev-categoria-item mb-2 {% if categoria_actual == 'DES' %}activo{% endif %}">
-        <a href="?categoria=DES" class="text-decoration-none">Destacados</a>
+        <a href="?categoria=DES" class="text-decoration-none js-categoria-link" data-categoria="DES" data-no-transition{% if categoria_actual == 'DES' %} aria-current="true"{% endif %}>Destacados</a>
       </li>
       <li class="bev-categoria-item mb-2 {% if categoria_actual == 'PRE' %}activo{% endif %}">
-        <a href="?categoria=PRE" class="text-decoration-none">Preventa</a>
+        <a href="?categoria=PRE" class="text-decoration-none js-categoria-link" data-categoria="PRE" data-no-transition{% if categoria_actual == 'PRE' %} aria-current="true"{% endif %}>Preventa</a>
       </li>
       <li class="bev-categoria-item mb-2 {% if categoria_actual == 'MIS' %}activo{% endif %}">
-        <a href="?categoria=MIS" class="text-decoration-none">Misterio</a>
+        <a href="?categoria=MIS" class="text-decoration-none js-categoria-link" data-categoria="MIS" data-no-transition{% if categoria_actual == 'MIS' %} aria-current="true"{% endif %}>Misterio</a>
       </li>
       <li class="bev-categoria-item mb-2 {% if categoria_actual == 'ROM' %}activo{% endif %}">
-        <a href="?categoria=ROM" class="text-decoration-none">Romance</a>
+        <a href="?categoria=ROM" class="text-decoration-none js-categoria-link" data-categoria="ROM" data-no-transition{% if categoria_actual == 'ROM' %} aria-current="true"{% endif %}>Romance</a>
       </li>
       <li class="bev-categoria-item mb-2 {% if categoria_actual == 'NOV' %}activo{% endif %}">
-        <a href="?categoria=NOV" class="text-decoration-none">Novela</a>
+        <a href="?categoria=NOV" class="text-decoration-none js-categoria-link" data-categoria="NOV" data-no-transition{% if categoria_actual == 'NOV' %} aria-current="true"{% endif %}>Novela</a>
       </li>
       <li class="bev-categoria-item mb-2 {% if categoria_actual == 'CRI' %}activo{% endif %}">
-        <a href="?categoria=CRI" class="text-decoration-none">Crimen</a>
+        <a href="?categoria=CRI" class="text-decoration-none js-categoria-link" data-categoria="CRI" data-no-transition{% if categoria_actual == 'CRI' %} aria-current="true"{% endif %}>Crimen</a>
       </li>
     </ul>
   </div>

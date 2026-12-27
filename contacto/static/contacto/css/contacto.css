@@ -1,126 +1,319 @@
 .bev-contacto {
+  background-color: var(--bg-body);
   background-image: var(--bg-patron-volcan);
   min-height: 100vh;
+  padding-block: var(--section-py);
   color: var(--text-primary);
 }
-.lead {
-    font-size: xx-large;
-    font-weight: 700;
-    font-family: var(--font-heading);
-    background-color: var(--bg-body);
-    color: var(--pr-gray-1200);
+
+.bev-contacto-container {
+  max-width: min(1240px, var(--container-max));
+  margin: 0 auto;
+  padding-inline: var(--gutter-x);
 }
-.fw-bold {
-    font-weight: 700 !important;
-    background-color: var(--bg-body);
+
+.bev-contacto-header {
+  max-width: 680px;
+  margin: 0 auto clamp(2rem, 4vw, 3rem);
+  text-align: center;
 }
-.bev-contact-info, .bev-contact-form {
-    background-color: var(--bg-surface-alt);
-    border: 1px solid var(--border-soft);
-    border-radius: 12px;
+
+.bev-contacto-title {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 1.25rem + 2vw, 2.45rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text-heading);
+}
+
+.bev-contacto-lead {
+  margin: 1rem 0 0;
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 0.94rem + 0.3vw, 1.12rem);
+  line-height: 1.6;
+  color: var(--text-body);
+}
+
+/* Grilla equilibrada: 1 columna en móvil, ~40% / ~60% en escritorio */
+.bev-contacto-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: stretch;
+}
+
+@media (min-width: 992px) {
+  .bev-contacto-grid {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+}
+
+.bev-contact-info,
+.bev-contact-form {
+  background-color: var(--bg-surface-card);
+  border: 1px solid var(--hairline);
+  border-top: 3px solid var(--brand-accent);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-ambient);
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+/* Logo legible en modo claro y oscuro */
+.bev-contact-logo-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.bev-contact-logo-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9rem 1.4rem;
+  background-color: var(--contact-logo-bg);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
 }
 
 .bev-contact-logo {
-  max-width: 140px;
+  max-width: 132px;
   height: auto;
+  display: block;
+}
+
+.bev-contact-divider {
+  border: 0;
+  border-top: 1px solid var(--hairline);
+  opacity: 1;
+  margin: 0 0 1.35rem;
+}
+
+/* Lista uniforme de canales */
+.bev-contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.bev-contact-channel {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: var(--radius-sm);
+  transition: background-color var(--duration-fast) var(--ease-editorial);
+}
+
+.bev-contact-channel:hover {
+  background-color: var(--bg-hover);
+}
+
+.bev-contact-channel__body {
+  min-width: 0;
 }
 
 .bev-contact-icon {
   width: 40px;
   height: 40px;
-  border-radius: 50%;
-  background-color: var(--pr-gray-100);
-  color: var(--text-primary);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.05rem;
   flex-shrink: 0;
+  border-radius: 50%;
+  background-color: var(--bg-hover);
+  border: 1px solid var(--border-soft);
+  color: var(--brand-accent);
+  display: grid;
+  place-items: center;
+  font-size: 1.05rem;
 }
 
 .bev-contact-label {
+  display: block;
+  font-family: var(--font-body);
   font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: var(--text-primary);
-  margin-bottom: 0.2rem;
   font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 0.15rem;
 }
 
-.bev-contact-value {
-    color: var(--pr-etiqueta-destacado);
-    text-decoration: none;
-    font-size: medium;
-    font-weight: 700;
-    transition: opacity 0.2s;
+.bev-contact-value,
+a.bev-contact-value,
+a.bev-contact-value:link,
+a.bev-contact-value:visited {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--text-heading);
+  text-decoration: none;
+  word-break: break-word;
+  transition: color var(--duration-fast) var(--ease-editorial);
 }
 
-.bev-contact-value:hover {
-  opacity: 0.7;
-  color: var(--text-primary); /* Enfatiza al interactuar */
+a.bev-contact-value:hover,
+a.bev-contact-value:focus-visible {
+  color: var(--brand-accent);
+  text-decoration: none;
+}
+
+a.bev-contact-value:focus-visible {
+  outline: 2px solid var(--brand-accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* Tarjeta del formulario */
+.bev-contact-form__header {
+  padding-bottom: 1.15rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.bev-contact-form__title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.55rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text-heading);
+}
+
+.bev-contact-form__subtitle {
+  margin: 0.4rem 0 0;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  color: var(--text-muted);
 }
 
 .bev-form-label {
   display: block;
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: var(--text-primary);
-  margin-bottom: 0.4rem;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
   font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-body);
+  margin-bottom: 0.4rem;
 }
 
 .bev-form-input {
   width: 100%;
   background-color: var(--bg-body);
   border: 1px solid var(--border-soft);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   color: var(--text-primary);
-  padding: 0.65rem 1rem;
+  padding: 0.72rem 0.95rem;
+  font-family: var(--font-body);
   font-size: 0.95rem;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  line-height: 1.45;
+  transition: border-color var(--duration-fast) var(--ease-editorial),
+    box-shadow var(--duration-fast) var(--ease-editorial);
   outline: none;
   resize: vertical;
 }
 
 .bev-form-input::placeholder {
-  color: var(--pr-gray-400);
+  color: var(--text-muted);
+  opacity: 0.85;
 }
 
 .bev-form-input:focus {
-  border-color: var(--pr-gray-1500);
-  box-shadow: 0 0 0 2px var(--pr-glass-dark);
+  border-color: var(--brand-accent);
+  box-shadow: 0 0 0 3px var(--focus-ring-accent);
 }
 
+/* Botón principal de alto contraste */
 .bev-btn-submit {
-    background-color: var(--pr-gray-1400);
-    color: var(--pr-white);
-    border: none;
-    padding: 0.75rem;
-    border-radius: 8px;
-    letter-spacing: 0.5px;
-    transition: opacity 0.2s, transform 0.2s;
-    font-size: xx-large;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  width: 100%;
+  background-color: var(--brand-accent);
+  color: var(--pr-white);
+  border: 1px solid var(--brand-accent);
+  padding: 0.85rem 1.5rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform var(--duration-fast) var(--ease-editorial),
+    box-shadow var(--duration-fast) var(--ease-editorial),
+    filter var(--duration-fast) var(--ease-editorial);
 }
 
-.bev-btn-submit:hover {
-  opacity: 0.9;
+.bev-btn-submit:hover,
+.bev-btn-submit:focus-visible {
+  background-color: var(--brand-accent);
+  color: var(--pr-white);
   transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  filter: brightness(1.06);
 }
 
-.bev-form-feedback {
-  padding: 0.75rem 1rem;
-  border-radius: 8px;
+.bev-btn-submit:focus-visible {
+  outline: 2px solid var(--brand-accent);
+  outline-offset: 2px;
+}
+
+/* Enlace secundario de WhatsApp */
+a.bev-contact-wa-link,
+a.bev-contact-wa-link:link,
+a.bev-contact-wa-link:visited {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding: 0.55rem 0.95rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
   font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-body);
+  text-decoration: none;
+  transition: background-color var(--duration-fast) var(--ease-editorial),
+    color var(--duration-fast) var(--ease-editorial);
+}
+
+.bev-contact-wa-link__icon {
+  color: var(--wa-green-strong);
+  font-size: 1.05rem;
+  flex-shrink: 0;
+}
+
+a.bev-contact-wa-link:hover,
+a.bev-contact-wa-link:focus-visible {
+  background-color: var(--bg-hover);
+  color: var(--text-heading);
+  text-decoration: none;
+}
+
+a.bev-contact-wa-link:focus-visible {
+  outline: 2px solid var(--wa-green-strong);
+  outline-offset: 2px;
+}
+
+/* Feedback de formulario */
+.bev-form-feedback {
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 600;
   text-align: center;
 }
 
 .bev-feedback-ok {
-    background-color: var(--pr-etiqueta-nuevo);
-    border: 1px solid var(--border-soft);
-    color: var(--pr-white);
-    font-size: x-large;
-    font-weight: 600;
+  background-color: var(--pr-etiqueta-nuevo);
+  border: 1px solid var(--border-soft);
+  color: var(--pr-white);
 }
 
 .bev-feedback-error {
@@ -129,3 +322,42 @@
   color: var(--status-error-text);
 }
 
+/* Alto contraste */
+[data-a11y-contrast="high"] .bev-contact-info,
+[data-a11y-contrast="high"] .bev-contact-form {
+  border-width: 2px;
+}
+
+[data-a11y-contrast="high"] .bev-form-input {
+  border-width: 2px;
+}
+
+[data-a11y-contrast="high"] .bev-btn-submit {
+  background-color: var(--pr-black);
+  border: 2px solid var(--pr-white);
+  color: var(--pr-white);
+}
+
+[data-a11y-contrast="high"] .bev-btn-submit:hover,
+[data-a11y-contrast="high"] .bev-btn-submit:focus-visible {
+  background-color: var(--pr-white);
+  color: var(--pr-black);
+  filter: none;
+}
+
+/* Reducción de movimiento */
+@media (prefers-reduced-motion: reduce) {
+  .bev-contact-channel,
+  a.bev-contact-value,
+  .bev-form-input,
+  .bev-btn-submit,
+  a.bev-contact-wa-link {
+    transition: none;
+  }
+
+  .bev-btn-submit:hover,
+  .bev-btn-submit:focus-visible {
+    transform: none;
+    filter: none;
+  }
+}

@@ -2,17 +2,17 @@
 {% load static %}
 {% block extra_css %}
 <!-- Estilos de Home -->
-<link rel="stylesheet" href="{% static 'home/css/carrusel_hero.css' %}" />
-<link rel="stylesheet" href="{% static 'home/css/panel_categorias.css' %}" />
-<link rel="stylesheet" href="{% static 'home/css/seccion_autores.css' %}" />
-<link rel="stylesheet" href="{% static 'noticias/css/listado_inicio.css' %}" />
-<link rel="stylesheet" href="{% static 'carrito/css/carrito.css' %}" />
+<link rel="stylesheet" href="{% static 'home/css/carrusel_hero.css' %}?v=clean1" />
+<link rel="stylesheet" href="{% static 'home/css/panel_categorias.css' %}?v=clean1" />
+<link rel="stylesheet" href="{% static 'home/css/seccion_autores.css' %}?v=clean2" />
+<link rel="stylesheet" href="{% static 'noticias/css/listado_inicio.css' %}?v=clean1" />
+<link rel="stylesheet" href="{% static 'carrito/css/carrito.css' %}?v=clean1" />
 
 <!-- Estilos de Catálogo -->
-<link rel="stylesheet" href="{% static 'catalogo/css/librosseccion.css' %}" />
-<link rel="stylesheet" href="{% static 'catalogo/css/libros_grid.css' %}" />
-<link rel="stylesheet" href="{% static 'catalogo/css/libro_card.css' %}" />
-<link rel="stylesheet" href="{% static 'catalogo/css/libros_contacto_form.css' %}" />
+<link rel="stylesheet" href="{% static 'catalogo/css/librosseccion.css' %}?v=clean1" />
+<link rel="stylesheet" href="{% static 'catalogo/css/libros_grid.css' %}?v=clean1" />
+<link rel="stylesheet" href="{% static 'catalogo/css/libro_card.css' %}?v=clean1" />
+<link rel="stylesheet" href="{% static 'catalogo/css/libros_contacto_form.css' %}?v=clean1" />
 
 <!-- Estilos de Noticias -->
 <!-- <link rel="stylesheet" href="{% static 'noticias/css/libros_noticias_lateral.css' %}" /> -->
@@ -29,4 +29,5 @@
 {% endblock %}
 {% block extra_js %}
 <script src="{% static 'noticias/js/listado_inicio.js' %}"></script>
+<script src="{% static 'catalogo/js/categorias_ajax.js' %}?v=ajax1" defer></script>
 {% endblock %}

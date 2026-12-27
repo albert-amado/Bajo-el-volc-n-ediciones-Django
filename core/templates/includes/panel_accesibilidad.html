@@ -1,39 +1,222 @@
 {% load static %}
-<!-- Botón flotante de accesibilidad -->
-<button
-  class="btn-accesibilidad-float"
-  type="button"
-  data-bs-toggle="offcanvas"
-  data-bs-target="#offcanvasAccesibilidad"
-  aria-controls="offcanvasAccesibilidad"
-  aria-label="Abrir panel de accesibilidad"
->
-  <i class="bi bi-universal-access-circle"></i>
-</button>
+<!-- Guía de lectura flotante -->
+<div id="bevReadingGuide" class="bev-reading-guide" aria-hidden="true"></div>
 
-<!-- Offcanvas de accesibilidad -->
+<!-- Widget flotante compacto y movible de accesibilidad -->
 <div
-  class="offcanvas offcanvas-end"
-  tabindex="-1"
-  id="offcanvasAccesibilidad"
-  aria-labelledby="offcanvasAccesibilidadLabel"
+  id="bevA11yRoot"
+  class="bev-a11y bev-a11y--bottom-right"
+  data-position="bottom-right"
 >
-  <div class="offcanvas-header">
-    <h5 class="offcanvas-title" id="offcanvasAccesibilidadLabel">Accesibilidad</h5>
-    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
-  </div>
-  <div class="offcanvas-body d-flex flex-column gap-2">
-    <button class="btn bev-btn-accesibilidad" id="btnModoOscuro" type="button">
-      <i class="bi bi-moon-stars me-2"></i> Modo Oscuro/Claro
-    </button>
-    <button class="btn bev-btn-accesibilidad" id="btnModoGrises" type="button">
-      <i class="bi bi-circle-half me-2"></i> Escala de grises
-    </button>
-    <button class="btn bev-btn-accesibilidad" id="btnAgrandarTexto" type="button">
-      <i class="bi bi-type me-2"></i> Agrandar texto
-    </button>
-    <button class="btn bev-btn-accesibilidad bev-btn-restablecer" id="btnRestablecer" type="button">
-      <i class="bi bi-arrow-counterclockwise me-2"></i> Restablecer todo
-    </button>
+  <button
+    type="button"
+    id="bevA11yTrigger"
+    class="bev-a11y__trigger"
+    aria-expanded="false"
+    aria-controls="bevA11yPanel"
+    aria-label="Abrir herramientas de accesibilidad"
+  >
+    <i class="bi bi-universal-access-circle" aria-hidden="true"></i>
+  </button>
+
+  <div
+    id="bevA11yPanel"
+    class="bev-a11y__panel"
+    role="dialog"
+    aria-modal="false"
+    aria-labelledby="bevA11yTitle"
+    hidden
+  >
+    <div class="bev-a11y__header">
+      <h2 id="bevA11yTitle" class="bev-a11y__title">Accesibilidad</h2>
+
+      <div class="bev-a11y__header-actions">
+        <div class="bev-a11y__corners" role="group" aria-label="Mover panel de accesibilidad">
+          <button
+            type="button"
+            class="bev-a11y__corner-btn js-a11y-corner"
+            data-corner="top-left"
+            aria-label="Mover a esquina superior izquierda"
+            aria-pressed="false"
+            title="Superior izquierda"
+          >
+            ↖
+          </button>
+          <button
+            type="button"
+            class="bev-a11y__corner-btn js-a11y-corner"
+            data-corner="top-right"
+            aria-label="Mover a esquina superior derecha"
+            aria-pressed="false"
+            title="Superior derecha"
+          >
+            ↗
+          </button>
+          <button
+            type="button"
+            class="bev-a11y__corner-btn js-a11y-corner"
+            data-corner="bottom-left"
+            aria-label="Mover a esquina inferior izquierda"
+            aria-pressed="false"
+            title="Inferior izquierda"
+          >
+            ↙
+          </button>
+          <button
+            type="button"
+            class="bev-a11y__corner-btn js-a11y-corner is-active"
+            data-corner="bottom-right"
+            aria-label="Mover a esquina inferior derecha"
+            aria-pressed="true"
+            title="Inferior derecha"
+          >
+            ↘
+          </button>
+        </div>
+
+        <button
+          type="button"
+          id="bevA11yClose"
+          class="bev-a11y__close"
+          aria-label="Cerrar panel de accesibilidad"
+        >
+          ×
+        </button>
+      </div>
+    </div>
+
+    <!-- Control de tamaño de texto -->
+    <div class="bev-a11y__font-row">
+      <span class="bev-a11y__label">Tamaño de texto</span>
+      <div class="bev-a11y__font-controls" role="group" aria-label="Ajustar tamaño de texto">
+        <button
+          type="button"
+          id="btnTextoDisminuir"
+          class="bev-a11y__font-btn"
+          aria-label="Disminuir tamaño de texto"
+        >
+          A-
+        </button>
+        <span id="bevA11yFontPct" class="bev-a11y__font-pct" aria-live="polite">100%</span>
+        <button
+          type="button"
+          id="btnTextoAumentar"
+          class="bev-a11y__font-btn"
+          aria-label="Aumentar tamaño de texto"
+        >
+          A+
+        </button>
+      </div>
+    </div>
+
+    <!-- Cuadrícula 2x3 de herramientas -->
+    <div class="bev-a11y__grid">
+      <button
+        type="button"
+        id="btnModoOscuro"
+        class="bev-a11y__card"
+        aria-pressed="false"
+      >
+        <i class="bi bi-moon-stars bev-a11y__card-icon" aria-hidden="true"></i>
+        <span class="bev-a11y__card-text">Modo Oscuro</span>
+      </button>
+
+      <button
+        type="button"
+        id="btnAltoContraste"
+        class="bev-a11y__card"
+        aria-pressed="false"
+      >
+        <i class="bi bi-circle-half bev-a11y__card-icon" aria-hidden="true"></i>
+        <span class="bev-a11y__card-text">Alto Contraste</span>
+      </button>
+
+      <button
+        type="button"
+        id="btnModoGrises"
+        class="bev-a11y__card"
+        aria-pressed="false"
+      >
+        <i class="bi bi-droplet-half bev-a11y__card-icon" aria-hidden="true"></i>
+        <span class="bev-a11y__card-text">Escala Grises</span>
+      </button>
+
+      <button
+        type="button"
+        id="btnGuiaLectura"
+        class="bev-a11y__card"
+        aria-pressed="false"
+      >
+        <i class="bi bi-distribute-vertical bev-a11y__card-icon" aria-hidden="true"></i>
+        <span class="bev-a11y__card-text">Guía Lectura</span>
+      </button>
+
+      <button
+        type="button"
+        id="btnResaltarEnlaces"
+        class="bev-a11y__card"
+        aria-pressed="false"
+      >
+        <i class="bi bi-link-45deg bev-a11y__card-icon" aria-hidden="true"></i>
+        <span class="bev-a11y__card-text">Resaltar Enlaces</span>
+      </button>
+
+      <button
+        type="button"
+        id="btnPausarAnimaciones"
+        class="bev-a11y__card"
+        aria-pressed="false"
+      >
+        <i class="bi bi-pause-circle bev-a11y__card-icon" aria-hidden="true"></i>
+        <span class="bev-a11y__card-text">Pausar Animac.</span>
+      </button>
+    </div>
+
+    <!-- Selector de modo para daltónicos -->
+    <div class="bev-a11y__cb-section">
+      <span class="bev-a11y__label">Modo para daltónicos</span>
+      <div class="bev-a11y__cb-group" role="group" aria-label="Modo para daltónicos">
+        <button
+          type="button"
+          class="bev-a11y__cb-btn js-a11y-cb is-active"
+          data-cb="normal"
+          aria-pressed="true"
+        >
+          Normal
+        </button>
+        <button
+          type="button"
+          class="bev-a11y__cb-btn js-a11y-cb"
+          data-cb="protanopia"
+          aria-pressed="false"
+        >
+          Protanopia
+        </button>
+        <button
+          type="button"
+          class="bev-a11y__cb-btn js-a11y-cb"
+          data-cb="deuteranopia"
+          aria-pressed="false"
+        >
+          Deuteranopia
+        </button>
+        <button
+          type="button"
+          class="bev-a11y__cb-btn js-a11y-cb"
+          data-cb="tritanopia"
+          aria-pressed="false"
+        >
+          Tritanopia
+        </button>
+      </div>
+    </div>
+
+    <!-- Pie: Restablecer todo -->
+    <div class="bev-a11y__footer">
+      <button type="button" id="btnRestablecer" class="bev-a11y__reset">
+        <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
+        <span>Restablecer todo</span>
+      </button>
+    </div>
   </div>
 </div>
