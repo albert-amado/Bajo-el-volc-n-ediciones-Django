@@ -6,7 +6,7 @@
 {% block title %}Tu carrito - Bajo el Volcán{% endblock %}
 
 {% block extra_css %}
-  <link rel="stylesheet" href="{% static 'carrito/css/carrito.css' %}?v=checkout2">
+  <link rel="stylesheet" href="{% static 'carrito/css/carrito.css' %}?v=resp1">
 {% endblock %}
 
 {% block content %}
@@ -80,7 +80,7 @@
                 <tbody id="cartRows">
                   {% for item in items %}
                     <tr class="bev-carrito-row" data-libro-id="{{ item.libro.id }}">
-                      <td>
+                      <td data-label="Libro">
                         <div class="bev-carrito-book">
                           {% if item.libro.imagen %}
                             <img src="{{ item.libro.imagen.url }}" alt="{{ item.libro.titulo }}" class="bev-carrito-book__thumb" loading="lazy">
@@ -88,12 +88,12 @@
                           <span class="bev-carrito-book__title">{{ item.libro.titulo }}</span>
                         </div>
                       </td>
-                      <td class="bev-col-center">
+                      <td class="bev-col-center" data-label="Cantidad">
                         <span class="bev-carrito-qty">{{ item.cantidad }}</span>
                       </td>
-                      <td class="bev-col-end">${{ item.libro.precio|intcomma }} COP</td>
-                      <td class="bev-col-end bev-carrito-subtotal">${{ item.subtotal|intcomma }} COP</td>
-                      <td class="bev-col-center">
+                      <td class="bev-col-end" data-label="Precio">${{ item.libro.precio|intcomma }} COP</td>
+                      <td class="bev-col-end bev-carrito-subtotal" data-label="Subtotal">${{ item.subtotal|intcomma }} COP</td>
+                      <td class="bev-col-center" data-label="Quitar">
                         <button type="button" class="bev-btn-remove" data-id="{{ item.libro.id }}" aria-label="Eliminar {{ item.libro.titulo }}">
                           <i class="bi bi-x-lg" aria-hidden="true"></i>
                         </button>

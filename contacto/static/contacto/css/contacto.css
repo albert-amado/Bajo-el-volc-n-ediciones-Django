@@ -13,34 +13,36 @@
 }
 
 .bev-contacto-header {
-  max-width: 680px;
-  margin: 0 auto clamp(2rem, 4vw, 3rem);
-  text-align: center;
+  width: 100%;
+  margin: 0 0 clamp(1.75rem, 3.5vw, 2.75rem);
+  text-align: left;
 }
 
 .bev-contacto-title {
-  margin: 0 0 0.85rem;
-  font-family: var(--font-heading);
   font-size: clamp(1.75rem, 1.25rem + 2vw, 2.45rem);
-  font-weight: 700;
-  line-height: 1.2;
-  color: var(--text-heading);
 }
 
 .bev-contacto-lead {
-  margin: 1rem 0 0;
+  margin: 0.75rem 0 0;
   font-family: var(--font-body);
   font-size: clamp(1rem, 0.94rem + 0.3vw, 1.12rem);
   line-height: 1.6;
   color: var(--text-body);
 }
 
-/* Grilla equilibrada: 1 columna en móvil, ~40% / ~60% en escritorio */
+/* Grilla equilibrada: 1 columna en móvil/tablet centrada, ~40% / ~60% en escritorio */
 .bev-contacto-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 2rem;
   align-items: stretch;
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .bev-contacto-grid {
+    max-width: 720px;
+    margin-inline: auto;
+  }
 }
 
 @media (min-width: 992px) {
@@ -49,17 +51,22 @@
   }
 }
 
+/* Tarjetas sobrias sin bordes rojos gruesos */
 .bev-contact-info,
 .bev-contact-form {
   background-color: var(--bg-surface-card);
   border: 1px solid var(--hairline);
-  border-top: 3px solid var(--brand-accent);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-ambient);
   padding: clamp(1.5rem, 3vw, 2.5rem);
 }
 
-/* Logo legible en modo claro y oscuro */
+.bev-contact-info {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Logo cálido e integrado en modo claro y oscuro */
 .bev-contact-logo-wrap {
   display: flex;
   justify-content: center;
@@ -70,15 +77,15 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.9rem 1.4rem;
+  padding: 1rem 1.6rem;
   background-color: var(--contact-logo-bg);
-  border: 1px solid var(--border-soft);
+  border: 1px solid var(--hairline);
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-ambient);
 }
 
 .bev-contact-logo {
-  max-width: 132px;
+  max-width: 128px;
   height: auto;
   display: block;
 }
@@ -114,17 +121,33 @@
   min-width: 0;
 }
 
+/* Insignias de iconos sobrias en reposo, acento sutil en hover */
 .bev-contact-icon {
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   flex-shrink: 0;
-  border-radius: 50%;
-  background-color: var(--bg-hover);
-  border: 1px solid var(--border-soft);
-  color: var(--brand-accent);
+  border-radius: 10px;
+  background-color: var(--icon-badge-bg);
+  border: 1px solid var(--icon-badge-border);
+  color: var(--icon-badge-color);
   display: grid;
   place-items: center;
-  font-size: 1.05rem;
+  font-size: 1.08rem;
+  transition: background-color var(--duration-fast) var(--ease-editorial),
+    border-color var(--duration-fast) var(--ease-editorial),
+    color var(--duration-fast) var(--ease-editorial);
+}
+
+.bev-contact-channel:hover .bev-contact-icon {
+  background-color: var(--brand-accent-soft);
+  border-color: var(--brand-accent);
+  color: var(--brand-accent);
+}
+
+.bev-contact-channel--whatsapp:hover .bev-contact-icon {
+  background-color: var(--state-valid-bg);
+  border-color: var(--wa-green-strong);
+  color: var(--wa-green-strong);
 }
 
 .bev-contact-label {
@@ -159,10 +182,57 @@ a.bev-contact-value:focus-visible {
   text-decoration: none;
 }
 
+.bev-contact-channel--whatsapp a.bev-contact-value:hover,
+.bev-contact-channel--whatsapp a.bev-contact-value:focus-visible {
+  color: var(--wa-green-strong);
+}
+
 a.bev-contact-value:focus-visible {
   outline: 2px solid var(--brand-accent);
   outline-offset: 2px;
   border-radius: var(--radius-sm);
+}
+
+/* Bloque de horario de atención editorial */
+.bev-contact-note {
+  margin-top: auto;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.bev-contact-note__icon {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background-color: var(--icon-badge-bg);
+  border: 1px solid var(--icon-badge-border);
+  color: var(--icon-badge-color);
+  display: grid;
+  place-items: center;
+  font-size: 0.92rem;
+  margin-top: 2px;
+}
+
+.bev-contact-note__title {
+  margin: 0 0 0.2rem;
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-heading);
+}
+
+.bev-contact-note__text {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--text-muted);
 }
 
 /* Tarjeta del formulario */
@@ -188,78 +258,159 @@ a.bev-contact-value:focus-visible {
   color: var(--text-muted);
 }
 
+.bev-required-mark {
+  color: var(--brand-accent);
+  font-weight: 700;
+}
+
 .bev-form-label {
-  display: block;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
   font-family: var(--font-body);
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-size: 0.74rem;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--text-body);
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.42rem;
+}
+
+.bev-form-label__icon {
+  font-size: 0.82rem;
+  color: var(--text-muted);
 }
 
 .bev-form-input {
   width: 100%;
+  min-height: 46px;
   background-color: var(--bg-body);
   border: 1px solid var(--border-soft);
   border-radius: var(--radius-sm);
   color: var(--text-primary);
-  padding: 0.72rem 0.95rem;
+  padding: 0.7rem 0.95rem;
   font-family: var(--font-body);
   font-size: 0.95rem;
   line-height: 1.45;
   transition: border-color var(--duration-fast) var(--ease-editorial),
-    box-shadow var(--duration-fast) var(--ease-editorial);
+    box-shadow var(--duration-fast) var(--ease-editorial),
+    background-color var(--duration-fast) var(--ease-editorial);
   outline: none;
   resize: vertical;
 }
 
+.bev-form-textarea {
+  min-height: 126px;
+}
+
 .bev-form-input::placeholder {
   color: var(--text-muted);
-  opacity: 0.85;
+  opacity: 0.8;
 }
 
 .bev-form-input:focus {
-  border-color: var(--brand-accent);
+  border-color: var(--accent-subtle);
   box-shadow: 0 0 0 3px var(--focus-ring-accent);
 }
 
-/* Botón principal de alto contraste */
+.bev-form-input.is-invalid {
+  border-color: var(--state-error);
+  background-color: var(--state-error-bg);
+}
+
+.bev-form-input.is-invalid:focus {
+  border-color: var(--state-error);
+  box-shadow: 0 0 0 3px var(--state-error-bg);
+}
+
+.bev-form-input.is-valid {
+  border-color: var(--state-valid);
+}
+
+.bev-field-error {
+  display: block;
+  margin-top: 0.32rem;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--state-error);
+}
+
+.bev-field-error:empty {
+  display: none;
+}
+
+.bev-field-meta {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.32rem;
+}
+
+.bev-field-meta .bev-field-error {
+  margin-top: 0;
+  flex: 1;
+}
+
+.bev-char-counter {
+  margin-left: auto;
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.bev-char-counter.is-over {
+  color: var(--state-error);
+}
+
+/* Botón principal editorial neutro de alto contraste */
 .bev-btn-submit {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.55rem;
   width: 100%;
-  background-color: var(--brand-accent);
-  color: var(--pr-white);
-  border: 1px solid var(--brand-accent);
+  min-height: 48px;
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  border: 1px solid var(--btn-primary-bg);
   padding: 0.85rem 1.5rem;
   border-radius: var(--radius-sm);
   font-family: var(--font-body);
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: transform var(--duration-fast) var(--ease-editorial),
-    box-shadow var(--duration-fast) var(--ease-editorial),
-    filter var(--duration-fast) var(--ease-editorial);
+  transition: background-color var(--duration-fast) var(--ease-editorial),
+    border-color var(--duration-fast) var(--ease-editorial),
+    color var(--duration-fast) var(--ease-editorial),
+    transform var(--duration-fast) var(--ease-editorial),
+    box-shadow var(--duration-fast) var(--ease-editorial);
 }
 
-.bev-btn-submit:hover,
-.bev-btn-submit:focus-visible {
-  background-color: var(--brand-accent);
-  color: var(--pr-white);
+.bev-btn-submit:hover:not(:disabled),
+.bev-btn-submit:focus-visible:not(:disabled) {
+  background-color: var(--btn-primary-hover);
+  border-color: var(--btn-primary-hover);
+  color: var(--btn-primary-text);
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
-  filter: brightness(1.06);
 }
 
 .bev-btn-submit:focus-visible {
   outline: 2px solid var(--brand-accent);
   outline-offset: 2px;
+}
+
+.bev-btn-submit:disabled {
+  opacity: 0.72;
+  cursor: wait;
+  transform: none;
 }
 
 /* Enlace secundario de WhatsApp */
@@ -274,7 +425,7 @@ a.bev-contact-wa-link:visited {
   padding: 0.55rem 0.95rem;
   border-radius: var(--radius-sm);
   font-family: var(--font-body);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 500;
   color: var(--text-body);
   text-decoration: none;
@@ -300,34 +451,65 @@ a.bev-contact-wa-link:focus-visible {
   outline-offset: 2px;
 }
 
-/* Feedback de formulario */
+/* Alertas editoriales de feedback */
 .bev-form-feedback {
-  padding: 0.85rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.9rem 1.1rem;
   border-radius: var(--radius-sm);
   font-family: var(--font-body);
   font-size: 0.92rem;
   font-weight: 600;
-  text-align: center;
+  line-height: 1.45;
+  text-align: left;
 }
 
 .bev-feedback-ok {
-  background-color: var(--pr-etiqueta-nuevo);
-  border: 1px solid var(--border-soft);
-  color: var(--pr-white);
+  background-color: var(--state-valid-bg);
+  border: 1px solid var(--state-valid-border);
+  color: var(--state-valid);
 }
 
 .bev-feedback-error {
-  background-color: var(--status-error-bg);
-  border: 1px solid var(--status-error-border);
-  color: var(--status-error-text);
+  background-color: var(--state-error-bg);
+  border: 1px solid var(--state-error-border);
+  color: var(--state-error);
+}
+
+@media (max-width: 767.98px) {
+  .bev-form-input {
+    font-size: 16px;
+  }
+
+  .bev-contact-channel {
+    min-height: 48px;
+  }
+
+  a.bev-contact-wa-link,
+  a.bev-contact-wa-link:link,
+  a.bev-contact-wa-link:visited {
+    width: 100%;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .bev-contact-info,
+  .bev-contact-form {
+    padding: 1.25rem;
+  }
+
+  .bev-contact-note {
+    margin-top: 1.25rem;
+  }
 }
 
 /* Alto contraste */
 [data-a11y-contrast="high"] .bev-contact-info,
-[data-a11y-contrast="high"] .bev-contact-form {
-  border-width: 2px;
-}
-
+[data-a11y-contrast="high"] .bev-contact-form,
+[data-a11y-contrast="high"] .bev-contact-icon,
 [data-a11y-contrast="high"] .bev-form-input {
   border-width: 2px;
 }
@@ -338,16 +520,17 @@ a.bev-contact-wa-link:focus-visible {
   color: var(--pr-white);
 }
 
-[data-a11y-contrast="high"] .bev-btn-submit:hover,
-[data-a11y-contrast="high"] .bev-btn-submit:focus-visible {
+[data-a11y-contrast="high"] .bev-btn-submit:hover:not(:disabled),
+[data-a11y-contrast="high"] .bev-btn-submit:focus-visible:not(:disabled) {
   background-color: var(--pr-white);
+  border-color: var(--pr-white);
   color: var(--pr-black);
-  filter: none;
 }
 
 /* Reducción de movimiento */
 @media (prefers-reduced-motion: reduce) {
   .bev-contact-channel,
+  .bev-contact-icon,
   a.bev-contact-value,
   .bev-form-input,
   .bev-btn-submit,
@@ -355,9 +538,8 @@ a.bev-contact-wa-link:focus-visible {
     transition: none;
   }
 
-  .bev-btn-submit:hover,
-  .bev-btn-submit:focus-visible {
+  .bev-btn-submit:hover:not(:disabled),
+  .bev-btn-submit:focus-visible:not(:disabled) {
     transform: none;
-    filter: none;
   }
 }

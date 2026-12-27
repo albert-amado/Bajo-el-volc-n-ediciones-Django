@@ -1,60 +1,94 @@
 .libros-seccion {
   background-color: var(--bg-body);
+  border-top: none;
+  padding-top: clamp(2rem, 3.5vw, 3rem);
+  padding-bottom: clamp(2.75rem, 5vw, 4.5rem);
+  overflow-x: clip;
+}
+
+.bev-catalogo-shell {
+  width: 100%;
+  max-width: 1520px;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 2.4vw, 2.25rem);
+  background: transparent;
   border: none;
-  padding-block: clamp(2.75rem, 5vw, 4.5rem);
-}
-
-.libros-seccion .bev-container {
-  max-width: var(--container-max);
-  background: transparent !important;
-  border: none !important;
   border-radius: 0;
-  padding-block: 0;
-  padding-inline: var(--gutter-x);
-  box-shadow: none !important;
+  box-shadow: none;
 }
 
-.bev-section-title {
-  position: relative;
-  font-family: var(--font-heading);
-  font-size: clamp(1.75rem, 1.2rem + 2vw, 2.45rem);
-  font-weight: 700;
-  letter-spacing: 0.015em;
-  line-height: 1.2;
-  color: var(--text-heading);
-  text-align: center;
-  display: block;
-  width: fit-content;
-  padding: 0.1rem 1rem 0.25rem;
-  margin: 0 auto 0.5rem;
+@media (max-width: 1023.98px) {
+  .libros-seccion {
+    padding-top: clamp(1.25rem, 3vw, 2rem);
+  }
+
+  .bev-catalogo-shell {
+    padding-inline: var(--gutter-x);
+  }
 }
 
-.bev-section-line {
-  position: relative;
-  height: 1px;
-  width: clamp(72px, 14vw, 120px);
-  background-color: var(--hairline);
-  margin: 0.75rem auto 1.5rem;
-  border-radius: var(--radius-sm);
-  overflow: visible;
+.libros-seccion__header {
+  margin-bottom: clamp(1.75rem, 3.2vw, 2.5rem);
 }
 
-.bev-section-line::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 7px;
-  height: 7px;
-  background-color: var(--brand-accent);
-  transform: translate(-50%, -50%) rotate(45deg);
+.bev-catalogo-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: start;
 }
 
-.libros-sidebar-right.bev-sticky {
-  top: 108px;
-  z-index: 10;
+.bev-catalogo-layout > * {
+  min-width: 0;
 }
 
-.libros-seccion .bev-container > .mb-5 {
-  margin-bottom: clamp(2rem, 4vw, 3.25rem);
+.bev-catalogo-libros {
+  width: 100%;
+}
+
+.libros-sidebar-right {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .libros-sidebar-right {
+    max-width: 600px;
+    margin-inline: auto;
+  }
+}
+
+/* Dentro de .bev-home-main solo se requieren 2 columnas: Libros + Formulario lateral */
+@media (min-width: 1024px) {
+  .bev-catalogo-layout {
+    grid-template-columns: minmax(0, 1fr) 260px;
+    gap: clamp(1.5rem, 2.2vw, 2.5rem);
+    align-items: start;
+  }
+
+  .libros-sidebar-right {
+    max-width: none;
+    margin-inline: 0;
+  }
+
+  .bev-catalogo-layout > .libros-sidebar-right.bev-sticky {
+    position: sticky;
+    top: var(--navbar-height, 108px);
+    z-index: 10;
+    align-self: start;
+  }
+}
+
+@media (min-width: 1200px) {
+  .bev-catalogo-layout {
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: clamp(1.5rem, 2.2vw, 2.5rem);
+    align-items: start;
+  }
+
+  .libros-sidebar-right {
+    border-left: var(--divider-line);
+    padding-left: 1.75rem;
+  }
 }

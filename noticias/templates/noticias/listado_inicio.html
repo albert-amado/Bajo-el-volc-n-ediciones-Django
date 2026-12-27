@@ -1,14 +1,18 @@
 <section class="py-5 bev-section-novedades">
   <div class="container">
-    <div class="row mb-4 bev-reveal js-reveal">
-      <div class="col-lg-8 mx-auto text-center">
-        <div class="bev-divider mx-auto mb-4 js-reveal"></div>
-        <p class="lead bev-lead">
-          Novedades y Eventos
-        </p>
-        <div class="bev-section-line js-reveal"></div>
+    <header class="bev-section-header bev-section-header--split bev-reveal js-reveal">
+      <h2 class="bev-section-title bev-lead">Novedades y Eventos</h2>
+      <div class="bev-section-header__actions">
+        <div class="bev-noticias-nav-group">
+          <button type="button" class="btn rounded-circle bev-carrusel-nav-btn" id="noticiasPrev" aria-label="Noticias anteriores">
+            <i class="bi bi-chevron-left" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="btn rounded-circle bev-carrusel-nav-btn" id="noticiasNext" aria-label="Noticias siguientes">
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+          </button>
+        </div>
       </div>
-    </div>
+    </header>
 
     <div class="bev-carrusel-noticias" id="noticiasCarrusel">
       {% for noticia in noticias %}
@@ -52,14 +56,6 @@
     <div class="bev-noticias-controls mt-3">
       <div class="bev-noticias-progress-track" aria-hidden="true">
         <div class="bev-noticias-progress-bar js-noticias-progress"></div>
-      </div>
-      <div class="bev-noticias-nav-group">
-        <button type="button" class="btn rounded-circle bev-carrusel-nav-btn" id="noticiasPrev" aria-label="Noticias anteriores">
-          <i class="bi bi-chevron-left" aria-hidden="true"></i>
-        </button>
-        <button type="button" class="btn rounded-circle bev-carrusel-nav-btn" id="noticiasNext" aria-label="Noticias siguientes">
-          <i class="bi bi-chevron-right" aria-hidden="true"></i>
-        </button>
       </div>
     </div>
   </div>

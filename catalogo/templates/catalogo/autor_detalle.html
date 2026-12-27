@@ -6,8 +6,8 @@
 {% block meta_description %}Conoce la biografía y los títulos publicados de {{ autor.nombre }} en Bajo el Volcán Ediciones.{% endblock %}
 
 {% block extra_css %}
-  <link rel="stylesheet" href="{% static 'catalogo/css/libro_card.css' %}?v=2d" />
-  <link rel="stylesheet" href="{% static 'catalogo/css/autor_detalle.css' %}?v=autor2" />
+  <link rel="stylesheet" href="{% static 'catalogo/css/libro_card.css' %}?v=resp1" />
+  <link rel="stylesheet" href="{% static 'catalogo/css/autor_detalle.css' %}?v=headers1" />
 {% endblock %}
 
 {% block content %}
@@ -73,13 +73,15 @@
     </section>
 
     <section id="obras-autor" class="bev-autor-obras" aria-labelledby="obrasAutorTitulo">
-      <header class="bev-autor-obras__header">
-        <h2 id="obrasAutorTitulo" class="bev-autor-obras__title">
+      <header class="bev-section-header bev-section-header--split bev-autor-obras__header">
+        <h2 id="obrasAutorTitulo" class="bev-section-title bev-autor-obras__title">
           Explora los títulos de {{ autor.nombre }} en nuestra editorial.
         </h2>
-        <span class="bev-autor-obras__count">
-          {{ libros|length }} obra{{ libros|length|pluralize }}
-        </span>
+        <div class="bev-section-header__actions">
+          <span class="bev-autor-obras__count">
+            {{ libros|length }} obra{{ libros|length|pluralize }}
+          </span>
+        </div>
       </header>
 
       {% if libros %}

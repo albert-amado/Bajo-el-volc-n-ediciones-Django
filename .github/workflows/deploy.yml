@@ -1,0 +1,109 @@
+name: CI y Despliegue en Render
+
+on:
+  push:
+    branches:
+      - main
+      - desarrollo
+  pull_request:
+    branches:
+      - main
+      - desarrollo
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  ci:
+    name: Verificación Django (CI)
+    runs-on: ubuntu-latest
+
+    env:
+      SECRET_KEY: "ci-ephemeral-key-only-for-github-actions-validation-not-production-9876543210"
+      DEBUG: "False"
+      ALLOWED_HOSTS: "127.0.0.1,localhost,testserver"
+      CSRF_TRUSTED_ORIGINS: "http://127.0.0.1,http://localhost"
+      DATABASE_URL: ""
+      CLOUDINARY_CLOUD_NAME: ""
+      CLOUDINARY_API_KEY: ""
+      CLOUDINARY_API_SECRET: ""
+      SECURE_SSL_REDIRECT: "False"
+      SECURE_HSTS_SECONDS: "0"
+
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: "pip"
+          cache-dependency-path: requirements.txt
+
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Verificación del sistema Django
+        run: python manage.py check
+
+      - name: Verificar que no falten migraciones
+        run: python manage.py makemigrations --check --dry-run
+
+      - name: Aplicar migraciones (SQLite CI)
+        run: python manage.py migrate --noinput
+
+      - name: Validar recopilación de estáticos (WhiteNoise)
+        run: python manage.py collectstatic --noinput --clear
+
+      - name: Ejecutar suite de pruebas Django
+        run: python manage.py test --verbosity=2
+
+      - name: Smoke test WSGI y vistas principales
+        run: |
+          python - <<'EOF'
+          import os
+          import django
+
+          os.environ.setdefault("DJANGO_SETTINGS_MODULE", "core.settings")
+          django.setup()
+
+          from core.wsgi import application
+          from django.test import Client
+
+          assert callable(application), "WSGI application no es invocable"
+
+          client = Client(HTTP_HOST="localhost")
+          for path in ("/", "/nosotros/", "/contacto/", "/noticias/", "/carrito/"):
+              resp = client.get(path)
+              assert resp.status_code == 200, f"{path} devolvió {resp.status_code}"
+              print(f"SMOKE OK: {path} -> {resp.status_code}")
+
+          ajax_resp = client.get("/?categoria=DES", HTTP_X_REQUESTED_WITH="XMLHttpRequest")
+          assert ajax_resp.status_code == 200 and b"<html" not in ajax_resp.content
+          print(f"SMOKE AJAX OK: /?categoria=DES -> {ajax_resp.status_code}")
+          EOF
+
+  deploy:
+    name: Desplegar en Render
+    needs: ci
+    runs-on: ubuntu-latest
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'push' && github.ref == 'refs/heads/main')
+
+    steps:
+      - name: Disparar Deploy Hook de Render
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$RENDER_DEPLOY_HOOK_URL" ]; then
+            echo "::error::Falta configurar el secreto RENDER_DEPLOY_HOOK_URL en GitHub Actions (Settings -> Secrets and variables -> Actions)."
+            exit 1
+          fi
+          curl --fail --silent --show-error -X POST "$RENDER_DEPLOY_HOOK_URL"
+          echo "Despliegue en Render disparado correctamente."

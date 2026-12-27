@@ -79,12 +79,17 @@
   --ease-editorial:   cubic-bezier(0.22, 1, 0.36, 1);
   --duration-fast:    220ms;
   --duration-reveal:  650ms;
+  --book-thickness:   18px;
 
   /* Ritmo editorial, contenedor y líneas guía */
   --container-max:        1400px;
+  --navbar-height:        108px;
   --gutter-x:             clamp(1rem, 3.5vw, 3rem);
   --section-py:           clamp(3.25rem, 6vw, 5.75rem);
   --hairline:             rgba(24, 43, 58, 0.11);
+  --divider-line-color:   rgba(28, 35, 43, 0.11);
+  --divider-line:         1px solid var(--divider-line-color);
+  --sidebar-surface:      var(--pr-white);
   --shadow-ambient:       0 12px 32px -12px rgba(24, 24, 27, 0.08);
   --shadow-ambient-hover: 0 20px 44px -14px rgba(24, 24, 27, 0.14);
 
@@ -118,10 +123,23 @@
   --bg-elevated:      var(--pr-gray-400);          /* modales/dropdowns */
   --bg-hover:         #EFECE6;                     /* hover suave sobre papel */
   --bg-band-alt:      #EFECE6;                     /* banda alterna arena/piedra */
-  --brand-accent:     var(--pr-gray-1200);         /* #F23838 — acento focal de marca */
+  --brand-accent:     #9E332E;                     /* carmín/terracota editorial sobrio (claro) */
+  --brand-accent-soft: rgba(158, 51, 46, 0.09);    /* velo sutil de acento */
   --brand-petrol:     var(--pr-gray-1500);         /* #182B3A — azul petróleo marca */
   --accent-subtle:    #4A6073;                     /* azul pizarra editorial sutil para ornamentos y hover */
   --accent-subtle-soft: rgba(24, 43, 58, 0.35);    /* borde sutil en hover */
+  --btn-primary-bg:   #1C232B;                     /* acción principal neutra: tinta profunda */
+  --btn-primary-text: #FAF8F5;                     /* texto marfil cálido */
+  --btn-primary-hover: #2C3642;                    /* tinta suavizada en hover */
+  --icon-badge-bg:    #EFECE6;                     /* insignia de icono neutra */
+  --icon-badge-border: #DFD9CE;
+  --icon-badge-color: #364552;
+  --state-error:      #A6342F;                     /* error editorial legible */
+  --state-error-bg:   rgba(166, 52, 47, 0.08);
+  --state-error-border: rgba(166, 52, 47, 0.32);
+  --state-valid:      #256D46;                     /* validación discreta */
+  --state-valid-bg:   rgba(37, 109, 70, 0.09);
+  --state-valid-border: rgba(37, 109, 70, 0.3);
   --btn-shine:        rgba(255, 255, 255, 0.24);   /* brillo diagonal sutil en botones */
   --navbar-scrolled-bg: rgba(247, 244, 238, 0.88);
   --site-bg-image:    url("../assets/img/fondos/patron_claro.png");
@@ -135,13 +153,29 @@
   --border-soft:  #E2DDD3;           /* borde cálido editorial */
   --hairline:     rgba(24, 43, 58, 0.11);
   --hairline:     color-mix(in srgb, var(--border-soft) 55%, transparent);
+  --divider-line-color:   rgba(28, 35, 43, 0.11);
+  --divider-line:         1px solid var(--divider-line-color);
+  --sidebar-surface:      var(--bg-surface-card);
   --shadow-ambient:       0 12px 32px -12px rgba(24, 24, 27, 0.08);
   --shadow-ambient-hover: 0 20px 44px -14px rgba(24, 24, 27, 0.14);
-  --contact-logo-bg: var(--bg-body); /* marco suave del logo en modo claro */
-  --focus-ring-accent: rgba(242, 56, 56, 0.22);
+  --contact-logo-bg: #F3EFE7; /* marco cálido suave del logo en modo claro */
+  --focus-ring-accent: rgba(158, 51, 46, 0.2);
+
+  /* --- LIBRO 3D --- */
+  --book-page-bg:         #F3EFE6;
+  --book-page-line:       rgba(28, 35, 43, 0.14);
+  --book-page-inset:      inset 0 0 6px rgba(24, 24, 27, 0.16);
+  --book-back-bg:         #2A2E35;
+  --book-spine-highlight: rgba(255, 255, 255, 0.22);
+  --book-spine-crease:    rgba(0, 0, 0, 0.22);
+  --book-spine-glint:     rgba(255, 255, 255, 0.14);
+  --book-3d-shadow:       -4px 8px 18px rgba(24, 24, 27, 0.14);
+  --book-3d-back-shadow:  12px 16px 24px rgba(24, 24, 27, 0.24);
+  --book-3d-shadow-hover: -2px 14px 28px rgba(24, 24, 27, 0.2);
+  --book-overlay-scrim:   rgba(16, 20, 26, 0.56);
 
   /* --- ACCESIBILIDAD --- */
-  --a11y-active-bg:     rgba(242, 56, 56, 0.1);
+  --a11y-active-bg:     var(--brand-accent-soft);
   --a11y-guide-bg:      rgba(24, 43, 58, 0.12);
   --a11y-guide-edge:    rgba(24, 43, 58, 0.28);
   --a11y-guide-line:    var(--brand-accent);
@@ -176,10 +210,23 @@
   --bg-elevated:      var(--pr-dark-700);         /* modales/dropdowns */
   --bg-hover:         #27282C;                    /* hover elementos oscuro */
   --bg-band-alt:      #1B1C20;                    /* banda alterna oscura */
-  --brand-accent:     #FF5252;                    /* acento focal en oscuro */
+  --brand-accent:     #C8554F;                    /* carmín/terracota editorial sobrio (oscuro) */
+  --brand-accent-soft: rgba(200, 85, 79, 0.14);   /* velo sutil de acento en oscuro */
   --brand-petrol:     #2B4C66;
   --accent-subtle:    #7B9BB3;                    /* azul pizarra claro sutil en oscuro */
   --accent-subtle-soft: rgba(123, 155, 179, 0.45);
+  --btn-primary-bg:   #ECE7DF;                    /* acción principal neutra: marfil cálido */
+  --btn-primary-text: #16191D;                    /* texto tinta oscuro */
+  --btn-primary-hover: #FFFFFF;                   /* iluminación limpia en hover */
+  --icon-badge-bg:    #26282E;                    /* insignia de icono neutra en oscuro */
+  --icon-badge-border: #363942;
+  --icon-badge-color: #C7CCD4;
+  --state-error:      #E07A74;                    /* error legible sin estridencia en oscuro */
+  --state-error-bg:   rgba(224, 122, 116, 0.12);
+  --state-error-border: rgba(224, 122, 116, 0.4);
+  --state-valid:      #69C08F;                    /* validación discreta en oscuro */
+  --state-valid-bg:   rgba(105, 192, 143, 0.12);
+  --state-valid-border: rgba(105, 192, 143, 0.35);
   --btn-shine:        rgba(255, 255, 255, 0.16);  /* brillo diagonal sutil en oscuro */
   --navbar-scrolled-bg: rgba(20, 20, 20, 0.86);
   --site-bg-image:    url("../assets/img/fondos/fondo_oscuro.png");
@@ -193,13 +240,29 @@
   --border-soft:  #2e2e2e; /* gris oscuro */
   --hairline:     rgba(255, 255, 255, 0.1);
   --hairline:     color-mix(in srgb, var(--border-soft) 55%, transparent);
+  --divider-line-color:   rgba(236, 231, 223, 0.11);
+  --divider-line:         1px solid var(--divider-line-color);
+  --sidebar-surface:      var(--bg-surface-card);
   --shadow-ambient:       0 14px 36px -14px rgba(0, 0, 0, 0.45);
   --shadow-ambient-hover: 0 22px 48px -14px rgba(0, 0, 0, 0.62);
-  --contact-logo-bg: var(--pr-gray-100); /* insignia clara para legibilidad del logo oscuro */
-  --focus-ring-accent: rgba(255, 82, 82, 0.28);
+  --contact-logo-bg: #E8E3DA; /* insignia cálida suave para el logo oscuro sin blanco crudo */
+  --focus-ring-accent: rgba(200, 85, 79, 0.24);
+
+  /* --- LIBRO 3D --- */
+  --book-page-bg:         #DDD7CB;
+  --book-page-line:       rgba(0, 0, 0, 0.22);
+  --book-page-inset:      inset 0 0 7px rgba(0, 0, 0, 0.28);
+  --book-back-bg:         #0F1013;
+  --book-spine-highlight: rgba(255, 255, 255, 0.18);
+  --book-spine-crease:    rgba(0, 0, 0, 0.34);
+  --book-spine-glint:     rgba(255, 255, 255, 0.1);
+  --book-3d-shadow:       -4px 10px 22px rgba(0, 0, 0, 0.45);
+  --book-3d-back-shadow:  14px 18px 30px rgba(0, 0, 0, 0.62);
+  --book-3d-shadow-hover: -2px 16px 32px rgba(0, 0, 0, 0.58);
+  --book-overlay-scrim:   rgba(10, 12, 16, 0.64);
 
   /* --- ACCESIBILIDAD --- */
-  --a11y-active-bg:     rgba(255, 82, 82, 0.16);
+  --a11y-active-bg:     var(--brand-accent-soft);
   --a11y-guide-bg:      rgba(255, 255, 255, 0.1);
   --a11y-guide-edge:    rgba(255, 255, 255, 0.26);
   --a11y-guide-line:    var(--brand-accent);
@@ -252,9 +315,25 @@
   --navbar-accent:          #FFE600;
   --border-soft:            var(--pr-white);
   --hairline:               var(--pr-white);
+  --divider-line-color:     var(--pr-white);
+  --divider-line:           1px solid var(--divider-line-color);
+  --sidebar-surface:        var(--pr-black);
   --shadow-ambient:         none;
   --shadow-ambient-hover:   none;
   --contact-logo-bg:        var(--pr-white);
+  --brand-accent-soft:      var(--pr-dark-700);
+  --btn-primary-bg:         var(--pr-black);
+  --btn-primary-text:       var(--pr-white);
+  --btn-primary-hover:      var(--pr-white);
+  --icon-badge-bg:          var(--pr-black);
+  --icon-badge-border:      var(--pr-white);
+  --icon-badge-color:       var(--pr-white);
+  --state-error:            #FFE600;
+  --state-error-bg:         var(--pr-black);
+  --state-error-border:     #FFE600;
+  --state-valid:            var(--pr-white);
+  --state-valid-bg:         var(--pr-black);
+  --state-valid-border:     var(--pr-white);
   --focus-ring-accent:      rgba(255, 230, 0, 0.55);
   --a11y-active-bg:         var(--pr-dark-700);
   --a11y-guide-bg:          rgba(255, 230, 0, 0.16);
@@ -273,6 +352,23 @@
   --hero-cta-bg-hover:      var(--pr-white);
   --hero-cta-border:        var(--pr-white);
   --hero-cta-text:          var(--pr-white);
+  --book-page-bg:           var(--pr-black);
+  --book-page-line:         var(--pr-white);
+  --book-page-inset:        none;
+  --book-back-bg:           var(--pr-black);
+  --book-spine-highlight:   transparent;
+  --book-spine-crease:      transparent;
+  --book-spine-glint:       transparent;
+  --book-3d-shadow:         none;
+  --book-3d-back-shadow:    none;
+  --book-3d-shadow-hover:   none;
+  --book-overlay-scrim:     rgba(0, 0, 0, 0.85);
+}
+
+@media (max-width: 767.98px) {
+  :root {
+    --book-thickness: 12px;
+  }
 }
 
 /* --- Base de la página --- */

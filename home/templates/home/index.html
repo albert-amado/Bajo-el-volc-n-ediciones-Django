@@ -2,32 +2,45 @@
 {% load static %}
 {% block extra_css %}
 <!-- Estilos de Home -->
-<link rel="stylesheet" href="{% static 'home/css/carrusel_hero.css' %}?v=clean1" />
-<link rel="stylesheet" href="{% static 'home/css/panel_categorias.css' %}?v=clean1" />
-<link rel="stylesheet" href="{% static 'home/css/seccion_autores.css' %}?v=clean2" />
-<link rel="stylesheet" href="{% static 'noticias/css/listado_inicio.css' %}?v=clean1" />
-<link rel="stylesheet" href="{% static 'carrito/css/carrito.css' %}?v=clean1" />
+<link rel="stylesheet" href="{% static 'home/css/carrusel_hero.css' %}?v=sidebar2" />
+<link rel="stylesheet" href="{% static 'home/css/panel_categorias.css' %}?v=sidebar2" />
+<link rel="stylesheet" href="{% static 'home/css/seccion_autores.css' %}?v=headers1" />
+<link rel="stylesheet" href="{% static 'noticias/css/listado_inicio.css' %}?v=headers1" />
+<link rel="stylesheet" href="{% static 'carrito/css/carrito.css' %}?v=resp1" />
 
 <!-- Estilos de Catálogo -->
-<link rel="stylesheet" href="{% static 'catalogo/css/librosseccion.css' %}?v=clean1" />
-<link rel="stylesheet" href="{% static 'catalogo/css/libros_grid.css' %}?v=clean1" />
-<link rel="stylesheet" href="{% static 'catalogo/css/libro_card.css' %}?v=clean1" />
-<link rel="stylesheet" href="{% static 'catalogo/css/libros_contacto_form.css' %}?v=clean1" />
+<link rel="stylesheet" href="{% static 'catalogo/css/librosseccion.css' %}?v=sidebar2" />
+<link rel="stylesheet" href="{% static 'catalogo/css/libros_grid.css' %}?v=resp1" />
+<link rel="stylesheet" href="{% static 'catalogo/css/libro_card.css' %}?v=resp1" />
+<link rel="stylesheet" href="{% static 'catalogo/css/libros_contacto_form.css' %}?v=resp1" />
 
 <!-- Estilos de Noticias -->
 <!-- <link rel="stylesheet" href="{% static 'noticias/css/libros_noticias_lateral.css' %}" /> -->
 {% endblock %}
 {% block content %}
 <main>
-    {% include "includes/carrusel_hero.html" %}<!--Linea corregir-->
-    <div class="bev-reveal bev-reveal--fade js-reveal">
-      {% include "catalogo/includes/libros_seccion.html" %}
+  <div class="bev-home-hero">
+    {% include "includes/carrusel_hero.html" %}
+  </div>
+
+  <div class="bev-home-workspace">
+    <aside class="bev-home-sidebar" aria-label="Categorías del catálogo">
+      <div class="bev-cat-sticky">
+        {% include "includes/panel_categorias.html" %}
+      </div>
+    </aside>
+
+    <div class="bev-home-main">
+      <div class="bev-home-catalogo" id="seccionNuestrasNovelas">
+        {% include "catalogo/includes/libros_seccion.html" %}
+      </div>
     </div>
-    {% include "noticias/listado_inicio.html" %}
-    {% include "home/seccion_autores.html" %}
+  </div>
+  {% include "noticias/listado_inicio.html" %}
+  {% include "home/seccion_autores.html" %}
 </main>
 {% endblock %}
 {% block extra_js %}
 <script src="{% static 'noticias/js/listado_inicio.js' %}"></script>
-<script src="{% static 'catalogo/js/categorias_ajax.js' %}?v=ajax1" defer></script>
+<script src="{% static 'catalogo/js/categorias_ajax.js' %}?v=ajax2" defer></script>
 {% endblock %}

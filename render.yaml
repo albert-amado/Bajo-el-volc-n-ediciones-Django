@@ -1,0 +1,46 @@
+# Blueprint de infraestructura para Render — Bajo el Volcán Ediciones
+# Documentación: https://render.com/docs/blueprint-spec
+
+databases:
+  - name: bajo-el-volcan-db
+    plan: free
+    databaseName: bajo_el_volcan
+    user: bajo_el_volcan_user
+
+services:
+  - type: web
+    name: bajo-el-volcan-ediciones
+    runtime: python
+    plan: free
+    branch: main
+    # Desactivar autoDeploy si el despliegue se dispara desde GitHub Actions (RENDER_DEPLOY_HOOK_URL)
+    # para evitar despliegues duplicados tras pasar el CI.
+    autoDeploy: false
+    buildCommand: bash build.sh
+    startCommand: gunicorn core.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 120
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.2"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: ALLOWED_HOSTS
+        sync: false
+      - key: CSRF_TRUSTED_ORIGINS
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: bajo-el-volcan-db
+          property: connectionString
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: SECURE_SSL_REDIRECT
+        value: "True"
+      - key: SECURE_HSTS_SECONDS
+        value: "3600"

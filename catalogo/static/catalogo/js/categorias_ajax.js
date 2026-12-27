@@ -35,6 +35,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (item) {
         item.classList.toggle('activo', esActiva);
       }
+      link.classList.toggle('is-active', esActiva);
       if (esActiva) {
         link.setAttribute('aria-current', 'true');
       } else {
@@ -124,6 +125,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // Recalcula la barra de avance de scroll ante cambios de altura
       window.dispatchEvent(new Event('resize'));
+
+      // Si el usuario filtró desde arriba (viendo el hero) y el catálogo está fuera de la vista superior, desplaza suavemente
+      if (actualizarHistorial) {
+        const rect = container.getBoundingClientRect();
+        const fueraDeVistaSuperior =
+          rect.top > window.innerHeight * 0.55 || rect.bottom < 120;
+        if (fueraDeVistaSuperior) {
+          const destinoScroll =
+            document.getElementById('seccionNuestrasNovelas') || container;
+          destinoScroll.scrollIntoView({
+            behavior: prefiereMovimientoReducido ? 'auto' : 'smooth',
+            block: 'start',
+          });
+        }
+      }
     } catch (err) {
       if (err && err.name === 'AbortError') {
         return;

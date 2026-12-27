@@ -1,7 +1,7 @@
 {% extends 'core/base.html' %}
 {% load static %}
 
-{% block extra_css %}<link rel="stylesheet" href="{% static 'equipo/css/nosotros.css' %}?v=20261226">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'equipo/css/nosotros.css' %}?v=headers1">{% endblock %}
 
 {% block title %}Nosotros{% endblock %}
 
@@ -11,9 +11,8 @@
 <main class="bev-nosotros-main">
   <section class="bev-nosotros-section py-5">
     <div class="container bev-nosotros-container">
-      <header class="text-center mb-5 bev-reveal js-reveal">
-        <div class="bev-divider mx-auto mb-3 js-reveal"></div>
-        <h1 class="bev-nosotros-title mb-0">Conócenos</h1>
+      <header class="bev-section-header bev-reveal js-reveal">
+        <h1 class="bev-section-title bev-nosotros-title">Conócenos</h1>
       </header>
 
       <div class="row g-4 align-items-start">
@@ -75,10 +74,9 @@
 
         <!-- Columna derecha: Equipo Bajo el Volcán Ediciones -->
         <div class="col-12 col-lg-8">
-          <div class="bev-team-header mb-4 bev-reveal js-reveal">
-            <h2 class="bev-team-title mb-2">Equipo Bajo el Volcán Ediciones</h2>
-            <div class="bev-team-line"></div>
-          </div>
+          <header class="bev-section-header bev-team-header bev-reveal js-reveal">
+            <h2 class="bev-section-title bev-team-title">Equipo Bajo el Volcán Ediciones</h2>
+          </header>
 
           <div class="d-flex flex-column gap-3">
             {% for persona in equipo %}

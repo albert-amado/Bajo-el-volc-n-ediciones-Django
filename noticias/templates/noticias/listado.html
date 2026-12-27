@@ -5,17 +5,18 @@
 {% block meta_description %}Eventos, lanzamientos, convocatorias y todo lo que sucede en Bajo el Volcán Editorial Literaria.{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'noticias/css/listado.css' %}?v=noticias2" />
+<link rel="stylesheet" href="{% static 'noticias/css/listado.css' %}?v=headers1" />
 {% endblock %}
 
 {% block content %}
 <main class="bev-noticias">
   <div class="bev-noticias__container">
-    <header class="bev-noticias__header">
-      <span class="bev-section-tag">Actualidad editorial</span>
-      <h1 class="bev-noticias__title">Noticias y Eventos</h1>
-      <div class="bev-divider js-reveal"></div>
-      <p class="bev-noticias__subtitle">
+    <header class="bev-section-header-wrap bev-noticias__header">
+      <span class="bev-section-tag mb-2">Actualidad editorial</span>
+      <div class="bev-section-header">
+        <h1 class="bev-section-title bev-noticias__title">Noticias y Eventos</h1>
+      </div>
+      <p class="bev-section-subtitle bev-noticias__subtitle">
         Eventos, lanzamientos y todo lo que pasa en Bajo el Volcán.
       </p>
     </header>

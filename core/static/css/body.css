@@ -1,3 +1,9 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 html,
 body {
   overflow-x: clip;
@@ -16,5 +22,20 @@ video {
 
 main {
   width: 100%;
+}
+
+/* Ergonomía táctil y prevención de zoom automático en iOS/Safari */
+@media (max-width: 767.98px), (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  button,
+  [role="button"],
+  .nav-link {
+    touch-action: manipulation;
+  }
 }
 

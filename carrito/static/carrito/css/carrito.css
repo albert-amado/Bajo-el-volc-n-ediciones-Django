@@ -887,15 +887,15 @@
 }
 
 .bev-checkout-btn--primary {
-  background-color: var(--text-primary);
-  color: var(--bg-surface-card);
-  border-color: var(--text-primary);
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  border-color: var(--btn-primary-bg);
 }
 
 .bev-checkout-btn--primary:hover {
-  background-color: var(--brand-accent);
-  border-color: var(--brand-accent);
-  color: var(--pr-white);
+  background-color: var(--btn-primary-hover);
+  border-color: var(--btn-primary-hover);
+  color: var(--btn-primary-text);
   transform: translateY(-1px);
   box-shadow: var(--shadow-md);
 }
@@ -1000,24 +1000,183 @@
   border: 2px solid var(--pr-white);
 }
 
+[data-a11y-contrast="high"] .bev-checkout-btn--primary {
+  background-color: var(--pr-black);
+  border: 2px solid var(--pr-white);
+  color: var(--pr-white);
+}
+
+[data-a11y-contrast="high"] .bev-checkout-btn--primary:hover {
+  background-color: var(--pr-white);
+  border-color: var(--pr-white);
+  color: var(--pr-black);
+}
+
+/* Tablets (768px–991.98px): 1 columna equilibrada y centrada */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .bev-step1-grid,
+  .bev-step2-grid {
+    max-width: 720px;
+    margin-inline: auto;
+  }
+}
+
+/* Móvil (< 768px): tabla del carrito convertida en tarjetas editoriales apiladas sin scroll horizontal */
+@media (max-width: 767.98px) {
+  .bev-carrito .table-responsive {
+    overflow: visible;
+  }
+
+  .bev-carrito-table thead {
+    display: none;
+  }
+
+  .bev-carrito-table {
+    display: block;
+    width: 100%;
+  }
+
+  .bev-carrito-table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    width: 100%;
+  }
+
+  .bev-carrito-table tbody tr.bev-carrito-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem 0.75rem;
+    padding: 0.95rem 1rem;
+    background-color: var(--bg-body);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-md);
+  }
+
+  .bev-carrito-table tbody tr.bev-carrito-row:hover {
+    background-color: var(--bg-body);
+  }
+
+  .bev-carrito-table tbody td {
+    display: block;
+    padding: 0;
+    border-bottom: none;
+    white-space: normal;
+    text-align: left;
+  }
+
+  .bev-carrito-table tbody td:nth-child(1) {
+    grid-column: 1 / -1;
+    padding-right: 3rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .bev-carrito-book {
+    min-width: 0;
+    align-items: flex-start;
+  }
+
+  .bev-carrito-book__thumb {
+    width: 52px;
+    height: 72px;
+  }
+
+  .bev-carrito-table tbody td:nth-child(2),
+  .bev-carrito-table tbody td:nth-child(3) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+
+  .bev-carrito-table tbody td:nth-child(2)::before,
+  .bev-carrito-table tbody td:nth-child(3)::before {
+    content: attr(data-label);
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+  }
+
+  .bev-carrito-table tbody td:nth-child(4) {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 0.55rem;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .bev-carrito-table tbody td:nth-child(4)::before {
+    content: attr(data-label);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+  }
+
+  .bev-carrito-table tbody td:nth-child(5) {
+    position: absolute;
+    top: 0.65rem;
+    right: 0.65rem;
+    width: auto;
+    padding: 0;
+  }
+
+  .bev-btn-remove {
+    width: 40px;
+    height: 40px;
+  }
+
+  .bev-field__input {
+    font-size: 16px;
+    min-height: 44px;
+  }
+
+  .bev-checkout-btn,
+  .bev-btn-help,
+  .bev-checkout-link {
+    min-height: 44px;
+    width: 100%;
+  }
+
+  .bev-radio-card,
+  .bev-payment-option__label {
+    min-height: 48px;
+  }
+}
+
 @media (max-width: 575.98px) {
+  .bev-stepper-btn {
+    padding: 0 0.2rem;
+    gap: 0.45rem;
+  }
+
   .bev-stepper-label {
-    font-size: 0.78rem;
+    font-size: 0.72rem;
+    line-height: 1.2;
   }
 
   .bev-stepper-circle {
-    width: 34px;
-    height: 34px;
-    font-size: 0.85rem;
+    width: 32px;
+    height: 32px;
+    font-size: 0.82rem;
   }
 
   .bev-stepper-item::before,
   .bev-stepper-item::after {
-    bottom: 16px;
+    bottom: 15px;
   }
 
+  .bev-carrito-card,
+  .bev-step1-summary,
+  .bev-checkout-form,
   .bev-order-summary {
-    padding: 1.25rem;
+    padding: 1.2rem;
   }
 
   .bev-radio-card__body {

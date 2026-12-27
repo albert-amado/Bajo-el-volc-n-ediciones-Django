@@ -1,33 +1,22 @@
 {% load static %}
 {% load humanize %}
 <nav class="navbar navbar-expand-lg navbar-light bev-navbar sticky-top">
-  <!-- 1. Agregamos 'flex-lg-column' y 'align-items-center' para apilar y centrar en escritorio -->
-  <div class="container-fluid bev-navbar-inner flex-lg-column align-items-center">
+  <div class="container-fluid bev-navbar-inner">
 
     <!-- Marca de escritorio (Texto) -->
-    <!-- 2. Cambiamos 'align-items-start' por 'align-items-center', agregamos 'w-100' y un margen inferior (mb-lg-2) -->
     <div class="d-none d-lg-flex flex-column align-items-center text-center w-100 mb-lg-2 bev-navbar-brand-text">
       <span class="bev-brand-main">BAJO EL VOLCÁN</span>
       <span class="bev-brand-sub">Editorial Literaria</span>
     </div>
 
-    <!-- Logo para dispositivos móviles -->
-    <a class="navbar-brand d-lg-none" href="{% url 'home:index' %}">
+    <!-- Logo para dispositivos móviles y tablets -->
+    <a class="navbar-brand d-lg-none bev-navbar-brand-mobile" href="{% url 'home:index' %}">
       <img src="{% static 'assets/img/ui/logo.webp' %}" alt="Bajo el Volcán" class="bev-logo-mobile" />
     </a>
 
-    <!-- Botón de menú responsive (Toggler) -->
-    <button class="navbar-toggler ms-auto d-lg-none" type="button" data-bs-toggle="collapse"
-      data-bs-target="#navbarMenu" aria-controls="navbarMenu" aria-expanded="false" aria-label="Abrir menú">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-
-
     <!-- Elementos del menú colapsables -->
-    <!-- 3. Agregamos 'w-100' y 'justify-content-center' al contenedor del menú -->
-    <div class="collapse navbar-collapse w-100 justify-content-center" id="navbarMenu">
-      <!-- 4. Cambiamos 'ms-lg-auto' por 'mx-auto' y 'justify-content-center' para que el <ul> quede en el centro -->
-      <ul class="navbar-nav mx-auto align-items-lg-center justify-content-center gap-lg-1">
+    <div class="collapse navbar-collapse bev-navbar-collapse" id="navbarMenu">
+      <ul class="navbar-nav align-items-lg-center justify-content-center bev-nav-list">
 
         <!-- Inicio -->
         <li class="nav-item bev-nav-item">
@@ -56,40 +45,45 @@
           </a>
         </li>
 
-        <!-- Carrito de compras + Mini-Carrito desplegable -->
-        <li class="nav-item ms-lg-2 bev-nav-item">
-          <div class="bev-minicart" id="miniCartWrapper">
-            <button type="button" class="nav-link bev-minicart__trigger" id="miniCartToggle"
-              aria-expanded="false" aria-controls="miniCartDropdown" aria-label="Abrir resumen del carrito de compras">
-              <i class="bi bi-bag fs-5" aria-hidden="true"></i>
-              <span class="bev-minicart__total" id="miniCartNavTotal">{% if carrito_subtotal %}${{ carrito_subtotal|intcomma }}{% endif %}</span>
-              <span class="bev-minicart__badge" id="cartCount">{{ carrito_count|default:0 }}</span>
-            </button>
+      </ul>
+    </div>
 
-            <div class="bev-minicart__dropdown" id="miniCartDropdown" role="region"
-              aria-label="Resumen del carrito" aria-hidden="true">
-              <div class="bev-minicart__error" id="miniCartError" role="alert" hidden></div>
+    <!-- Carrito siempre visible (en móvil junto al botón hamburguesa; en escritorio integrado a la fila) -->
+    <div class="bev-navbar-tools">
+      <div class="bev-minicart" id="miniCartWrapper">
+        <button type="button" class="nav-link bev-minicart__trigger" id="miniCartToggle"
+          aria-expanded="false" aria-controls="miniCartDropdown" aria-label="Abrir resumen del carrito de compras">
+          <i class="bi bi-bag fs-5" aria-hidden="true"></i>
+          <span class="bev-minicart__total" id="miniCartNavTotal">{% if carrito_subtotal %}${{ carrito_subtotal|intcomma }}{% endif %}</span>
+          <span class="bev-minicart__badge" id="cartCount">{{ carrito_count|default:0 }}</span>
+        </button>
 
-              <div class="bev-minicart__list" id="miniCartList"></div>
+        <div class="bev-minicart__dropdown" id="miniCartDropdown" role="region"
+          aria-label="Resumen del carrito" aria-hidden="true">
+          <div class="bev-minicart__error" id="miniCartError" role="alert" hidden></div>
 
-              <div class="bev-minicart__footer" id="miniCartFooter">
-                <p class="bev-minicart__subtotal">
-                  Subtotal: <strong id="miniCartSubtotal">${{ carrito_subtotal|default:0|intcomma }} COP</strong>
-                </p>
-                <div class="bev-minicart__actions">
-                  <a href="{% url 'carrito:ver' %}" class="bev-minicart__btn bev-minicart__btn--secondary">
-                    Ver Carrito
-                  </a>
-                  <a href="{% url 'carrito:ver' %}#checkout" class="bev-minicart__btn bev-minicart__btn--primary">
-                    Finalizar compra
-                  </a>
-                </div>
-              </div>
+          <div class="bev-minicart__list" id="miniCartList"></div>
+
+          <div class="bev-minicart__footer" id="miniCartFooter">
+            <p class="bev-minicart__subtotal">
+              Subtotal: <strong id="miniCartSubtotal">${{ carrito_subtotal|default:0|intcomma }} COP</strong>
+            </p>
+            <div class="bev-minicart__actions">
+              <a href="{% url 'carrito:ver' %}" class="bev-minicart__btn bev-minicart__btn--secondary">
+                Ver Carrito
+              </a>
+              <a href="{% url 'carrito:ver' %}#checkout" class="bev-minicart__btn bev-minicart__btn--primary">
+                Finalizar compra
+              </a>
             </div>
           </div>
-        </li>
+        </div>
+      </div>
 
-      </ul>
+      <button class="navbar-toggler bev-navbar-toggler d-lg-none" type="button" data-bs-toggle="collapse"
+        data-bs-target="#navbarMenu" aria-controls="navbarMenu" aria-expanded="false" aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
     </div>
 
   </div>

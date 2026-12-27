@@ -137,6 +137,7 @@
   font-size: 1.03rem;
   line-height: 1.75;
   color: var(--text-body);
+  max-width: 72ch;
   white-space: pre-line;
 }
 
@@ -181,16 +182,12 @@
 }
 
 .bev-galeria-header {
-  text-align: center;
-  margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+  text-align: left;
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
 }
 
 .bev-galeria-title {
-  font-family: var(--font-heading);
   font-size: clamp(1.45rem, 2.5vw, 1.95rem);
-  font-weight: 700;
-  color: var(--text-heading);
-  margin: 0.65rem 0 0.85rem;
 }
 
 .bev-album-block {
@@ -255,11 +252,25 @@
   white-space: nowrap;
 }
 
-/* Grilla fotográfica y de video */
+/* Grilla fotográfica y de video: 1 col (<480px), 2 cols (480px–767px), auto-fill (>=768px) */
 .bev-gallery-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
-  gap: 1rem;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+}
+
+@media (min-width: 480px) {
+  .bev-gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .bev-gallery-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1rem;
+  }
 }
 
 .bev-gallery-grid:empty {
@@ -562,6 +573,22 @@
 /* Ajuste discreto de GLightbox sin overrides agresivos */
 .glightbox-clean .gslide-description {
   background-color: transparent;
+}
+
+@media (max-width: 767.98px) {
+  .bev-back-link {
+    min-height: 44px;
+  }
+
+  .bev-btn-noticia-pdf {
+    width: 100%;
+    min-height: 46px;
+    justify-content: center;
+  }
+
+  .bev-documento-card {
+    min-height: 54px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

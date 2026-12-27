@@ -1,8 +1,8 @@
 {% if libros %}
-  <div class="row row-cols-2 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-3 g-lg-4" id="librosGrid">
+  <div class="libros-grid" id="librosGrid">
     {% for libro in libros %}
       <article
-        class="col libro-item"
+        class="libro-item"
         data-etiqueta="{{ libro.etiqueta|lower }}"
         data-genero="{{ libro.genero|lower }}"
       >

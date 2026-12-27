@@ -6,17 +6,18 @@
 {% block title %}{{ libro.titulo }} - Bajo el Volcán{% endblock %}
 
 {% block extra_css %}
-  <link rel="stylesheet" href="{% static 'catalogo/css/libro_detalle.css' %}">
+  <link rel="stylesheet" href="{% static 'catalogo/css/libro_detalle.css' %}?v=headers1">
 {% endblock %}
 
 {% block content %}
 <main class="bev-book-detail mt-0 pt-5">
-  <div class="container py-5">
-    <div class="bev-book-hero mb-4 mb-lg-5">
+  <div class="container pt-5 pb-0">
+    <header class="bev-book-hero bev-section-header-wrap">
       <p class="bev-book-kicker mb-2 mt-3">Detalle del libro</p>
-      <h1 class="bev-book-page-title mb-3">{{ libro.titulo }}</h1>
-      <div class="bev-section-line js-reveal"></div>
-    </div>
+      <div class="bev-section-header">
+        <h1 class="bev-section-title bev-book-page-title">{{ libro.titulo }}</h1>
+      </div>
+    </header>
 
     <div class="mb-4">
       <a href="{% url 'home:inicio' %}" class="bev-back-link">
@@ -25,7 +26,7 @@
     </div>
 
     <div class="bev-book-detail-shell">
-      <div class="bev-book-detail-left position-relative">
+      <div class="bev-book-detail-left">
         
         {% if libro.etiqueta %}
           <span class="bev-etiqueta bev-etiqueta-{{ libro.etiqueta|lower }}">{{ libro.get_etiqueta_display }}</span>
@@ -83,15 +84,11 @@
             </div>
             <div class="bev-tech-row">
               <span>Año</span>
-              <strong>{{ libro.anio }}</strong>
+              <strong>{{ libro.anio|unlocalize }}</strong>
             </div>
             <div class="bev-tech-row">
               <span>Idioma</span>
               <strong>{{ libro.idioma }}</strong>
-            </div>
-            <div class="bev-tech-row">
-              <span>N° páginas</span>
-              <strong>{{ libro.paginas }}</strong>
             </div>
           </div>
         </section>

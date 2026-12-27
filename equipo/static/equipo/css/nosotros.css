@@ -12,11 +12,7 @@
 }
 
 .bev-nosotros-title {
-  font-family: var(--font-heading);
-  font-size: clamp(2rem, 1.4rem + 2vw, 2.75rem);
-  font-weight: 700;
-  letter-spacing: 0.015em;
-  color: var(--text-heading);
+  font-size: clamp(1.85rem, 1.35rem + 1.8vw, 2.55rem);
 }
 
 /* === Sello de agua fuera del flujo normal === */
@@ -48,15 +44,9 @@
   overflow: hidden;
   background-color: var(--bg-surface-card);
   border: 1px solid var(--hairline);
-  border-top: 3px solid var(--brand-accent);
   border-radius: var(--radius-lg);
   padding: clamp(1.5rem, 3vw, 2.25rem);
   box-shadow: var(--shadow-ambient);
-  transition: box-shadow var(--duration-fast) var(--ease-editorial);
-}
-
-.bev-about-card:hover {
-  box-shadow: var(--shadow-ambient-hover);
 }
 
 .bev-about-card__content {
@@ -85,6 +75,7 @@
   font-weight: 400;
   line-height: 1.78;
   color: var(--text-body);
+  max-width: 68ch;
 }
 
 .bev-social-section {
@@ -111,13 +102,20 @@
   text-decoration: none;
   font-weight: 700;
   border-bottom: 1px solid transparent;
-  transition: border-color var(--duration-fast) var(--ease-editorial),
-    opacity var(--duration-fast) var(--ease-editorial);
+  transition: border-color 180ms ease,
+    opacity 180ms ease;
 }
 
-.bev-instagram-link:hover {
+.bev-instagram-link:hover,
+.bev-instagram-link:focus-visible {
   border-bottom-color: var(--brand-accent);
   opacity: 0.85;
+}
+
+.bev-instagram-link:focus-visible {
+  outline: 2px solid var(--a11y-focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
 }
 
 .bev-instagram-icon {
@@ -130,18 +128,7 @@
 }
 
 .bev-team-title {
-  font-family: var(--font-heading);
-  font-size: clamp(1.45rem, 1.2rem + 0.9vw, 1.9rem);
-  font-weight: 700;
-  color: var(--text-heading);
-  line-height: 1.25;
-}
-
-.bev-team-line {
-  height: 2px;
-  width: 64px;
-  background-color: var(--brand-accent);
-  border-radius: var(--radius-sm);
+  font-size: clamp(1.35rem, 1.1rem + 0.85vw, 1.8rem);
 }
 
 .bev-team-card {
@@ -151,33 +138,6 @@
   border: 1px solid var(--hairline);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-ambient);
-  transition: transform var(--duration-fast) var(--ease-editorial),
-    box-shadow var(--duration-fast) var(--ease-editorial),
-    border-color var(--duration-fast) var(--ease-editorial);
-}
-
-.bev-team-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 4px;
-  background-color: var(--brand-accent);
-  transform: scaleY(0);
-  transform-origin: top center;
-  transition: transform var(--duration-fast) var(--ease-editorial);
-  z-index: 2;
-  pointer-events: none;
-}
-
-.bev-team-card:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-ambient-hover);
-}
-
-.bev-team-card:hover::before {
-  transform: scaleY(1);
 }
 
 .bev-team-avatar {
@@ -194,11 +154,6 @@
   position: relative;
   z-index: 1;
   box-shadow: var(--shadow-ambient);
-  transition: border-color var(--duration-fast) var(--ease-editorial);
-}
-
-.bev-team-card:hover .bev-team-avatar {
-  border-color: var(--brand-accent);
 }
 
 .bev-team-body {
@@ -236,15 +191,20 @@
   font-size: 0.94rem;
   line-height: 1.65;
   color: var(--text-body);
+  max-width: 68ch;
 }
 
 @media (max-width: 991.98px) {
-  .bev-team-header {
-    text-align: center;
-  }
-
-  .bev-team-line {
+  .bev-nosotros-container {
+    max-width: 720px;
     margin-inline: auto;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .bev-instagram-link {
+    min-height: 44px;
+    padding-block: 0.25rem;
   }
 }
 
@@ -255,23 +215,28 @@
     min-width: 84px;
     min-height: 84px;
   }
+
+  .bev-team-card {
+    padding: 1.25rem !important;
+  }
 }
 
 [data-a11y-contrast="high"] .bev-about-card,
 [data-a11y-contrast="high"] .bev-team-card {
-  border: 2px solid var(--pr-white);
+  border: 2px solid var(--border-soft);
+}
+
+[data-a11y-contrast="high"] .bev-instagram-link {
+  color: var(--a11y-link-outline);
+}
+
+[data-a11y-contrast="high"] .bev-instagram-link:hover,
+[data-a11y-contrast="high"] .bev-instagram-link:focus-visible {
+  border-bottom-color: var(--a11y-link-outline);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bev-about-card,
-  .bev-team-card,
-  .bev-team-card::before,
-  .bev-team-avatar,
   .bev-instagram-link {
     transition: none;
-  }
-
-  .bev-team-card:hover {
-    transform: none;
   }
 }

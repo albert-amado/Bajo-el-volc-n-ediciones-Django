@@ -6,7 +6,7 @@
 
 {% block extra_css %}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" />
-<link rel="stylesheet" href="{% static 'noticias/css/noticia_detalle.css' %}?v=noticias2" />
+<link rel="stylesheet" href="{% static 'noticias/css/noticia_detalle.css' %}?v=headers1" />
 {% endblock %}
 
 {% block content %}
@@ -59,10 +59,11 @@
 
     {% if noticia.albumes.all %}
       <section class="bev-noticia-galeria bev-reveal js-reveal" aria-label="Galería del evento">
-        <header class="bev-galeria-header">
-          <span class="bev-section-tag">Registro visual</span>
-          <h2 class="bev-galeria-title">Galería del evento</h2>
-          <div class="bev-divider js-reveal"></div>
+        <header class="bev-section-header-wrap bev-galeria-header">
+          <span class="bev-section-tag mb-2">Registro visual</span>
+          <div class="bev-section-header">
+            <h2 class="bev-section-title bev-galeria-title">Galería del evento</h2>
+          </div>
         </header>
 
         {% for album in noticia.albumes.all %}
@@ -196,10 +197,11 @@
 
     {% if noticia.participacion_set.all %}
       <section class="bev-noticia-participantes bev-reveal js-reveal" aria-label="Participantes">
-        <header class="bev-galeria-header">
-          <span class="bev-section-tag">Voces del encuentro</span>
-          <h2 class="bev-galeria-title">Participantes</h2>
-          <div class="bev-divider js-reveal"></div>
+        <header class="bev-section-header-wrap bev-galeria-header">
+          <span class="bev-section-tag mb-2">Voces del encuentro</span>
+          <div class="bev-section-header">
+            <h2 class="bev-section-title bev-galeria-title">Participantes</h2>
+          </div>
         </header>
 
         <div class="bev-participantes-grid">

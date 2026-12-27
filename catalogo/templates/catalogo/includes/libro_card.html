@@ -2,34 +2,69 @@
 {% load l10n %}
 
 <article class="libro-card bev-reveal bev-reveal--scale js-reveal" data-reveal-delay="{% cycle '0' '70' '140' '210' %}">
-  {% if libro.etiqueta %}
-    <span class="libro-card__etiqueta libro-card__etiqueta--{{ libro.etiqueta|lower }}">
-      {{ libro.get_etiqueta_display }}
-    </span>
-  {% endif %}
+  <div class="bev-book-stage">
+    <div class="bev-book-3d">
+      <div class="libro-card__cover bev-book-front" data-id="{{ libro.id }}">
+        {% if libro.etiqueta %}
+          <span class="libro-card__etiqueta libro-card__etiqueta--{{ libro.etiqueta|lower }}">
+            {{ libro.get_etiqueta_display }}
+          </span>
+        {% endif %}
 
-  <div class="libro-card__cover" data-id="{{ libro.id }}">
-    <img src="{{ libro.imagen.url }}" alt="{{ libro.titulo }}" loading="lazy" />
+        <a
+          href="{% url 'catalogo:detalle_libro' libro.slug %}"
+          class="libro-card__cover-link"
+          aria-label="Ver detalle de {{ libro.titulo }}"
+        >
+          <img src="{{ libro.imagen.url }}" alt="{{ libro.titulo }}" loading="lazy" />
+        </a>
 
-    <div class="libro-card__overlay">
-      <button class="libro-card__overlay-btn libro-card__overlay-btn--carrito js-btn-carrito"
-        data-libro-id="{{ libro.id }}"
-        data-id="{{ libro.id }}"
-        data-titulo="{{ libro.titulo }}"
-        data-precio="{{ libro.precio|unlocalize }}"
-        data-imagen="{% if libro.imagen %}{{ libro.imagen.url }}{% endif %}"
-      >
-        <i class="bi bi-bag-plus"></i> Agregar al carrito
-      </button>
+        <div class="libro-card__overlay">
+          <button
+            type="button"
+            class="libro-card__overlay-btn libro-card__overlay-btn--carrito js-btn-carrito"
+            data-libro-id="{{ libro.id }}"
+            data-id="{{ libro.id }}"
+            data-titulo="{{ libro.titulo }}"
+            data-precio="{{ libro.precio|unlocalize }}"
+            data-imagen="{% if libro.imagen %}{{ libro.imagen.url }}{% endif %}"
+          >
+            <i class="bi bi-bag-plus" aria-hidden="true"></i> Agregar al carrito
+          </button>
 
-      <a class="libro-card__overlay-btn libro-card__overlay-btn--detalle"
-        href="{% url 'catalogo:detalle_libro' libro.slug %}"
-      >
-        <i class="bi bi-eye"></i> Ver detalle
-      </a>
+          <a
+            class="libro-card__overlay-btn libro-card__overlay-btn--detalle"
+            href="{% url 'catalogo:detalle_libro' libro.slug %}"
+          >
+            <i class="bi bi-eye" aria-hidden="true"></i> Ver detalle
+          </a>
+        </div>
+      </div>
+
+      <span class="bev-book-pages" aria-hidden="true"></span>
+      <span class="bev-book-back" aria-hidden="true"></span>
     </div>
   </div>
 
-  <h5 class="libro-card__titulo">{{ libro.titulo }}</h5>
+  <h5 class="libro-card__titulo">
+    <a href="{% url 'catalogo:detalle_libro' libro.slug %}" class="libro-card__title-link">
+      {{ libro.titulo }}
+    </a>
+  </h5>
   <span class="libro-card__precio">${{ libro.precio|intcomma }} COP</span>
+
+  <div class="libro-card__touch-actions">
+    <button
+      type="button"
+      class="libro-card__touch-btn js-btn-carrito"
+      data-libro-id="{{ libro.id }}"
+      data-id="{{ libro.id }}"
+      data-titulo="{{ libro.titulo }}"
+      data-precio="{{ libro.precio|unlocalize }}"
+      data-imagen="{% if libro.imagen %}{{ libro.imagen.url }}{% endif %}"
+    >
+      <i class="bi bi-bag-plus" aria-hidden="true"></i>
+      <span>Agregar</span>
+    </button>
+  </div>
 </article>

@@ -1,43 +1,199 @@
-
-<footer class="bev-footer pt-5 pb-3">
-  <div class="container">
-    <div class="row g-4 text-footer text-md-footer">
-      <div class="col-12 col-md-4">
-        <p class="bev-footer-brand">BAJO EL VOLCÁN</p>
-        <p class="bev-footer-text">
-          Editorial literaria independiente.<br />
-          Literatura latinoamericana contemporánea.
+{% load static %}
+<footer class="bev-footer" aria-label="Pie de página editorial">
+  <div class="bev-footer__container">
+    <div class="bev-footer__grid">
+      <!-- Columna 1: Marca e identidad editorial -->
+      <div class="bev-footer__col bev-footer__col--brand">
+        <a href="{% url 'home:index' %}" class="bev-footer__brand">
+          <span class="bev-footer__brand-mark" aria-hidden="true"></span>
+          <span class="bev-footer__brand-text">
+            <span class="bev-footer__brand-name">BAJO EL VOLCÁN</span>
+            <span class="bev-footer__brand-sub">Editorial Literaria</span>
+          </span>
+        </a>
+        <p class="bev-footer__desc">
+          Editorial literaria independiente dedicada a publicar y difundir narrativa colombiana y latinoamericana contemporánea.
         </p>
+        <div class="bev-footer__socials" aria-label="Redes y contacto rápido">
+          <a
+            href="https://www.instagram.com/bajoelvolcane"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bev-footer__social-btn"
+            aria-label="Instagram @bajoelvolcane"
+            title="Instagram @bajoelvolcane"
+          >
+            <i class="bi bi-instagram" aria-hidden="true"></i>
+          </a>
+          <a
+            href="https://wa.me/573144559506"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bev-footer__social-btn bev-footer__social-btn--wa"
+            aria-label="WhatsApp +57 314 455 9506"
+            title="WhatsApp +57 314 455 9506"
+          >
+            <i class="bi bi-whatsapp" aria-hidden="true"></i>
+          </a>
+          <a
+            href="mailto:bajoelvolcane@gmail.com"
+            class="bev-footer__social-btn"
+            aria-label="Correo bajoelvolcane@gmail.com"
+            title="Correo bajoelvolcane@gmail.com"
+          >
+            <i class="bi bi-envelope" aria-hidden="true"></i>
+          </a>
+        </div>
       </div>
 
-      <div class="col-12 col-md-4">
-        <p class="bev-footer-heading">Contacto</p>
-        <a
-          href="mailto:bajoelvolcane@gmail.com"
-          class="bev-footer-text bev-footer-link"
-        >
-          bajoelvolcane@gmail.com
-        </a>
-      </div>
+      <!-- Columna 2: Navegación principal -->
+      <nav class="bev-footer__col" aria-label="Explorar el sitio">
+        <h2 class="bev-footer__heading">Explorar</h2>
+        <ul class="bev-footer__list">
+          <li>
+            <a href="{% url 'home:index' %}" class="bev-footer__link">
+              <i class="bi bi-book bev-footer__link-icon" aria-hidden="true"></i>
+              <span>Inicio y catálogo</span>
+            </a>
+          </li>
+          <li>
+            <a href="{% url 'equipo:nosotros' %}" class="bev-footer__link">
+              <i class="bi bi-people bev-footer__link-icon" aria-hidden="true"></i>
+              <span>Nosotros</span>
+            </a>
+          </li>
+          <li>
+            <a href="{% url 'noticias:lista' %}" class="bev-footer__link">
+              <i class="bi bi-newspaper bev-footer__link-icon" aria-hidden="true"></i>
+              <span>Noticias y eventos</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="{% static 'assets/doc/bases.pdf' %}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="bev-footer__link"
+            >
+              <i class="bi bi-award bev-footer__link-icon" aria-hidden="true"></i>
+              <span>Premio Nacional de Novela</span>
+            </a>
+          </li>
+          <li>
+            <a href="{% url 'carrito:ver' %}" class="bev-footer__link">
+              <i class="bi bi-bag bev-footer__link-icon" aria-hidden="true"></i>
+              <span>Mi carrito</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
 
-      <div
-        class="col-12 col-md-4 d-flex align-items-center justify-content-center justify-content-md-start"
-      >
-        <a
-          href="https://www.instagram.com/bajoelvolcane"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="bev-footer-link d-flex align-items-center gap-2"
-        >
-          <i class="bi bi-instagram"></i>
-          <i>@bajoelvolcane</i>
-        </a>
+      <!-- Columna 3: Lectores y autores -->
+      <nav class="bev-footer__col" aria-label="Para lectores y autores">
+        <h2 class="bev-footer__heading">Lectores y autores</h2>
+        <ul class="bev-footer__list">
+          <li>
+            <a href="{% url 'home:index' %}?categoria=NUE" class="bev-footer__link">
+              <i class="bi bi-stars bev-footer__link-icon" aria-hidden="true"></i>
+              <span>Novedades editoriales</span>
+            </a>
+          </li>
+          <li>
+            <a href="{% url 'home:index' %}?categoria=DES" class="bev-footer__link">
+              <i class="bi bi-bookmark bev-footer__link-icon" aria-hidden="true"></i>
+              <span>Títulos destacados</span>
+            </a>
+          </li>
+          <li>
+            <a href="{% url 'home:index' %}?categoria=PRE" class="bev-footer__link">
+              <i class="bi bi-calendar-event bev-footer__link-icon" aria-hidden="true"></i>
+              <span>Libros en preventa</span>
+            </a>
+          </li>
+          <li>
+            <a href="{% url 'contacto:contacto' %}" class="bev-footer__link">
+              <i class="bi bi-truck bev-footer__link-icon" aria-hidden="true"></i>
+              <span>Consultas de envíos</span>
+            </a>
+          </li>
+          <li>
+            <a href="{% url 'contacto:contacto' %}" class="bev-footer__link">
+              <i class="bi bi-pen bev-footer__link-icon" aria-hidden="true"></i>
+              <span>Contacto y manuscritos</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Columna 4: Canales de contacto -->
+      <div class="bev-footer__col">
+        <h2 class="bev-footer__heading">Contacto</h2>
+        <ul class="bev-footer__contact-list">
+          <li class="bev-footer__contact-item bev-footer__contact-item--wa">
+            <span class="bev-footer__icon" aria-hidden="true">
+              <i class="bi bi-whatsapp"></i>
+            </span>
+            <a
+              href="https://wa.me/573144559506"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="bev-footer__contact-link"
+            >
+              +57 314 455 9506
+            </a>
+          </li>
+          <li class="bev-footer__contact-item">
+            <span class="bev-footer__icon" aria-hidden="true">
+              <i class="bi bi-envelope"></i>
+            </span>
+            <a href="mailto:bajoelvolcane@gmail.com" class="bev-footer__contact-link">
+              bajoelvolcane@gmail.com
+            </a>
+          </li>
+          <li class="bev-footer__contact-item">
+            <span class="bev-footer__icon" aria-hidden="true">
+              <i class="bi bi-instagram"></i>
+            </span>
+            <a
+              href="https://www.instagram.com/bajoelvolcane"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="bev-footer__contact-link"
+            >
+              @bajoelvolcane
+            </a>
+          </li>
+          <li class="bev-footer__contact-item">
+            <span class="bev-footer__icon" aria-hidden="true">
+              <i class="bi bi-geo-alt"></i>
+            </span>
+            <span class="bev-footer__contact-text">Duitama, Boyacá — Colombia</span>
+          </li>
+          <li class="bev-footer__contact-item">
+            <span class="bev-footer__icon" aria-hidden="true">
+              <i class="bi bi-clock"></i>
+            </span>
+            <span class="bev-footer__contact-text">Lun – Vie · 9:00 a.&nbsp;m. – 6:00 p.&nbsp;m.</span>
+          </li>
+        </ul>
       </div>
     </div>
 
-    <hr class="bev-footer-hr mt-4" />
-    <p class="bev-footer-copy text-center mb-0">
-      © 2025 Bajo el Volcán Editorial. Todos los derechos reservados.
-    </p>
+    <!-- Barra inferior: copyright dinámico y volver arriba -->
+    <div class="bev-footer__bottom">
+      <div class="bev-footer__legal">
+        <p class="bev-footer__copy">
+          © {% now "Y" %} Bajo el Volcán Ediciones. Todos los derechos reservados.
+        </p>
+        <p class="bev-footer__meta">
+          Literatura independiente desde Boyacá, Colombia.
+        </p>
+      </div>
+
+      <a href="#top" class="bev-footer__top-btn" aria-label="Volver arriba">
+        <span>Volver arriba</span>
+        <i class="bi bi-arrow-up bev-footer__top-icon" aria-hidden="true"></i>
+      </a>
+    </div>
   </div>
 </footer>
