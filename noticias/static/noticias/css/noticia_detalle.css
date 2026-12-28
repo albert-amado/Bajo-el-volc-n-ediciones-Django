@@ -182,6 +182,16 @@
   margin-top: clamp(3rem, 5vw, 4.25rem);
 }
 
+.bev-noticia-galeria {
+  scroll-margin-top: calc(var(--navbar-height, 108px) + 1rem);
+}
+
+@media (max-width: 991.98px) {
+  .bev-noticia-galeria {
+    scroll-margin-top: 84px;
+  }
+}
+
 .bev-galeria-header {
   text-align: left;
   margin-bottom: clamp(1.5rem, 3vw, 2.25rem);

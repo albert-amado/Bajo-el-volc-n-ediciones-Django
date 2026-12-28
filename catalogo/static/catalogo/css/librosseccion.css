@@ -33,8 +33,7 @@
 
 .bev-catalogo-layout {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 2rem;
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
 }
 
@@ -44,51 +43,4 @@
 
 .bev-catalogo-libros {
   width: 100%;
-}
-
-.libros-sidebar-right {
-  width: 100%;
-  max-width: none;
-  margin-inline: 0;
-}
-
-@media (min-width: 768px) and (max-width: 1023.98px) {
-  .libros-sidebar-right {
-    max-width: 600px;
-    margin-inline: auto;
-  }
-}
-
-/* Dentro de .bev-home-main solo se requieren 2 columnas: Libros + Formulario lateral */
-@media (min-width: 1024px) {
-  .bev-catalogo-layout {
-    grid-template-columns: minmax(0, 1fr) 260px;
-    gap: clamp(1.5rem, 2.2vw, 2.5rem);
-    align-items: start;
-  }
-
-  .libros-sidebar-right {
-    max-width: none;
-    margin-inline: 0;
-  }
-
-  .bev-catalogo-layout > .libros-sidebar-right.bev-sticky {
-    position: sticky;
-    top: var(--navbar-height, 108px);
-    z-index: 10;
-    align-self: start;
-  }
-}
-
-@media (min-width: 1200px) {
-  .bev-catalogo-layout {
-    grid-template-columns: minmax(0, 1fr) 280px;
-    gap: clamp(1.5rem, 2.2vw, 2.5rem);
-    align-items: start;
-  }
-
-  .libros-sidebar-right {
-    border-left: var(--divider-line);
-    padding-left: 1.75rem;
-  }
 }

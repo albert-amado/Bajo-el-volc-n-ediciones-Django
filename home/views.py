@@ -1,8 +1,9 @@
 # views.py
+from django.db.models import Exists, OuterRef
 from django.shortcuts import render
 from django.utils.cache import patch_vary_headers
 from catalogo.models import Libro, Autor
-from noticias.models import Noticia
+from noticias.models import Noticia, MultimediaGaleria
 from home.models import SlideHero, BannerCarrusel, PremiosCarrusel
 
 def index(request):
@@ -40,7 +41,14 @@ def index(request):
         "description": "Editorial literaria independiente...",
         "libros": libros,
         "categoria_actual": categoria,
-        "noticias": Noticia.objects.all().order_by('-fecha')[:4],
+        "noticias": (
+            Noticia.objects.annotate(
+                tiene_galeria=Exists(
+                    MultimediaGaleria.objects.filter(album__noticia=OuterRef("pk"))
+                )
+            )
+            .order_by("-fecha")[:4]
+        ),
         "autores": Autor.objects.all()[:6],
         "banners": BannerCarrusel.objects.filter(activo=True),
         "slides": SlideHero.objects.filter(activo=True).order_by('orden'),

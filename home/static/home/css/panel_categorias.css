@@ -12,10 +12,12 @@
   overflow-x: clip;
 }
 
-.bev-home-sidebar {
+.bev-home-sidebar,
+.bev-home-contact-sidebar {
   width: 100%;
   margin: 0;
   padding: 0;
+  border-radius: 0;
 }
 
 .bev-home-main {
@@ -27,35 +29,56 @@
   scroll-margin-top: var(--navbar-height, 108px);
 }
 
-/* Escritorio (>= 1024px): barra lateral fija pegada al borde izquierdo */
+/* Escritorio (>= 1024px): paneles laterales acoplados a ambos bordes + catálogo central */
 @media (min-width: 1024px) {
   .bev-home-workspace {
     display: grid;
-    grid-template-columns: 200px minmax(0, 1fr);
+    grid-template-columns: 200px minmax(0, 1fr) 260px;
     align-items: stretch;
     width: 100%;
   }
 
-  .bev-home-sidebar {
+  .bev-home-sidebar,
+  .bev-home-contact-sidebar {
     background-color: var(--sidebar-surface);
-    border-right: var(--divider-line);
+    border-radius: 0;
     padding: calc(clamp(2rem, 3.5vw, 3rem) - 1.5rem) 0 0;
     margin: 0;
   }
 
-  .bev-cat-sticky {
+  .bev-home-sidebar {
+    border-right: var(--divider-line);
+  }
+
+  .bev-home-contact-sidebar {
+    border-left: var(--divider-line);
+  }
+
+  .bev-cat-sticky,
+  .bev-contact-sticky {
     position: sticky;
     top: var(--navbar-height, 108px);
-    padding: 1.5rem 1.25rem 2rem 1.5rem;
     max-height: calc(100vh - var(--navbar-height, 108px));
     overflow-y: auto;
     scrollbar-width: thin;
+  }
+
+  .bev-cat-sticky {
+    padding: 1.5rem 1.25rem 2rem 1.5rem;
+  }
+
+  .bev-contact-sticky {
+    padding: 1.5rem 1.25rem 1.25rem 1.25rem;
   }
 }
 
 @media (min-width: 1280px) {
   .bev-home-workspace {
-    grid-template-columns: 230px minmax(0, 1fr);
+    grid-template-columns: 230px minmax(0, 1fr) 280px;
+  }
+
+  .bev-contact-sticky {
+    padding: 1.5rem 1.35rem 1.25rem 1.35rem;
   }
 }
 
@@ -186,12 +209,21 @@
     padding: 0.9rem var(--gutter-x) 0.75rem;
   }
 
+  .bev-home-contact-sidebar {
+    width: 100%;
+    background-color: var(--sidebar-surface);
+    border-left: none;
+    border-top: var(--divider-line);
+    padding: clamp(1.5rem, 3.5vw, 2.25rem) var(--gutter-x);
+  }
+
   .bev-home-catalogo {
     width: 100%;
     scroll-margin-top: 76px;
   }
 
-  .bev-cat-sticky {
+  .bev-cat-sticky,
+  .bev-contact-sticky {
     position: static;
     max-height: none;
     overflow: visible;

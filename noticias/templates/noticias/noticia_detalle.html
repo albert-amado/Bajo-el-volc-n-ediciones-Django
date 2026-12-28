@@ -6,7 +6,7 @@
 
 {% block extra_css %}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" />
-<link rel="stylesheet" href="{% static 'noticias/css/noticia_detalle.css' %}?v=resp3" />
+<link rel="stylesheet" href="{% static 'noticias/css/noticia_detalle.css' %}?v=resp4" />
 {% endblock %}
 
 {% block content %}
@@ -58,7 +58,7 @@
     </div>
 
     {% if noticia.albumes.all %}
-      <section class="bev-noticia-galeria bev-reveal js-reveal" aria-label="Galería del evento">
+      <section id="galeria" class="bev-noticia-galeria bev-reveal js-reveal" aria-label="Galería del evento">
         <header class="bev-section-header-wrap bev-galeria-header">
           <span class="bev-section-tag mb-2">Registro visual</span>
           <div class="bev-section-header">

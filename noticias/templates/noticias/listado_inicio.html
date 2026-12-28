@@ -17,8 +17,8 @@
     <div class="bev-carrusel-noticias" id="noticiasCarrusel">
       {% for noticia in noticias %}
         <div class="bev-noticia-item bev-reveal js-reveal" data-reveal-delay="{% cycle '0' '80' '160' %}">
-          <a href="{% url 'noticias:detalle' noticia.slug %}?origen=index" class="bev-noticia-link text-decoration-none d-block h-100">
-            <article class="bev-noticia-card card h-100 overflow-hidden">
+          <article class="bev-noticia-card card h-100 overflow-hidden">
+            <a href="{% url 'noticias:detalle' noticia.slug %}?origen=index" class="bev-noticia-media-link text-decoration-none d-block">
               <div class="bev-noticia-img position-relative">
                 {% if noticia.imagen %}
                   <img src="{{ noticia.imagen.url }}" alt="{{ noticia.titulo }}" loading="lazy" />
@@ -31,24 +31,40 @@
                   {{ noticia.get_categoria_display }}
                 </span>
               </div>
-              <div class="bev-noticia-body card-body text-start">
-                <p class="bev-noticia-fecha mb-2">
-                  <i class="bi bi-calendar3" aria-hidden="true"></i>
-                  <span>{{ noticia.fecha }}</span>
-                </p>
-                <h5 class="bev-noticia-titulo mb-2">
+            </a>
+            <div class="bev-noticia-body card-body text-start">
+              <p class="bev-noticia-fecha mb-2">
+                <i class="bi bi-calendar3" aria-hidden="true"></i>
+                <span>{{ noticia.fecha }}</span>
+              </p>
+              <h5 class="bev-noticia-titulo mb-2">
+                <a href="{% url 'noticias:detalle' noticia.slug %}?origen=index" class="bev-noticia-title-link text-decoration-none">
                   {{ noticia.titulo|default:"Sin título" }}
-                </h5>
-                <p class="bev-noticia-resumen mb-3">
-                  {{ noticia.resumen|default:"Sin resumen disponible."|truncatechars:115 }}
-                </p>
-                <span class="bev-noticia-cta">
+                </a>
+              </h5>
+              <p class="bev-noticia-resumen mb-3">
+                {{ noticia.resumen|default:"Sin resumen disponible."|truncatechars:115 }}
+              </p>
+              <div class="bev-noticia-footer">
+                {% if noticia.tiene_galeria %}
+                  <a
+                    href="{% url 'noticias:detalle' noticia.slug %}?origen=index#galeria"
+                    class="bev-noticia-galeria-btn"
+                  >
+                    <i class="bi bi-images" aria-hidden="true"></i>
+                    <span>Ver galería de evento</span>
+                  </a>
+                {% endif %}
+                <a
+                  href="{% url 'noticias:detalle' noticia.slug %}?origen=index"
+                  class="bev-noticia-cta text-decoration-none"
+                >
                   <span>Conoce más</span>
                   <i class="bi bi-arrow-right-short" aria-hidden="true"></i>
-                </span>
+                </a>
               </div>
-            </article>
-          </a>
+            </div>
+          </article>
         </div>
       {% endfor %}
     </div>

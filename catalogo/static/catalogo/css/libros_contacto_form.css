@@ -1,20 +1,28 @@
+/* Panel interno de contacto acoplado (hereda fondo y divisoria de .bev-home-contact-sidebar) */
 .bev-contact-form {
-  background-color: var(--bg-surface-card);
+  background: transparent;
   border: none;
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-ambient);
-  padding: clamp(1.25rem, 2.2vw, 1.6rem);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
 }
 
-.bev-contact-form.mb-4 {
-  margin-right: 0;
-}
-
-.bev-contact-form h5 {
+.bev-contact-form__title {
   color: var(--text-heading);
   font-family: var(--font-heading);
-  font-size: 1.08rem;
-  line-height: 1.35;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  padding-bottom: 0.65rem;
+  margin: 0 0 0.8rem;
+  border-bottom: var(--divider-line);
+}
+
+.bev-contact-form__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
 }
 
 .bev-form-input {
@@ -23,12 +31,17 @@
   border: 1px solid var(--border-soft);
   border-radius: var(--radius-sm);
   color: var(--text-primary);
-  padding: 0.65rem 0.9rem;
-  font-size: 0.92rem;
+  padding: 0.5rem 0.78rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
   outline: none;
   resize: vertical;
   transition: border-color var(--duration-fast) var(--ease-editorial),
     box-shadow var(--duration-fast) var(--ease-editorial);
+}
+
+.bev-form-textarea {
+  min-height: 74px;
 }
 
 .bev-form-input::placeholder {
@@ -47,10 +60,10 @@
   background-color: var(--btn-primary-bg);
   color: var(--btn-primary-text);
   border: 1px solid var(--btn-primary-bg);
-  padding: 0.72rem 1rem;
+  padding: 0.58rem 0.9rem;
   border-radius: var(--radius-sm);
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 0.86rem;
   letter-spacing: 0.04em;
   transition: background-color var(--duration-fast) var(--ease-editorial),
     border-color var(--duration-fast) var(--ease-editorial),
@@ -89,9 +102,9 @@
 }
 
 .bev-form-feedback {
-  padding: 0.75rem;
+  padding: 0.65rem;
   border-radius: var(--radius-sm);
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   text-align: center;
 }
 
@@ -107,14 +120,27 @@
   color: var(--status-error-text);
 }
 
+.bev-contact-wa {
+  margin-top: 0.15rem;
+  padding-top: 0.55rem;
+  border-top: var(--divider-line);
+}
+
+.bev-contact-wa__label {
+  display: block;
+  font-size: 0.78rem;
+  line-height: 1.3;
+  color: var(--text-muted);
+}
+
 .bev-contact-value {
-  padding: 0.45rem 0.95rem;
-  margin-top: 0.4rem;
+  padding: 0.42rem 0.88rem;
+  margin-top: 0.35rem;
   border-radius: var(--radius-sm);
   color: var(--pr-white);
   font-weight: 600;
   text-decoration: none;
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   background-color: var(--wa-green-strong);
   transition: background-color var(--duration-fast) var(--ease-editorial),
     transform var(--duration-fast) var(--ease-editorial);
@@ -127,43 +153,48 @@
   transform: translateY(-1px);
 }
 
-[data-a11y-contrast="high"] .bev-contact-form {
+[data-a11y-contrast="high"] .bev-form-input,
+[data-a11y-contrast="high"] .bev-btn-submit {
   border: 2px solid var(--pr-white);
 }
 
-@media (max-width: 767.98px) {
+[data-a11y-contrast="high"] .bev-btn-submit:hover,
+[data-a11y-contrast="high"] .bev-btn-submit:focus-visible {
+  background-color: var(--pr-white);
+  color: var(--pr-black);
+}
+
+/* Tablet y móvil (< 1024px): apilado limpio centrado dentro de la franja acoplada */
+@media (max-width: 1023.98px) {
   .bev-contact-form {
-    padding: 1.25rem;
+    max-width: 560px;
+    margin-inline: auto;
   }
 
-  .bev-contact-form h5 {
+  .bev-contact-form__fields {
+    gap: 0.75rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .bev-contact-form__title {
     font-size: 1rem;
   }
 
   .bev-form-input {
     font-size: 16px;
     min-height: 44px;
+    padding: 0.6rem 0.85rem;
   }
 
   .bev-btn-submit,
   .bev-contact-value {
     min-height: 44px;
-    font-size: 0.94rem;
+    font-size: 0.92rem;
   }
 
   .bev-contact-value {
     word-break: break-word;
-  }
-}
-
-@media (min-width: 1024px) {
-  main .bev-catalogo-layout > .bev-sticky,
-  main .row > .bev-sticky {
-    position: -webkit-sticky !important;
-    position: sticky !important;
-    top: 104px !important;
-    z-index: 10 !important;
-    align-self: flex-start !important;
   }
 }
 

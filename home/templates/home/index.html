@@ -3,16 +3,16 @@
 {% block extra_css %}
 <!-- Estilos de Home -->
 <link rel="stylesheet" href="{% static 'home/css/carrusel_hero.css' %}?v=hero4" />
-<link rel="stylesheet" href="{% static 'home/css/panel_categorias.css' %}?v=resp2" />
+<link rel="stylesheet" href="{% static 'home/css/panel_categorias.css' %}?v=sidebar3" />
 <link rel="stylesheet" href="{% static 'home/css/seccion_autores.css' %}?v=headers1" />
-<link rel="stylesheet" href="{% static 'noticias/css/listado_inicio.css' %}?v=headers1" />
+<link rel="stylesheet" href="{% static 'noticias/css/listado_inicio.css' %}?v=galeria2" />
 <link rel="stylesheet" href="{% static 'carrito/css/carrito.css' %}?v=resp1" />
 
 <!-- Estilos de Catálogo -->
-<link rel="stylesheet" href="{% static 'catalogo/css/librosseccion.css' %}?v=sidebar2" />
+<link rel="stylesheet" href="{% static 'catalogo/css/librosseccion.css' %}?v=sidebar3" />
 <link rel="stylesheet" href="{% static 'catalogo/css/libros_grid.css' %}?v=resp2" />
 <link rel="stylesheet" href="{% static 'catalogo/css/libro_card.css' %}?v=resp2" />
-<link rel="stylesheet" href="{% static 'catalogo/css/libros_contacto_form.css' %}?v=resp1" />
+<link rel="stylesheet" href="{% static 'catalogo/css/libros_contacto_form.css' %}?v=docked1" />
 
 <!-- Estilos de Noticias -->
 <!-- <link rel="stylesheet" href="{% static 'noticias/css/libros_noticias_lateral.css' %}" /> -->
@@ -35,6 +35,12 @@
         {% include "catalogo/includes/libros_seccion.html" %}
       </div>
     </div>
+
+    <aside class="bev-home-contact-sidebar" aria-label="Contacto editorial">
+      <div class="bev-contact-sticky">
+        {% include "catalogo/includes/libros_contacto_form.html" %}
+      </div>
+    </aside>
   </div>
   {% include "noticias/listado_inicio.html" %}
   {% include "home/seccion_autores.html" %}
