@@ -4,19 +4,24 @@
   >
     <div class="d-none d-lg-flex gap-3">
       <a href="tel:+573144559506" class="bev-topbar-info">
-        <i class="bi bi-telephone"></i> 314-455-9506
+        <i class="bi bi-telephone" aria-hidden="true"></i> 314-455-9506
       </a>
       <a href="mailto:bajoelvolcane@gmail.com" class="bev-topbar-info">
-        <i class="bi bi-envelope"></i> bajoelvolcane@gmail.com
+        <i class="bi bi-envelope" aria-hidden="true"></i> bajoelvolcane@gmail.com
       </a>
-      <a href="/contacto" class="bev-topbar-info">
-        <i class="bi bi-chat"></i> Déjanos tu mensaje
+      <a href="{% url 'contacto:contacto' %}" class="bev-topbar-info">
+        <i class="bi bi-chat" aria-hidden="true"></i> Déjanos tu mensaje
       </a>
     </div>
 
-    <a href="/contacto" class="bev-topbar-info d-lg-none">
-      <i class="bi bi-chat fs-5"></i>
-    </a>
+    <div class="d-flex d-lg-none align-items-center gap-1 bev-topbar-mobile-actions">
+      <a href="tel:+573144559506" class="bev-topbar-info" aria-label="Llamar a Bajo el Volcán Ediciones">
+        <i class="bi bi-telephone" aria-hidden="true"></i>
+      </a>
+      <a href="{% url 'contacto:contacto' %}" class="bev-topbar-info" aria-label="Ir a contacto">
+        <i class="bi bi-chat" aria-hidden="true"></i>
+      </a>
+    </div>
 
     <span class="bev-topbar-marca">Bajo el Volcán Ediciones</span>
 
@@ -25,9 +30,10 @@
       target="_blank"
       rel="noopener noreferrer"
       class="bev-topbar-link"
+      aria-label="Instagram de Bajo el Volcán Ediciones"
     >
-      <i class="bi bi-instagram"></i>
-      <span class="d-none d-sm-inline"><i>@bajoelvolcane</i></span>
+      <i class="bi bi-instagram" aria-hidden="true"></i>
+      <span class="d-none d-md-inline"><i>@bajoelvolcane</i></span>
     </a>
   </div>
 </div>

@@ -1,7 +1,7 @@
 .bev-home-hero {
   width: min(94vw, 1440px);
   margin-inline: auto;
-  padding: 1.25rem 0 2rem;
+  padding: 1.15rem 0 1.75rem;
 }
 
 section:has(> .container-fluid > .bev-carousel-custom) {
@@ -19,9 +19,9 @@ section:has(> .container-fluid > .bev-carousel-custom) {
   width: 100%;
   margin: 0 auto;
   overflow: hidden;
-  background: transparent;
-  border: none;
-  box-shadow: none;
+  background-color: var(--bg-surface-alt);
+  border: var(--divider-line);
+  box-shadow: var(--shadow-ambient);
   border-radius: var(--radius-lg);
 }
 
@@ -29,39 +29,62 @@ section:has(> .container-fluid > .bev-carousel-custom) {
   position: relative;
   width: 100%;
   overflow: hidden;
-  background: transparent;
+  background-color: var(--bg-surface-alt);
   border: none;
   box-shadow: none;
   border-radius: var(--radius-lg);
 }
 
-/* La imagen manda: sin altura fija rígida ni bandas negras */
 .bev-carousel-custom .carousel-item,
 .bev-carousel-custom .carousel-item.bev-slide,
 .bev-carousel-custom .carousel-item.bev-slide.active {
   position: relative;
   overflow: hidden;
-  background: transparent;
+  background-color: var(--bg-surface-alt);
   border: none;
   box-shadow: none;
   border-radius: var(--radius-lg);
   width: 100%;
 }
 
+/* Proporción fluida + object-fit: contain para mostrar banners promocionales completos sin recortar textos */
 .bev-carousel-custom .bev-slide-bg {
   width: 100%;
   height: auto;
-  max-height: 520px;
-  object-fit: cover;
+  aspect-ratio: 22 / 9;
+  max-height: 500px;
+  object-fit: contain;
   object-position: center;
+  background-color: var(--bg-surface-alt);
   display: block;
   border-radius: var(--radius-lg);
 }
 
-/* Laptops (1024px–1439.98px): altura controlada para que asome "Nuestras Novelas" */
+/* Laptops (1024px–1439.98px): proporción equilibrada sin recortes verticales ni excesivo scroll */
 @media (min-width: 1024px) and (max-width: 1439.98px) {
   .bev-carousel-custom .bev-slide-bg {
-    max-height: clamp(320px, 46vh, 480px);
+    aspect-ratio: 21 / 9;
+    max-height: clamp(300px, 46vh, 440px);
+  }
+}
+
+/* Tablets (768px–1023.98px) */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .bev-home-hero {
+    width: min(95vw, 980px);
+    padding: 0.9rem 0 1.4rem;
+  }
+
+  .bev-carousel-custom .bev-slide-bg {
+    aspect-ratio: 16 / 8.2;
+    max-height: 380px;
+  }
+
+  .bev-carousel-custom .bev-hero-card {
+    left: 3.5rem;
+    bottom: 1.5rem;
+    max-width: min(380px, 60%);
+    padding: 0.95rem 1.15rem;
   }
 }
 
@@ -75,7 +98,7 @@ section:has(> .container-fluid > .bev-carousel-custom) {
   background: linear-gradient(
     to top,
     var(--hero-veil-start) 0%,
-    var(--hero-veil-mid) 45%,
+    var(--hero-veil-mid) 42%,
     transparent 100%
   );
 }
@@ -83,12 +106,12 @@ section:has(> .container-fluid > .bev-carousel-custom) {
 /* Tarjeta editorial glassmorphism siempre dentro del slide (esquina inferior izquierda en desktop) */
 .bev-carousel-custom .bev-hero-card {
   position: absolute;
-  left: clamp(3.25rem, 5vw, 4.5rem);
-  bottom: clamp(2rem, 4vw, 2.75rem);
-  max-width: min(460px, 52%);
+  left: clamp(3.5rem, 5vw, 4.75rem);
+  bottom: clamp(1.75rem, 3.5vw, 2.5rem);
+  max-width: min(440px, 50%);
   z-index: 4;
   text-align: left;
-  padding: clamp(1.1rem, 2.2vw, 1.5rem) clamp(1.25rem, 2.4vw, 1.7rem);
+  padding: clamp(1rem, 2vw, 1.4rem) clamp(1.15rem, 2.2vw, 1.6rem);
   background: var(--hero-glass-bg-fallback);
   border: 1px solid var(--hero-glass-border);
   border-left: 3px solid var(--brand-accent);
@@ -108,7 +131,7 @@ section:has(> .container-fluid > .bev-carousel-custom) {
 .bev-carousel-custom .bev-hero-card__title {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: clamp(1.15rem, 0.9rem + 1.15vw, 1.65rem);
+  font-size: clamp(1.1rem, 0.9rem + 1vw, 1.55rem);
   font-weight: 700;
   line-height: 1.25;
   letter-spacing: 0.01em;
@@ -116,11 +139,11 @@ section:has(> .container-fluid > .bev-carousel-custom) {
 }
 
 .bev-carousel-custom .bev-hero-card__subtitle {
-  margin: 0.5rem 0 0;
+  margin: 0.45rem 0 0;
   font-family: var(--font-body);
-  font-size: clamp(0.88rem, 0.82rem + 0.25vw, 0.98rem);
+  font-size: clamp(0.86rem, 0.8rem + 0.22vw, 0.95rem);
   font-weight: 400;
-  line-height: 1.55;
+  line-height: 1.5;
   color: var(--hero-glass-subtitle);
 }
 
@@ -134,15 +157,15 @@ section:has(> .container-fluid > .bev-carousel-custom) {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  margin-top: 0.9rem;
-  padding: 0.6rem 1.25rem;
+  margin-top: 0.85rem;
+  padding: 0.58rem 1.2rem;
   border-radius: var(--radius-sm);
   background-color: var(--brand-accent);
   border: 1px solid var(--brand-accent);
   color: var(--pr-white);
   text-decoration: none;
   font-family: var(--font-body);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -206,48 +229,83 @@ section:has(> .container-fluid > .bev-carousel-custom) {
   filter: none;
 }
 
-/* Indicadores y flechas */
+/* Indicadores discretos (puntos con activo expandido) */
 .bev-carousel-custom .carousel-indicators {
   z-index: 5;
+  gap: 0.45rem;
+  margin-bottom: 0.75rem;
 }
 
+.bev-carousel-custom .carousel-indicators [data-bs-target] {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 999px;
+  background-color: var(--hero-cta-border);
+  opacity: 0.75;
+  transition: width var(--duration-fast) var(--ease-editorial),
+    background-color var(--duration-fast) var(--ease-editorial),
+    opacity var(--duration-fast) var(--ease-editorial);
+}
+
+.bev-carousel-custom .carousel-indicators .active {
+  width: 24px;
+  background-color: var(--brand-accent);
+  opacity: 1;
+}
+
+/* Flechas circulares discretas y legibles */
 .bev-carousel-custom .carousel-control-prev,
 .bev-carousel-custom .carousel-control-next {
-  width: 56px;
-  height: 49px;
+  width: 42px;
+  height: 42px;
   top: 50%;
+  bottom: auto;
   transform: translateY(-50%);
-  opacity: 1;
-  color: var(--bg-body);
-  background: transparent;
-  border-radius: 0;
-  transition: transform var(--duration-fast) var(--ease-editorial);
+  opacity: 0.88;
+  background-color: var(--hero-glass-bg);
+  border: 1px solid var(--hero-glass-border);
+  border-radius: 50%;
+  transition: transform var(--duration-fast) var(--ease-editorial),
+    background-color var(--duration-fast) var(--ease-editorial),
+    opacity var(--duration-fast) var(--ease-editorial);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 5;
 }
 
+.bev-carousel-custom .carousel-control-prev {
+  left: 0.85rem;
+}
+
+.bev-carousel-custom .carousel-control-next {
+  right: 0.85rem;
+}
+
 .bev-carousel-custom .carousel-control-prev:hover,
 .bev-carousel-custom .carousel-control-next:hover {
-  transform: translateY(-50%) scale(1.08);
+  opacity: 1;
+  background-color: var(--hero-glass-bg-fallback);
+  transform: translateY(-50%) scale(1.06);
 }
 
 .bev-hero-nav .bev-hero-arrow {
   display: block;
-  width: 22px;
-  height: 22px;
-  border-top: 4px solid var(--pr-white);
-  border-right: 4px solid var(--pr-white);
-  filter: drop-shadow(0 2px 4px var(--pr-glass-dark-28));
+  width: 11px;
+  height: 11px;
+  border-top: 2.5px solid var(--pr-white);
+  border-right: 2.5px solid var(--pr-white);
 }
 
 .bev-hero-nav--prev .bev-hero-arrow {
-  transform: rotate(-135deg);
+  transform: translateX(2px) rotate(-135deg);
 }
 
 .bev-hero-nav--next .bev-hero-arrow {
-  transform: rotate(45deg);
+  transform: translateX(-2px) rotate(45deg);
 }
 
 /* Pantallas gigantes */
@@ -260,19 +318,25 @@ section:has(> .container-fluid > .bev-carousel-custom) {
     right: 1.5rem;
   }
 
+  .bev-carousel-custom .carousel-control-prev,
+  .bev-carousel-custom .carousel-control-next {
+    width: 48px;
+    height: 48px;
+  }
+
   .bev-hero-nav .bev-hero-arrow {
-    width: 26px;
-    height: 26px;
-    border-top-width: 4px;
-    border-right-width: 4px;
+    width: 13px;
+    height: 13px;
+    border-top-width: 3px;
+    border-right-width: 3px;
   }
 }
 
-/* Móvil (< 768px): proporción 16:9 y tarjeta opcional limpia debajo de la imagen */
+/* Móvil (< 768px): banners completos con fondo uniforme y controles compactos */
 @media (max-width: 767.98px) {
   .bev-home-hero {
     width: 100%;
-    padding: 0.75rem 0.75rem 1rem;
+    padding: 0.65rem 0.75rem 0.9rem;
   }
 
   section:has(> .container-fluid > .bev-carousel-custom) {
@@ -280,17 +344,28 @@ section:has(> .container-fluid > .bev-carousel-custom) {
     padding: 0;
   }
 
-  .bev-carousel-custom,
+  .bev-carousel-custom {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    border-radius: var(--radius-md);
+  }
+
   .bev-carousel-custom .carousel-inner,
   .bev-carousel-custom .carousel-item,
   .bev-carousel-custom .carousel-item.bev-slide,
   .bev-carousel-custom .carousel-item.bev-slide.active {
+    background: transparent;
     border-radius: var(--radius-md);
   }
 
   .bev-carousel-custom .bev-slide-bg {
-    aspect-ratio: 16 / 9;
-    max-height: none;
+    aspect-ratio: 2 / 1;
+    max-height: 280px;
+    object-fit: contain;
+    object-position: center;
+    background-color: var(--bg-surface-alt);
+    border: var(--divider-line);
     border-radius: var(--radius-md);
   }
 
@@ -304,8 +379,8 @@ section:has(> .container-fluid > .bev-carousel-custom) {
     right: auto;
     bottom: auto;
     max-width: none;
-    margin-top: 0.75rem;
-    padding: 1rem 1.15rem;
+    margin-top: 0.65rem;
+    padding: 0.95rem 1.05rem;
     background: var(--bg-surface-card);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
@@ -317,14 +392,14 @@ section:has(> .container-fluid > .bev-carousel-custom) {
 
   .bev-carousel-custom .bev-hero-card__title {
     color: var(--text-heading);
-    font-size: clamp(1rem, 3.8vw, 1.24rem);
+    font-size: clamp(0.98rem, 3.6vw, 1.18rem);
   }
 
   .bev-carousel-custom .bev-hero-card__subtitle {
     color: var(--text-body);
-    font-size: 0.88rem;
-    line-height: 1.5;
-    margin-top: 0.4rem;
+    font-size: 0.86rem;
+    line-height: 1.48;
+    margin-top: 0.35rem;
   }
 
   .bev-carousel-custom .bev-hero-card a.bev-hero-card__cta,
@@ -333,9 +408,9 @@ section:has(> .container-fluid > .bev-carousel-custom) {
     width: 100%;
     justify-content: center;
     min-height: 44px;
-    margin-top: 0.85rem;
-    padding: 0.6rem 1rem;
-    font-size: 0.8rem;
+    margin-top: 0.75rem;
+    padding: 0.58rem 1rem;
+    font-size: 0.78rem;
     background-color: var(--btn-primary-bg);
     border-color: var(--btn-primary-bg);
     color: var(--btn-primary-text);
@@ -355,36 +430,50 @@ section:has(> .container-fluid > .bev-carousel-custom) {
     border-left-width: 4px;
   }
 
+  /* Flechas centradas exactamente en la altura del banner 2:1 sin tapar contenido */
   .bev-carousel-custom .carousel-control-prev,
   .bev-carousel-custom .carousel-control-next {
-    width: 40px;
-    height: 40px;
-    top: 26.5vw;
+    width: 32px;
+    height: 32px;
+    top: calc((100vw - 1.5rem) / 4);
     bottom: auto;
     transform: translateY(-50%);
-    opacity: 0.9;
+    opacity: 0.85;
+  }
+
+  .bev-carousel-custom .carousel-control-prev {
+    left: 0.4rem;
+  }
+
+  .bev-carousel-custom .carousel-control-next {
+    right: 0.4rem;
+  }
+
+  .bev-hero-nav .bev-hero-arrow {
+    width: 9px;
+    height: 9px;
+    border-top-width: 2px;
+    border-right-width: 2px;
   }
 
   .bev-carousel-custom .carousel-indicators {
     position: relative;
     bottom: auto;
-    margin: 0.65rem 0 0;
-    opacity: 0.95;
+    margin: 0.55rem 0 0;
+    gap: 0.38rem;
   }
 
   .bev-carousel-custom .carousel-indicators [data-bs-target] {
+    width: 7px;
+    height: 7px;
     background-color: var(--text-muted);
+    opacity: 0.45;
   }
 
   .bev-carousel-custom .carousel-indicators .active {
+    width: 18px;
     background-color: var(--brand-accent);
-  }
-
-  .bev-hero-nav .bev-hero-arrow {
-    width: 16px;
-    height: 16px;
-    border-top-width: 3px;
-    border-right-width: 3px;
+    opacity: 1;
   }
 }
 
@@ -392,43 +481,27 @@ section:has(> .container-fluid > .bev-carousel-custom) {
 @media (max-width: 480px) {
   .bev-carousel-custom .carousel-control-prev,
   .bev-carousel-custom .carousel-control-next {
-    width: 36px;
-    height: 36px;
-    top: 26vw;
-    bottom: auto;
-    transform: translateY(-50%);
-  }
-
-  .bev-carousel-custom .carousel-control-prev:hover,
-  .bev-carousel-custom .carousel-control-next:hover {
-    transform: translateY(-50%) scale(1.04);
+    width: 28px;
+    height: 28px;
   }
 
   .bev-carousel-custom .carousel-control-prev {
-    left: 0.35rem;
+    left: 0.3rem;
   }
 
   .bev-carousel-custom .carousel-control-next {
-    right: 0.35rem;
+    right: 0.3rem;
   }
 
   .bev-hero-nav .bev-hero-arrow {
-    width: 14px;
-    height: 14px;
-    border-top-width: 2.5px;
-    border-right-width: 2.5px;
+    width: 8px;
+    height: 8px;
+    border-top-width: 2px;
+    border-right-width: 2px;
   }
 
   .bev-carousel-custom .bev-hero-card {
-    padding: 0.95rem 1.05rem;
-  }
-}
-
-/* Móviles muy pequeños */
-@media (max-width: 420px) {
-  .bev-carousel-custom {
-    width: 100%;
-    border-radius: var(--radius-sm);
+    padding: 0.85rem 0.95rem;
   }
 }
 
@@ -437,7 +510,8 @@ section:has(> .container-fluid > .bev-carousel-custom) {
   .bev-carousel-custom .bev-hero-card a.bev-hero-card__cta,
   .bev-carousel-custom .bev-hero-card__arrow,
   .bev-carousel-custom .carousel-control-prev,
-  .bev-carousel-custom .carousel-control-next {
+  .bev-carousel-custom .carousel-control-next,
+  .bev-carousel-custom .carousel-indicators [data-bs-target] {
     transition: none;
   }
 

@@ -5,9 +5,11 @@
 .bev-book-detail {
   min-height: 100vh;
   height: auto;
+  padding-top: clamp(2rem, 3.8vw, 3.25rem);
   padding-bottom: clamp(3.5rem, 6vw, 5rem);
   background-color: var(--bg-body);
   color: var(--text-primary);
+  overflow-x: clip;
 }
 
 .bev-book-detail > .container {
@@ -53,11 +55,11 @@
   transform: translateX(-3px);
 }
 
-/* Grilla abierta editorial (overflow-x: clip preserva position: sticky) */
+/* Grilla abierta editorial: columna izquierda compacta para dar protagonismo al contenido */
 .bev-book-detail-shell {
   display: grid;
-  grid-template-columns: minmax(280px, 380px) minmax(0, 1fr);
-  gap: clamp(2rem, 4.5vw, 4rem);
+  grid-template-columns: minmax(240px, 290px) minmax(0, 1fr);
+  gap: clamp(1.75rem, 3.8vw, 3.25rem);
   align-items: start;
   height: auto;
   overflow-x: clip;
@@ -69,25 +71,79 @@
 .bev-book-detail-left {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  align-items: center;
+  gap: 1.35rem;
   position: sticky;
   top: var(--navbar-height, 108px);
   align-self: start;
 }
 
-.bev-book-detail-image {
+.bev-book-cover-frame {
+  position: relative;
   width: 100%;
-  height: auto;
-  max-height: 680px;
-  object-fit: cover;
-  display: block;
-  border: 1px solid var(--hairline);
+  max-width: 250px;
+  aspect-ratio: 2 / 3;
+  margin-inline: auto;
   border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--hairline);
   box-shadow: var(--shadow-ambient-hover);
   background-color: var(--bg-surface-alt);
 }
 
+.bev-book-detail-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.bev-book-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.68rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--brand-petrol);
+  color: var(--pr-white);
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1.15;
+  box-shadow: var(--shadow-md);
+  pointer-events: none;
+  max-width: calc(100% - 20px);
+}
+
+.bev-book-badge--des {
+  background-color: var(--pr-etiqueta-destacado);
+  color: var(--pr-white);
+}
+
+.bev-book-badge--nue {
+  background-color: var(--pr-etiqueta-nuevo);
+  color: var(--pr-white);
+}
+
+.bev-book-badge--pre {
+  background-color: var(--pr-etiqueta-preventa);
+  color: var(--pr-white);
+}
+
+[data-a11y-contrast="high"] .bev-book-badge {
+  background-color: var(--pr-black);
+  color: var(--pr-white);
+  border: 2px solid var(--pr-white);
+  box-shadow: none;
+}
+
 .bev-detail-block--under-cover {
+  width: 100%;
   margin-bottom: 0;
   padding: 0;
   border: none;
@@ -320,25 +376,75 @@
 @media (max-width: 991.98px) {
   .bev-book-detail-shell {
     grid-template-columns: 1fr;
-    gap: 2rem;
+    gap: 1.75rem;
   }
 
   .bev-book-detail-left {
     position: relative;
     top: auto;
-    max-width: 440px;
+    max-width: 420px;
     width: 100%;
     margin-inline: auto;
+  }
+
+  .bev-book-cover-frame {
+    max-width: 230px;
   }
 }
 
 @media (max-width: 767.98px) {
+  .bev-book-detail {
+    padding-top: 2rem;
+  }
+
+  .bev-book-hero {
+    text-align: center;
+  }
+
+  .bev-book-hero .bev-section-header {
+    align-items: center;
+  }
+
+  .bev-book-hero .bev-section-title {
+    text-align: center;
+    padding-right: 0;
+  }
+
   .bev-book-page-title {
     max-width: none;
   }
 
+  .bev-book-detail-left {
+    max-width: 100%;
+    align-items: center;
+  }
+
+  .bev-book-cover-frame {
+    max-width: 185px;
+    aspect-ratio: 2 / 3;
+    transform: none;
+  }
+
+  .bev-book-badge {
+    top: 8px;
+    left: 8px;
+    font-size: 0.62rem;
+    padding: 0.24rem 0.56rem;
+    letter-spacing: 0.08em;
+    max-width: calc(100% - 16px);
+  }
+
+  .bev-book-detail-content {
+    padding: 1.25rem 1.1rem;
+  }
+
   .bev-back-link {
     min-height: 44px;
+  }
+
+  .bev-back-link:hover,
+  .bev-back-link:focus-visible {
+    transform: none;
   }
 
   .bev-author-box > .d-flex {
@@ -347,8 +453,8 @@
   }
 
   .bev-author-photo {
-    width: 104px;
-    height: 104px;
+    width: 96px;
+    height: 96px;
   }
 
   .bev-author-bio {
@@ -356,8 +462,9 @@
   }
 
   .bev-tech-row {
-    grid-template-columns: 1fr;
-    gap: 0.2rem;
+    grid-template-columns: minmax(105px, 40%) minmax(0, 1fr);
+    gap: 0.5rem;
+    padding: 0.55rem 0.8rem;
   }
 
   .bev-detail-actions .btn,

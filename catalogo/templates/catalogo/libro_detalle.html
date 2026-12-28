@@ -6,14 +6,14 @@
 {% block title %}{{ libro.titulo }} - Bajo el Volcán{% endblock %}
 
 {% block extra_css %}
-  <link rel="stylesheet" href="{% static 'catalogo/css/libro_detalle.css' %}?v=headers1">
+  <link rel="stylesheet" href="{% static 'catalogo/css/libro_detalle.css' %}?v=resp3">
 {% endblock %}
 
 {% block content %}
-<main class="bev-book-detail mt-0 pt-5">
-  <div class="container pt-5 pb-0">
+<main class="bev-book-detail">
+  <div class="container pb-0">
     <header class="bev-book-hero bev-section-header-wrap">
-      <p class="bev-book-kicker mb-2 mt-3">Detalle del libro</p>
+      <p class="bev-book-kicker mb-2">Detalle del libro</p>
       <div class="bev-section-header">
         <h1 class="bev-section-title bev-book-page-title">{{ libro.titulo }}</h1>
       </div>
@@ -27,17 +27,20 @@
 
     <div class="bev-book-detail-shell">
       <div class="bev-book-detail-left">
-        
-        {% if libro.etiqueta %}
-          <span class="bev-etiqueta bev-etiqueta-{{ libro.etiqueta|lower }}">{{ libro.get_etiqueta_display }}</span>
-        {% endif %}
+        <div class="bev-book-cover-frame">
+          {% if libro.etiqueta %}
+            <span class="bev-book-badge bev-book-badge--{{ libro.etiqueta|lower }}">
+              {{ libro.get_etiqueta_display }}
+            </span>
+          {% endif %}
 
-        <img
-          src="{{ libro.imagen.url }}"
-          alt="{{ libro.titulo }}"
-          loading="eager"
-          class="bev-book-detail-image"
-        />
+          <img
+            src="{{ libro.imagen.url }}"
+            alt="{{ libro.titulo }}"
+            loading="eager"
+            class="bev-book-detail-image"
+          />
+        </div>
 
         <section class="bev-detail-block bev-detail-block--under-cover bev-reveal js-reveal">
           <p class="bev-detail-label mb-2">Ficha técnica</p>

@@ -41,8 +41,16 @@
 .libros-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem 0.85rem;
+  gap: 1.35rem 0.9rem;
   width: 100%;
+}
+
+/* Teléfonos muy pequeños (< 380px): 1 columna cómoda sin apretar texto ni botones */
+@media (max-width: 379.98px) {
+  .libros-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
 }
 
 .libro-item {

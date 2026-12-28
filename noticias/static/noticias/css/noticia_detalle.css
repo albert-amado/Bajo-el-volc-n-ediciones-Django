@@ -7,6 +7,7 @@
   min-height: 75vh;
   padding-block: clamp(2rem, 4vw, 3.5rem) var(--section-py);
   color: var(--text-primary);
+  overflow-x: clip;
 }
 
 .bev-detalle-shell {
@@ -252,23 +253,31 @@
   white-space: nowrap;
 }
 
-/* Grilla fotográfica y de video: 1 col (<480px), 2 cols (480px–767px), auto-fill (>=768px) */
+/* Grilla fotográfica y de video: 1 col (<400px), 2 cols (400px–991px), 3 cols (992px–1279px), 4 cols (>=1280px) */
 .bev-gallery-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 0.85rem;
+  width: 100%;
 }
 
-@media (min-width: 480px) {
+@media (min-width: 400px) {
   .bev-gallery-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.75rem;
   }
 }
 
-@media (min-width: 768px) {
+@media (min-width: 992px) {
   .bev-gallery-grid {
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .bev-gallery-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1rem;
   }
 }
@@ -280,6 +289,8 @@
 .bev-gallery-item {
   position: relative;
   display: block;
+  width: 100%;
+  min-width: 0;
   aspect-ratio: 4 / 3;
   border-radius: var(--radius-md);
   overflow: hidden;
@@ -570,9 +581,154 @@
   color: var(--pr-white);
 }
 
-/* Ajuste discreto de GLightbox sin overrides agresivos */
-.glightbox-clean .gslide-description {
+/* ============================================
+   LIGHTBOX / VISOR MODAL RESPONSIVE (GLightbox)
+   ============================================ */
+
+.glightbox-container {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1090;
+}
+
+.glightbox-container .goverlay {
+  background-color: var(--pr-glass-dark-90);
+}
+
+.glightbox-container .gslide-inner-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 100vw;
+  height: 100%;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+.glightbox-container .ginner-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  max-width: 90vw;
+  max-height: 88vh;
+  margin: auto;
+}
+
+.glightbox-container .gslide-media {
+  box-shadow: none;
+  background: transparent;
+  max-width: 90vw;
+  max-height: 80vh;
+  width: auto;
+  height: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.glightbox-container .gslide-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 90vw;
+  max-height: 80vh;
+}
+
+.glightbox-container .gslide-image img,
+.glightbox-mobile .glightbox-container .gslide-image img {
+  max-width: 90vw;
+  max-height: 80vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-strong);
+  display: block;
+}
+
+.glightbox-container .gslide-video {
+  max-width: 90vw;
+  max-height: 80vh;
+}
+
+.glightbox-container .gslide-video video,
+.glightbox-container .gslide-video iframe {
+  max-width: 90vw;
+  max-height: 80vh;
+  object-fit: contain;
+}
+
+.glightbox-container .gslide-description {
   background-color: transparent;
+  max-width: 90vw;
+}
+
+.glightbox-container .gdesc-inner {
+  padding: 0.65rem 0.5rem 0;
+}
+
+.glightbox-container .gslide-title {
+  color: var(--pr-white);
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 500;
+  text-align: center;
+  margin: 0;
+}
+
+.glightbox-container .gclose,
+.glightbox-container .gprev,
+.glightbox-container .gnext {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  background-color: var(--hero-glass-bg-fallback);
+  border: 1px solid var(--hero-glass-border);
+  color: var(--pr-white);
+  opacity: 0.92;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1095;
+  transition: background-color var(--duration-fast) var(--ease-editorial),
+    border-color var(--duration-fast) var(--ease-editorial),
+    opacity var(--duration-fast) var(--ease-editorial);
+}
+
+.glightbox-container .gclose {
+  top: 16px;
+  right: 16px;
+}
+
+.glightbox-container .gprev {
+  left: 14px;
+}
+
+.glightbox-container .gnext {
+  right: 14px;
+}
+
+.glightbox-container .gclose svg,
+.glightbox-container .gprev svg,
+.glightbox-container .gnext svg {
+  width: 18px;
+  height: 18px;
+}
+
+.glightbox-container .gclose:hover,
+.glightbox-container .gprev:hover,
+.glightbox-container .gnext:hover,
+.glightbox-container .gclose:focus-visible,
+.glightbox-container .gprev:focus-visible,
+.glightbox-container .gnext:focus-visible {
+  background-color: var(--brand-accent);
+  border-color: var(--brand-accent);
+  opacity: 1;
 }
 
 @media (max-width: 767.98px) {
@@ -588,6 +744,39 @@
 
   .bev-documento-card {
     min-height: 54px;
+  }
+
+  .glightbox-container .gslide-inner-content {
+    padding: 0.75rem;
+  }
+
+  .glightbox-container .ginner-container,
+  .glightbox-container .gslide-media,
+  .glightbox-container .gslide-image,
+  .glightbox-container .gslide-description {
+    max-width: 94vw;
+  }
+
+  .glightbox-container .gslide-image img,
+  .glightbox-mobile .glightbox-container .gslide-image img,
+  .glightbox-container .gslide-video,
+  .glightbox-container .gslide-video video,
+  .glightbox-container .gslide-video iframe {
+    max-width: 94vw;
+    max-height: 80vh;
+  }
+
+  .glightbox-container .gclose {
+    top: 12px;
+    right: 12px;
+  }
+
+  .glightbox-container .gprev {
+    left: 8px;
+  }
+
+  .glightbox-container .gnext {
+    right: 8px;
   }
 }
 

@@ -365,16 +365,42 @@
   opacity: 1;
 }
 
-/* Dispositivos táctiles y móviles: 3D compacto y acceso táctil directo */
+/* Dispositivos móviles (< 768px): desactiva 3D para evitar desbordamiento horizontal y prioriza legibilidad */
 @media (max-width: 767.98px) {
   .bev-book-stage {
-    padding: 0.25rem 0.6rem 0.5rem 0.15rem;
+    perspective: none;
+    padding: 0 0 0.35rem;
   }
 
   .bev-book-3d,
   .libro-card:hover .bev-book-3d,
   .libro-card:focus-within .bev-book-3d {
-    transform: rotateY(-16deg) rotateX(0deg);
+    transform: none;
+    transform-style: flat;
+  }
+
+  .bev-book-pages,
+  .bev-book-back {
+    display: none;
+  }
+
+  .libro-card__cover,
+  .bev-book-front {
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-ambient);
+  }
+
+  .libro-card:hover .bev-book-front,
+  .libro-card:focus-within .bev-book-front {
+    box-shadow: var(--shadow-ambient);
+  }
+}
+
+@media (max-width: 379.98px) {
+  .bev-book-stage {
+    max-width: 220px;
+    margin-inline: auto;
   }
 }
 

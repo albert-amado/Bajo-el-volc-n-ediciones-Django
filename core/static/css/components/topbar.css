@@ -56,22 +56,44 @@
   flex-shrink: 0;
 }
 
-@media (max-width: 575.98px) {
+@media (max-width: 991.98px) {
   .bev-topbar {
-    padding: 0.32rem 0.25rem;
+    padding: 0.35rem 0.5rem;
+  }
+
+  .bev-topbar > .container-fluid {
+    flex-wrap: nowrap;
+    gap: 0.45rem;
+  }
+
+  .bev-topbar-mobile-actions {
+    flex-shrink: 0;
   }
 
   .bev-topbar-info,
   .bev-topbar-link {
-    min-width: 36px;
-    min-height: 36px;
+    min-width: 34px;
+    min-height: 34px;
     justify-content: center;
-    padding: 0.2rem;
-    font-size: 0.92rem;
+    padding: 0.15rem 0.25rem;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .bev-topbar {
+    padding: 0.25rem 0.35rem;
+  }
+
+  .bev-topbar-info,
+  .bev-topbar-link {
+    min-width: 32px;
+    min-height: 32px;
+    font-size: 0.88rem;
   }
 
   .bev-topbar-marca {
-    font-size: 0.68rem;
-    letter-spacing: 0.12em;
+    font-size: 0.64rem;
+    letter-spacing: 0.1em;
   }
 }
