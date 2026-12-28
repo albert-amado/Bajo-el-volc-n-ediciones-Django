@@ -1,7 +1,11 @@
+/* ============================================
+   CARRUSEL HERO EDITORIAL RECTANGULAR Y LIMPIO
+   ============================================ */
+
 .bev-home-hero {
-  width: min(94vw, 1440px);
+  width: min(94vw, 1280px);
   margin-inline: auto;
-  padding: 1.15rem 0 1.75rem;
+  padding: 1rem 0 1.65rem;
 }
 
 section:has(> .container-fluid > .bev-carousel-custom) {
@@ -18,78 +22,159 @@ section:has(> .container-fluid > .bev-carousel-custom) {
   position: relative;
   width: 100%;
   margin: 0 auto;
+  overflow: visible;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+/* Contenedor externo: flecha izq + escenario de imágenes + flecha der */
+.bev-carousel-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+/* Escenario rectangular limpio sin esquinas redondeadas ni sombras pesadas */
+.bev-carousel-stage {
+  flex: 1 1 auto;
+  min-width: 0;
   overflow: hidden;
-  background-color: var(--bg-surface-alt);
-  border: var(--divider-line);
-  box-shadow: var(--shadow-ambient);
-  border-radius: var(--radius-lg);
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+  background-color: transparent;
 }
 
 .bev-carousel-custom .carousel-inner {
   position: relative;
   width: 100%;
   overflow: hidden;
-  background-color: var(--bg-surface-alt);
+  background: transparent;
   border: none;
   box-shadow: none;
-  border-radius: var(--radius-lg);
+  border-radius: 0;
+}
+
+.bev-carousel-custom.carousel-fade .carousel-item {
+  transition: opacity 520ms var(--ease-editorial);
 }
 
 .bev-carousel-custom .carousel-item,
 .bev-carousel-custom .carousel-item.bev-slide,
 .bev-carousel-custom .carousel-item.bev-slide.active {
   position: relative;
+  width: 100%;
   overflow: hidden;
-  background-color: var(--bg-surface-alt);
+  background: transparent;
   border: none;
   box-shadow: none;
-  border-radius: var(--radius-lg);
-  width: 100%;
+  border-radius: 0;
 }
 
-/* Proporción fluida + object-fit: contain para mostrar banners promocionales completos sin recortar textos */
+/* Imagen a proporción natural completa: 0% recorte en bordes/logo y 0% franjas laterales */
+.bev-carousel-custom .bev-slide-media {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 0;
+  background-color: transparent;
+}
+
 .bev-carousel-custom .bev-slide-bg {
   width: 100%;
   height: auto;
-  aspect-ratio: 22 / 9;
-  max-height: 500px;
+  max-height: 70vh;
   object-fit: contain;
   object-position: center;
-  background-color: var(--bg-surface-alt);
   display: block;
-  border-radius: var(--radius-lg);
+  border-radius: 0;
 }
 
-/* Laptops (1024px–1439.98px): proporción equilibrada sin recortes verticales ni excesivo scroll */
+/* Laptops (1024px–1439.98px): ancho armónico para mantener proporción editorial equilibrada */
 @media (min-width: 1024px) and (max-width: 1439.98px) {
-  .bev-carousel-custom .bev-slide-bg {
-    aspect-ratio: 21 / 9;
-    max-height: clamp(300px, 46vh, 440px);
+  .bev-home-hero {
+    width: min(94vw, 1140px);
+    padding: 0.9rem 0 1.45rem;
   }
 }
 
 /* Tablets (768px–1023.98px) */
 @media (min-width: 768px) and (max-width: 1023.98px) {
   .bev-home-hero {
-    width: min(95vw, 980px);
-    padding: 0.9rem 0 1.4rem;
+    width: min(95vw, 960px);
+    padding: 0.85rem 0 1.25rem;
   }
 
-  .bev-carousel-custom .bev-slide-bg {
-    aspect-ratio: 16 / 8.2;
-    max-height: 380px;
+  .bev-carousel-wrapper {
+    gap: 10px;
   }
 
   .bev-carousel-custom .bev-hero-card {
-    left: 3.5rem;
-    bottom: 1.5rem;
-    max-width: min(380px, 60%);
-    padding: 0.95rem 1.15rem;
+    left: 1.15rem;
+    bottom: 1.15rem;
+    max-width: min(350px, 56%);
+    padding: 0.85rem 1rem;
   }
 }
 
-/* Velo protector sutil solo en slides con tarjeta opcional */
-.bev-carousel-custom .carousel-item.has-caption::after {
+/* Flechas chevron minimalistas por fuera de la imagen (sin círculos, bordes ni fondos) */
+.bev-hero-nav {
+  position: static;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-radius: 0;
+  padding: 8px;
+  color: var(--text-muted);
+  cursor: pointer;
+  opacity: 0.85;
+  transition: color var(--duration-fast) var(--ease-editorial),
+    opacity var(--duration-fast) var(--ease-editorial),
+    transform var(--duration-fast) var(--ease-editorial);
+}
+
+.bev-hero-nav:hover,
+.bev-hero-nav:focus-visible {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  color: var(--brand-accent);
+  opacity: 1;
+}
+
+.bev-hero-nav--prev:hover,
+.bev-hero-nav--prev:focus-visible {
+  transform: translateX(-2px);
+}
+
+.bev-hero-nav--next:hover,
+.bev-hero-nav--next:focus-visible {
+  transform: translateX(2px);
+}
+
+.bev-hero-nav:focus-visible {
+  outline: 2px solid var(--brand-accent);
+  outline-offset: 2px;
+}
+
+.bev-hero-svg {
+  width: 26px;
+  height: 26px;
+  display: block;
+  flex-shrink: 0;
+}
+
+/* Velo sutil solo sobre slides que contienen texto desde Admin */
+.bev-carousel-custom .carousel-item.has-caption .bev-slide-media::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -103,35 +188,35 @@ section:has(> .container-fluid > .bev-carousel-custom) {
   );
 }
 
-/* Tarjeta editorial glassmorphism siempre dentro del slide (esquina inferior izquierda en desktop) */
+/* Tarjeta editorial glassmorphism (solo visible cuando el Admin agrega texto) */
 .bev-carousel-custom .bev-hero-card {
   position: absolute;
-  left: clamp(3.5rem, 5vw, 4.75rem);
-  bottom: clamp(1.75rem, 3.5vw, 2.5rem);
-  max-width: min(440px, 50%);
+  left: clamp(1.25rem, 2.5vw, 2rem);
+  bottom: clamp(1.25rem, 2.5vw, 1.85rem);
+  max-width: min(400px, 46%);
   z-index: 4;
   text-align: left;
-  padding: clamp(1rem, 2vw, 1.4rem) clamp(1.15rem, 2.2vw, 1.6rem);
+  padding: clamp(0.9rem, 1.6vw, 1.3rem) clamp(1.05rem, 1.8vw, 1.5rem);
   background: var(--hero-glass-bg-fallback);
   border: 1px solid var(--hero-glass-border);
   border-left: 3px solid var(--brand-accent);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
   box-shadow: var(--hero-glass-shadow);
   color: var(--hero-glass-title);
 }
 
-@supports ((backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px))) {
+@supports ((backdrop-filter: blur(10px)) or (-webkit-backdrop-filter: blur(10px))) {
   .bev-carousel-custom .bev-hero-card {
     background: var(--hero-glass-bg);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
   }
 }
 
 .bev-carousel-custom .bev-hero-card__title {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: clamp(1.1rem, 0.9rem + 1vw, 1.55rem);
+  font-size: clamp(1rem, 0.84rem + 0.9vw, 1.42rem);
   font-weight: 700;
   line-height: 1.25;
   letter-spacing: 0.01em;
@@ -139,9 +224,9 @@ section:has(> .container-fluid > .bev-carousel-custom) {
 }
 
 .bev-carousel-custom .bev-hero-card__subtitle {
-  margin: 0.45rem 0 0;
+  margin: 0.4rem 0 0;
   font-family: var(--font-body);
-  font-size: clamp(0.86rem, 0.8rem + 0.22vw, 0.95rem);
+  font-size: clamp(0.84rem, 0.78rem + 0.18vw, 0.94rem);
   font-weight: 400;
   line-height: 1.5;
   color: var(--hero-glass-subtitle);
@@ -157,16 +242,16 @@ section:has(> .container-fluid > .bev-carousel-custom) {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  margin-top: 0.85rem;
-  padding: 0.58rem 1.2rem;
+  margin-top: 0.78rem;
+  padding: 0.52rem 1.1rem;
   border-radius: var(--radius-sm);
   background-color: var(--brand-accent);
   border: 1px solid var(--brand-accent);
   color: var(--pr-white);
   text-decoration: none;
   font-family: var(--font-body);
-  font-size: 0.8rem;
-  font-weight: 600;
+  font-size: 0.78rem;
+  font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   transition: transform var(--duration-fast) var(--ease-editorial),
@@ -204,7 +289,52 @@ section:has(> .container-fluid > .bev-carousel-custom) {
   transform: translateX(4px);
 }
 
+/* Indicadores inferiores minimalistas fuera de la imagen */
+.bev-carousel-custom .carousel-indicators {
+  position: static;
+  margin: 0.85rem auto 0;
+  padding: 0;
+  gap: 0.45rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.bev-carousel-custom .carousel-indicators [data-bs-target] {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 999px;
+  background-color: var(--text-muted);
+  opacity: 0.4;
+  transition: width 260ms var(--ease-editorial),
+    background-color var(--duration-fast) var(--ease-editorial),
+    opacity var(--duration-fast) var(--ease-editorial);
+}
+
+.bev-carousel-custom .carousel-indicators [data-bs-target]:hover {
+  opacity: 0.8;
+}
+
+.bev-carousel-custom .carousel-indicators .active {
+  width: 26px;
+  background-color: var(--brand-accent);
+  opacity: 1;
+}
+
 /* Alto contraste */
+[data-a11y-contrast="high"] .bev-hero-nav {
+  color: var(--pr-white);
+  opacity: 1;
+}
+
+[data-a11y-contrast="high"] .bev-hero-nav:hover,
+[data-a11y-contrast="high"] .bev-hero-nav:focus-visible {
+  color: var(--a11y-focus-ring);
+}
+
 [data-a11y-contrast="high"] .bev-carousel-custom .bev-hero-card {
   background: var(--hero-glass-bg);
   backdrop-filter: none;
@@ -229,147 +359,40 @@ section:has(> .container-fluid > .bev-carousel-custom) {
   filter: none;
 }
 
-/* Indicadores discretos (puntos con activo expandido) */
-.bev-carousel-custom .carousel-indicators {
-  z-index: 5;
-  gap: 0.45rem;
-  margin-bottom: 0.75rem;
-}
-
-.bev-carousel-custom .carousel-indicators [data-bs-target] {
-  width: 8px;
-  height: 8px;
-  padding: 0;
-  margin: 0;
-  border: 0;
-  border-radius: 999px;
-  background-color: var(--hero-cta-border);
-  opacity: 0.75;
-  transition: width var(--duration-fast) var(--ease-editorial),
-    background-color var(--duration-fast) var(--ease-editorial),
-    opacity var(--duration-fast) var(--ease-editorial);
-}
-
-.bev-carousel-custom .carousel-indicators .active {
-  width: 24px;
-  background-color: var(--brand-accent);
-  opacity: 1;
-}
-
-/* Flechas circulares discretas y legibles */
-.bev-carousel-custom .carousel-control-prev,
-.bev-carousel-custom .carousel-control-next {
-  width: 42px;
-  height: 42px;
-  top: 50%;
-  bottom: auto;
-  transform: translateY(-50%);
-  opacity: 0.88;
-  background-color: var(--hero-glass-bg);
-  border: 1px solid var(--hero-glass-border);
-  border-radius: 50%;
-  transition: transform var(--duration-fast) var(--ease-editorial),
-    background-color var(--duration-fast) var(--ease-editorial),
-    opacity var(--duration-fast) var(--ease-editorial);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 5;
-}
-
-.bev-carousel-custom .carousel-control-prev {
-  left: 0.85rem;
-}
-
-.bev-carousel-custom .carousel-control-next {
-  right: 0.85rem;
-}
-
-.bev-carousel-custom .carousel-control-prev:hover,
-.bev-carousel-custom .carousel-control-next:hover {
-  opacity: 1;
-  background-color: var(--hero-glass-bg-fallback);
-  transform: translateY(-50%) scale(1.06);
-}
-
-.bev-hero-nav .bev-hero-arrow {
-  display: block;
-  width: 11px;
-  height: 11px;
-  border-top: 2.5px solid var(--pr-white);
-  border-right: 2.5px solid var(--pr-white);
-}
-
-.bev-hero-nav--prev .bev-hero-arrow {
-  transform: translateX(2px) rotate(-135deg);
-}
-
-.bev-hero-nav--next .bev-hero-arrow {
-  transform: translateX(-2px) rotate(45deg);
-}
-
 /* Pantallas gigantes */
 @media (min-width: 2200px) {
-  .bev-carousel-custom .carousel-control-prev {
-    left: 1.5rem;
+  .bev-home-hero {
+    width: min(90vw, 1440px);
   }
 
-  .bev-carousel-custom .carousel-control-next {
-    right: 1.5rem;
-  }
-
-  .bev-carousel-custom .carousel-control-prev,
-  .bev-carousel-custom .carousel-control-next {
-    width: 48px;
-    height: 48px;
-  }
-
-  .bev-hero-nav .bev-hero-arrow {
-    width: 13px;
-    height: 13px;
-    border-top-width: 3px;
-    border-right-width: 3px;
+  .bev-hero-svg {
+    width: 28px;
+    height: 28px;
   }
 }
 
-/* Móvil (< 768px): banners completos con fondo uniforme y controles compactos */
+/* Móvil (< 768px): flechas compactas (gap: 6px, 20px), banner rectangular completo y tarjeta debajo */
 @media (max-width: 767.98px) {
   .bev-home-hero {
     width: 100%;
-    padding: 0.65rem 0.75rem 0.9rem;
+    padding: 0.65rem 0.35rem 0.9rem;
   }
 
-  section:has(> .container-fluid > .bev-carousel-custom) {
-    width: 100%;
-    padding: 0;
+  .bev-carousel-wrapper {
+    gap: 6px;
+    align-items: center;
   }
 
-  .bev-carousel-custom {
-    background: transparent;
-    border: none;
-    box-shadow: none;
-    border-radius: var(--radius-md);
+  .bev-hero-nav {
+    padding: 4px;
   }
 
-  .bev-carousel-custom .carousel-inner,
-  .bev-carousel-custom .carousel-item,
-  .bev-carousel-custom .carousel-item.bev-slide,
-  .bev-carousel-custom .carousel-item.bev-slide.active {
-    background: transparent;
-    border-radius: var(--radius-md);
+  .bev-hero-svg {
+    width: 20px;
+    height: 20px;
   }
 
-  .bev-carousel-custom .bev-slide-bg {
-    aspect-ratio: 2 / 1;
-    max-height: 280px;
-    object-fit: contain;
-    object-position: center;
-    background-color: var(--bg-surface-alt);
-    border: var(--divider-line);
-    border-radius: var(--radius-md);
-  }
-
-  .bev-carousel-custom .carousel-item.has-caption::after {
+  .bev-carousel-custom .carousel-item.has-caption .bev-slide-media::after {
     display: none;
   }
 
@@ -380,24 +403,25 @@ section:has(> .container-fluid > .bev-carousel-custom) {
     bottom: auto;
     max-width: none;
     margin-top: 0.65rem;
-    padding: 0.95rem 1.05rem;
+    padding: 0.9rem 1rem;
+    border-radius: 0;
     background: var(--bg-surface-card);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
     border: 1px solid var(--hairline);
     border-left: 3px solid var(--brand-accent);
-    box-shadow: var(--shadow-ambient);
+    box-shadow: none;
     color: var(--text-primary);
   }
 
   .bev-carousel-custom .bev-hero-card__title {
     color: var(--text-heading);
-    font-size: clamp(0.98rem, 3.6vw, 1.18rem);
+    font-size: clamp(0.96rem, 3.6vw, 1.15rem);
   }
 
   .bev-carousel-custom .bev-hero-card__subtitle {
     color: var(--text-body);
-    font-size: 0.86rem;
+    font-size: 0.85rem;
     line-height: 1.48;
     margin-top: 0.35rem;
   }
@@ -409,7 +433,7 @@ section:has(> .container-fluid > .bev-carousel-custom) {
     justify-content: center;
     min-height: 44px;
     margin-top: 0.75rem;
-    padding: 0.58rem 1rem;
+    padding: 0.56rem 1rem;
     font-size: 0.78rem;
     background-color: var(--btn-primary-bg);
     border-color: var(--btn-primary-bg);
@@ -430,91 +454,35 @@ section:has(> .container-fluid > .bev-carousel-custom) {
     border-left-width: 4px;
   }
 
-  /* Flechas centradas exactamente en la altura del banner 2:1 sin tapar contenido */
-  .bev-carousel-custom .carousel-control-prev,
-  .bev-carousel-custom .carousel-control-next {
-    width: 32px;
-    height: 32px;
-    top: calc((100vw - 1.5rem) / 4);
-    bottom: auto;
-    transform: translateY(-50%);
-    opacity: 0.85;
-  }
-
-  .bev-carousel-custom .carousel-control-prev {
-    left: 0.4rem;
-  }
-
-  .bev-carousel-custom .carousel-control-next {
-    right: 0.4rem;
-  }
-
-  .bev-hero-nav .bev-hero-arrow {
-    width: 9px;
-    height: 9px;
-    border-top-width: 2px;
-    border-right-width: 2px;
-  }
-
   .bev-carousel-custom .carousel-indicators {
-    position: relative;
-    bottom: auto;
-    margin: 0.55rem 0 0;
+    margin-top: 0.65rem;
     gap: 0.38rem;
   }
 
   .bev-carousel-custom .carousel-indicators [data-bs-target] {
     width: 7px;
     height: 7px;
-    background-color: var(--text-muted);
-    opacity: 0.45;
   }
 
   .bev-carousel-custom .carousel-indicators .active {
-    width: 18px;
-    background-color: var(--brand-accent);
-    opacity: 1;
-  }
-}
-
-/* Móviles estrechos */
-@media (max-width: 480px) {
-  .bev-carousel-custom .carousel-control-prev,
-  .bev-carousel-custom .carousel-control-next {
-    width: 28px;
-    height: 28px;
-  }
-
-  .bev-carousel-custom .carousel-control-prev {
-    left: 0.3rem;
-  }
-
-  .bev-carousel-custom .carousel-control-next {
-    right: 0.3rem;
-  }
-
-  .bev-hero-nav .bev-hero-arrow {
-    width: 8px;
-    height: 8px;
-    border-top-width: 2px;
-    border-right-width: 2px;
-  }
-
-  .bev-carousel-custom .bev-hero-card {
-    padding: 0.85rem 0.95rem;
+    width: 20px;
   }
 }
 
 /* Reducción de movimiento */
 @media (prefers-reduced-motion: reduce) {
+  .bev-carousel-custom.carousel-fade .carousel-item,
+  .bev-hero-nav,
   .bev-carousel-custom .bev-hero-card a.bev-hero-card__cta,
   .bev-carousel-custom .bev-hero-card__arrow,
-  .bev-carousel-custom .carousel-control-prev,
-  .bev-carousel-custom .carousel-control-next,
   .bev-carousel-custom .carousel-indicators [data-bs-target] {
     transition: none;
   }
 
+  .bev-hero-nav--prev:hover,
+  .bev-hero-nav--prev:focus-visible,
+  .bev-hero-nav--next:hover,
+  .bev-hero-nav--next:focus-visible,
   .bev-carousel-custom .bev-hero-card a.bev-hero-card__cta:hover,
   .bev-carousel-custom .bev-hero-card a.bev-hero-card__cta:focus-visible,
   .bev-carousel-custom .bev-hero-card a.bev-hero-card__cta:hover .bev-hero-card__arrow,

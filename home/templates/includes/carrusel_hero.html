@@ -5,75 +5,117 @@
       id="heroCarousel"
       class="carousel slide carousel-fade bev-carousel-custom"
       data-bs-ride="carousel"
-      data-bs-interval="5000"
+      data-bs-interval="5500"
     >
-      <div class="carousel-indicators">
-        {% for banner in banners %}
+      <div class="bev-carousel-wrapper carousel-wrapper">
+        {% if banners|length > 1 %}
           <button
+            class="bev-hero-nav bev-hero-nav--prev"
             type="button"
             data-bs-target="#heroCarousel"
-            data-bs-slide-to="{{ forloop.counter0 }}"
-            class="{% if forloop.first %}active{% endif %}"
-            aria-current="{% if forloop.first %}true{% else %}false{% endif %}"
-            aria-label="Slide {{ forloop.counter }}"
-          ></button>
-        {% endfor %}
-      </div>
+            data-bs-slide="prev"
+            aria-label="Banner anterior"
+          >
+            <svg
+              class="bev-hero-svg"
+              width="26"
+              height="26"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+          </button>
+        {% endif %}
 
-      <div class="carousel-inner">
-        {% for banner in banners %}
-          <div class="carousel-item bev-slide{% if forloop.first %} active{% endif %}{% if banner.titulo or banner.descripcion or banner.texto_boton and banner.archivo_pdf or banner.texto_boton and banner.enlace_url %} has-caption{% endif %}">
-            <img
-              src="{{ banner.imagen.url }}"
-              alt="{{ banner.titulo|default:'' }}"
-              class="bev-slide-bg"
-              loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
-              fetchpriority="{% if forloop.first %}high{% else %}auto{% endif %}"
-              decoding="{% if forloop.first %}sync{% else %}async{% endif %}"
-            />
-            {% if banner.titulo or banner.descripcion or banner.texto_boton and banner.archivo_pdf or banner.texto_boton and banner.enlace_url %}
-              <div class="bev-hero-card">
-                {% if banner.titulo %}
-                  <h2 class="bev-hero-card__title">{{ banner.titulo }}</h2>
-                {% endif %}
-                {% if banner.descripcion %}
-                  <p class="bev-hero-card__subtitle">{{ banner.descripcion }}</p>
-                {% endif %}
-                {% if banner.texto_boton and banner.archivo_pdf %}
-                  <a href="{{ banner.archivo_pdf.url }}" class="bev-hero-card__cta" download>
-                    <span>{{ banner.texto_boton }}</span>
-                    <span class="bev-hero-card__arrow" aria-hidden="true">→</span>
-                  </a>
-                {% elif banner.texto_boton and banner.enlace_url %}
-                  <a href="{{ banner.enlace_url }}" class="bev-hero-card__cta">
-                    <span>{{ banner.texto_boton }}</span>
-                    <span class="bev-hero-card__arrow" aria-hidden="true">→</span>
-                  </a>
+        <div class="bev-carousel-stage">
+          <div class="carousel-inner">
+            {% for banner in banners %}
+              {% with has_cta=banner.archivo_pdf|default:banner.enlace_url %}
+              <div class="carousel-item bev-slide{% if forloop.first %} active{% endif %}{% if banner.titulo or banner.descripcion or banner.texto_boton and has_cta %} has-caption{% endif %}">
+                <div class="bev-slide-media">
+                  <img
+                    src="{{ banner.imagen.url }}"
+                    alt="{{ banner.titulo|default:'Banner editorial Bajo el Volcán' }}"
+                    class="bev-slide-bg"
+                    loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+                    fetchpriority="{% if forloop.first %}high{% else %}auto{% endif %}"
+                    decoding="{% if forloop.first %}sync{% else %}async{% endif %}"
+                  />
+                </div>
+
+                {% if banner.titulo or banner.descripcion or banner.texto_boton and has_cta %}
+                  <div class="bev-hero-card">
+                    {% if banner.titulo %}
+                      <h2 class="bev-hero-card__title">{{ banner.titulo }}</h2>
+                    {% endif %}
+                    {% if banner.descripcion %}
+                      <p class="bev-hero-card__subtitle">{{ banner.descripcion }}</p>
+                    {% endif %}
+                    {% if banner.texto_boton and banner.archivo_pdf %}
+                      <a href="{{ banner.archivo_pdf.url }}" class="bev-hero-card__cta" download>
+                        <span>{{ banner.texto_boton }}</span>
+                        <span class="bev-hero-card__arrow" aria-hidden="true">→</span>
+                      </a>
+                    {% elif banner.texto_boton and banner.enlace_url %}
+                      <a href="{{ banner.enlace_url }}" class="bev-hero-card__cta" target="_blank" rel="noopener noreferrer">
+                        <span>{{ banner.texto_boton }}</span>
+                        <span class="bev-hero-card__arrow" aria-hidden="true">→</span>
+                      </a>
+                    {% endif %}
+                  </div>
                 {% endif %}
               </div>
-            {% endif %}
+              {% endwith %}
+            {% endfor %}
           </div>
-        {% endfor %}
+        </div>
+
+        {% if banners|length > 1 %}
+          <button
+            class="bev-hero-nav bev-hero-nav--next"
+            type="button"
+            data-bs-target="#heroCarousel"
+            data-bs-slide="next"
+            aria-label="Banner siguiente"
+          >
+            <svg
+              class="bev-hero-svg"
+              width="26"
+              height="26"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M9 18l6-6-6-6" />
+            </svg>
+          </button>
+        {% endif %}
       </div>
 
-      <button
-        class="carousel-control-prev bev-hero-nav bev-hero-nav--prev"
-        type="button"
-        data-bs-target="#heroCarousel"
-        data-bs-slide="prev"
-        aria-label="Anterior"
-      >
-        <span class="bev-hero-arrow" aria-hidden="true"></span>
-      </button>
-      <button
-        class="carousel-control-next bev-hero-nav bev-hero-nav--next"
-        type="button"
-        data-bs-target="#heroCarousel"
-        data-bs-slide="next"
-        aria-label="Siguiente"
-      >
-        <span class="bev-hero-arrow" aria-hidden="true"></span>
-      </button>
+      {% if banners|length > 1 %}
+        <div class="carousel-indicators">
+          {% for banner in banners %}
+            <button
+              type="button"
+              data-bs-target="#heroCarousel"
+              data-bs-slide-to="{{ forloop.counter0 }}"
+              class="{% if forloop.first %}active{% endif %}"
+              aria-current="{% if forloop.first %}true{% else %}false{% endif %}"
+              aria-label="Ir al banner {{ forloop.counter }}"
+            ></button>
+          {% endfor %}
+        </div>
+      {% endif %}
     </div>
   </div>
 </section>
