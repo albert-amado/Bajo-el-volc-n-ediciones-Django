@@ -2,7 +2,7 @@
 {% load static %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'contacto/css/contacto.css' %}?v=headers1" />
+<link rel="stylesheet" href="{% static 'contacto/css/contacto.css' %}?v=contacto2" />
 {% endblock %}
 
 {% block title %}Contacto{% endblock %}
@@ -36,65 +36,93 @@
         <hr class="bev-contact-divider" />
 
         <ul class="list-unstyled bev-contact-list m-0">
-          <li class="bev-contact-channel bev-contact-channel--whatsapp">
-            <div class="bev-contact-icon" aria-hidden="true">
-              <i class="bi bi-whatsapp"></i>
-            </div>
-            <div class="bev-contact-channel__body">
-              <span class="bev-contact-label">WhatsApp</span>
-              <a
-                href="https://wa.me/573144559506"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="bev-contact-value"
-              >
-                +57 314 455 9506
-              </a>
-            </div>
+          <li class="bev-contact-channel-item">
+            <a
+              href="https://wa.me/573144559506?text=Hola%2C%20me%20gustar%C3%ADa%20hacer%20una%20consulta%20a%20Bajo%20el%20Volc%C3%A1n%20Ediciones."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="bev-contact-channel bev-contact-channel--link bev-contact-channel--whatsapp"
+            >
+              <span class="bev-contact-icon" aria-hidden="true">
+                <svg class="bev-contact-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9z" />
+                  <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
+                </svg>
+              </span>
+              <span class="bev-contact-channel__body">
+                <span class="bev-contact-label">WhatsApp</span>
+                <span class="bev-contact-value">+57 314 455 9506</span>
+              </span>
+            </a>
           </li>
 
-          <li class="bev-contact-channel">
-            <div class="bev-contact-icon" aria-hidden="true">
-              <i class="bi bi-envelope"></i>
-            </div>
-            <div class="bev-contact-channel__body">
-              <span class="bev-contact-label">Correo</span>
-              <a
-                href="mailto:bajoelvolcane@gmail.com"
-                class="bev-contact-value"
-              >
-                bajoelvolcane@gmail.com
-              </a>
-            </div>
+          <li class="bev-contact-channel bev-contact-channel--email-row">
+            <a
+              href="mailto:bajoelvolcane@gmail.com?subject=Consulta%20-%20Bajo%20el%20Volc%C3%A1n%20Ediciones"
+              class="bev-contact-channel__main"
+            >
+              <span class="bev-contact-icon" aria-hidden="true">
+                <svg class="bev-contact-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+              </span>
+              <span class="bev-contact-channel__body">
+                <span class="bev-contact-label">Correo</span>
+                <span class="bev-contact-value">bajoelvolcane@gmail.com</span>
+              </span>
+            </a>
+            <button
+              type="button"
+              class="bev-copy-btn js-copy-email"
+              data-copy-text="bajoelvolcane@gmail.com"
+              aria-label="Copiar correo bajoelvolcane@gmail.com"
+            >
+              <svg class="bev-copy-btn__icon bev-copy-btn__icon--copy" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <svg class="bev-copy-btn__icon bev-copy-btn__icon--check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span class="js-copy-email-label">Copiar</span>
+            </button>
           </li>
 
-          <li class="bev-contact-channel">
-            <div class="bev-contact-icon" aria-hidden="true">
-              <i class="bi bi-instagram"></i>
-            </div>
-            <div class="bev-contact-channel__body">
-              <span class="bev-contact-label">Instagram</span>
-              <a
-                href="https://www.instagram.com/bajoelvolcane"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="bev-contact-value"
-              >
-                @bajoelvolcane
-              </a>
-            </div>
+          <li class="bev-contact-channel-item">
+            <a
+              href="https://www.instagram.com/bajoelvolcane"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="bev-contact-channel bev-contact-channel--link"
+            >
+              <span class="bev-contact-icon" aria-hidden="true">
+                <svg class="bev-contact-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                </svg>
+              </span>
+              <span class="bev-contact-channel__body">
+                <span class="bev-contact-label">Instagram</span>
+                <span class="bev-contact-value">@bajoelvolcane</span>
+              </span>
+            </a>
           </li>
 
-          <li class="bev-contact-channel">
-            <div class="bev-contact-icon" aria-hidden="true">
-              <i class="bi bi-geo-alt"></i>
-            </div>
-            <div class="bev-contact-channel__body">
+          <li class="bev-contact-channel bev-contact-channel--static">
+            <span class="bev-contact-icon" aria-hidden="true">
+              <svg class="bev-contact-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+            </span>
+            <span class="bev-contact-channel__body">
               <span class="bev-contact-label">Ubicación</span>
               <span class="bev-contact-value bev-contact-value--static">
                 Duitama, Boyacá — Colombia
               </span>
-            </div>
+            </span>
           </li>
         </ul>
 
@@ -218,20 +246,64 @@
                 <span class="bev-btn-submit__label">Enviar mensaje</span>
               </button>
             </div>
-
-            <div class="col-12 text-center mt-2">
-              <a
-                href="https://wa.me/573144559506"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="bev-contact-wa-link"
-              >
-                <i class="bi bi-whatsapp bev-contact-wa-link__icon" aria-hidden="true"></i>
-                <span>También puedes escribirnos por WhatsApp: +57 314 455 9506</span>
-              </a>
-            </div>
           </div>
         </form>
+
+        <div class="bev-direct-contact" aria-label="Canales de contacto directo">
+          <div class="bev-direct-contact__divider">
+            <span>O contáctanos directamente por:</span>
+          </div>
+
+          <div class="bev-direct-grid">
+            <a
+              href="https://wa.me/573144559506?text=Hola%2C%20me%20gustar%C3%ADa%20hacer%20una%20consulta%20a%20Bajo%20el%20Volc%C3%A1n%20Ediciones."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="bev-direct-btn bev-direct-btn--wa"
+            >
+              <svg class="bev-direct-btn__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9z" />
+                <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
+              </svg>
+              <span>WhatsApp</span>
+            </a>
+
+            <a
+              href="mailto:bajoelvolcane@gmail.com?subject=Consulta%20-%20Bajo%20el%20Volc%C3%A1n%20Ediciones"
+              class="bev-direct-btn"
+            >
+              <svg class="bev-direct-btn__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+              <span>Correo</span>
+            </a>
+
+            <a
+              href="tel:+573144559506"
+              class="bev-direct-btn"
+            >
+              <svg class="bev-direct-btn__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              <span>Llamar</span>
+            </a>
+
+            <a
+              href="https://www.instagram.com/bajoelvolcane"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="bev-direct-btn"
+            >
+              <svg class="bev-direct-btn__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+              <span>Instagram</span>
+            </a>
+          </div>
+        </div>
       </section>
     </div>
   </div>
@@ -239,5 +311,5 @@
 {% endblock %}
 
 {% block extra_js %}
-<script src="{% static 'contacto/js/contacto.js' %}?v=contacto1" defer></script>
+<script src="{% static 'contacto/js/contacto.js' %}?v=contacto2" defer></script>
 {% endblock %}

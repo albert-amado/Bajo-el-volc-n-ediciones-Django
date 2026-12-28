@@ -183,11 +183,13 @@
   --a11y-focus-ring:    var(--brand-accent);
 
   /* --- TOPBAR --- */
-  --topbar-bg:     var(--pr-gray-1500); /* #182B3A */
-  --topbar-text:   var(--pr-white);     /* #FFFFFF */
-  --topbar-muted:  var(--pr-gray-200);  /* #E5E5E5 */
-  --topbar-hover:  var(--pr-white);     /* #FFFFFF */
-  --topbar-border: var(--pr-black);     /* #000000 */
+  --topbar-bg:      var(--pr-gray-1500); /* #182B3A */
+  --topbar-text:    var(--pr-white);     /* #FFFFFF */
+  --topbar-muted:   rgba(255, 255, 255, 0.78);
+  --topbar-hover:   var(--pr-white);     /* #FFFFFF */
+  --topbar-accent:  #F26D67;             /* acento rojo de marca legible sobre topbar oscuro */
+  --topbar-divider: rgba(255, 255, 255, 0.18);
+  --topbar-border:  rgba(255, 255, 255, 0.12);
 
   /* --- NAVBAR --- */
   --navbar-text:      var(--pr-black);  /* #000000 */
@@ -270,11 +272,13 @@
   --a11y-focus-ring:    var(--brand-accent);
 
   /* --- TOPBAR --- */
-  --topbar-bg:     #0d0d0d; /* negro suave */
-  --topbar-text:   #f4f4f4; /* gris casi blanco */
-  --topbar-muted:  #a0a0a0; /* gris medio */
-  --topbar-hover:  #f4f4f4; /* gris casi blanco */
-  --topbar-border: #2e2e2e; /* gris oscuro */
+  --topbar-bg:      #0d0d0d; /* negro suave */
+  --topbar-text:    #f4f4f4; /* gris casi blanco */
+  --topbar-muted:   #b4b8c0; /* gris claro legible */
+  --topbar-hover:   #f4f4f4; /* gris casi blanco */
+  --topbar-accent:  #F26D67; /* acento rojo de marca legible en oscuro */
+  --topbar-divider: rgba(255, 255, 255, 0.16);
+  --topbar-border:  rgba(255, 255, 255, 0.08);
 
   /* --- NAVBAR --- */
   --navbar-text:      var(--text-primary); /* #f4f4f4 */
@@ -304,6 +308,11 @@
   --navbar-scrolled-bg:     var(--pr-black);
   --footer-bg:              var(--pr-black);
   --topbar-bg:              var(--pr-black);
+  --topbar-text:            var(--pr-white);
+  --topbar-muted:           var(--pr-white);
+  --topbar-hover:           #FFE600;
+  --topbar-accent:          #FFE600;
+  --topbar-divider:         var(--pr-white);
   --topbar-border:          var(--pr-white);
   --site-bg-image:          none;
   --bg-patron-volcan:       none;

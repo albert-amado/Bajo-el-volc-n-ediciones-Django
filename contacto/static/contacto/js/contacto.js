@@ -187,8 +187,74 @@ function inicializarFormularioContacto() {
   });
 }
 
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", inicializarFormularioContacto);
-} else {
+function copiarTextoAlPortapapeles(texto) {
+  if (navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard.writeText(texto);
+  }
+
+  return new Promise((resolve, reject) => {
+    const temp = document.createElement("textarea");
+    temp.value = texto;
+    temp.setAttribute("readonly", "");
+    temp.style.position = "fixed";
+    temp.style.opacity = "0";
+    document.body.appendChild(temp);
+    temp.select();
+    try {
+      const ok = document.execCommand("copy");
+      document.body.removeChild(temp);
+      if (ok) {
+        resolve();
+      } else {
+        reject(new Error("Copy failed"));
+      }
+    } catch (err) {
+      document.body.removeChild(temp);
+      reject(err);
+    }
+  });
+}
+
+function inicializarCopiarCorreo() {
+  const botones = document.querySelectorAll(".js-copy-email");
+  if (!botones.length) return;
+
+  for (const btn of botones) {
+    let resetTimer = null;
+
+    btn.addEventListener("click", () => {
+      const texto = btn.dataset.copyText || "";
+      if (!texto) return;
+
+      const labelEl = btn.querySelector(".js-copy-email-label");
+
+      copiarTextoAlPortapapeles(texto)
+        .then(() => {
+          btn.classList.add("is-copied");
+          if (labelEl) labelEl.textContent = "Copiado";
+          btn.setAttribute("aria-label", `Correo ${texto} copiado al portapapeles`);
+
+          if (resetTimer) clearTimeout(resetTimer);
+          resetTimer = setTimeout(() => {
+            btn.classList.remove("is-copied");
+            if (labelEl) labelEl.textContent = "Copiar";
+            btn.setAttribute("aria-label", `Copiar correo ${texto}`);
+          }, 2200);
+        })
+        .catch(() => {
+          if (labelEl) labelEl.textContent = "Copiar";
+        });
+    });
+  }
+}
+
+function inicializarPaginaContacto() {
   inicializarFormularioContacto();
+  inicializarCopiarCorreo();
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", inicializarPaginaContacto);
+} else {
+  inicializarPaginaContacto();
 }
