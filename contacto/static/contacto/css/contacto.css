@@ -104,21 +104,92 @@
   gap: 0.45rem;
 }
 
+.bev-contact-channel-item {
+  width: 100%;
+}
+
 .bev-contact-channel {
   display: flex;
   align-items: center;
   gap: 0.9rem;
+  width: 100%;
   padding: 0.65rem 0.75rem;
   border-radius: var(--radius-sm);
-  transition: background-color var(--duration-fast) var(--ease-editorial);
+  border: 1px solid transparent;
+  text-decoration: none;
+  color: inherit;
+  transition: background-color 180ms ease,
+    border-color 180ms ease;
 }
 
-.bev-contact-channel:hover {
+a.bev-contact-channel--link,
+a.bev-contact-channel--link:link,
+a.bev-contact-channel--link:visited {
+  color: var(--text-heading);
+  text-decoration: none;
+}
+
+.bev-contact-channel--link:hover,
+.bev-contact-channel--link:focus-visible {
   background-color: var(--bg-hover);
+  border-color: var(--hairline);
+  color: var(--text-heading);
+  text-decoration: none;
+}
+
+.bev-contact-channel--link:focus-visible {
+  outline: 2px solid var(--a11y-focus-ring);
+  outline-offset: 2px;
+}
+
+.bev-contact-channel--email-row {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.65rem;
+}
+
+.bev-contact-channel--email-row:hover {
+  background-color: var(--bg-hover);
+  border-color: var(--hairline);
+}
+
+a.bev-contact-channel__main,
+a.bev-contact-channel__main:link,
+a.bev-contact-channel__main:visited {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex: 1 1 170px;
+  min-width: 0;
+  text-decoration: none;
+  color: var(--text-heading);
+  border-radius: var(--radius-sm);
+}
+
+a.bev-contact-channel__main:hover,
+a.bev-contact-channel__main:focus-visible {
+  color: var(--text-heading);
+  text-decoration: none;
+}
+
+a.bev-contact-channel__main:focus-visible {
+  outline: 2px solid var(--a11y-focus-ring);
+  outline-offset: 2px;
 }
 
 .bev-contact-channel__body {
   min-width: 0;
+  display: block;
+}
+
+.bev-contact-icon svg,
+.bev-contact-svg {
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  min-height: 18px;
+  flex-shrink: 0;
+  display: block;
 }
 
 /* Insignias de iconos sobrias en reposo, acento sutil en hover */
@@ -133,18 +204,22 @@
   display: grid;
   place-items: center;
   font-size: 1.08rem;
-  transition: background-color var(--duration-fast) var(--ease-editorial),
-    border-color var(--duration-fast) var(--ease-editorial),
-    color var(--duration-fast) var(--ease-editorial);
+  transition: background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
 }
 
-.bev-contact-channel:hover .bev-contact-icon {
+.bev-contact-channel--link:hover .bev-contact-icon,
+.bev-contact-channel--link:focus-visible .bev-contact-icon,
+.bev-contact-channel__main:hover .bev-contact-icon,
+.bev-contact-channel__main:focus-visible .bev-contact-icon {
   background-color: var(--brand-accent-soft);
   border-color: var(--brand-accent);
   color: var(--brand-accent);
 }
 
-.bev-contact-channel--whatsapp:hover .bev-contact-icon {
+.bev-contact-channel--whatsapp:hover .bev-contact-icon,
+.bev-contact-channel--whatsapp:focus-visible .bev-contact-icon {
   background-color: var(--state-valid-bg);
   border-color: var(--wa-green-strong);
   color: var(--wa-green-strong);
@@ -161,36 +236,93 @@
   margin-bottom: 0.15rem;
 }
 
-.bev-contact-value,
-a.bev-contact-value,
-a.bev-contact-value:link,
-a.bev-contact-value:visited {
-  display: inline-block;
+.bev-contact-value {
+  display: block;
   font-family: var(--font-body);
-  font-size: 0.96rem;
+  font-size: 0.95rem;
   font-weight: 500;
   line-height: 1.4;
   color: var(--text-heading);
-  text-decoration: none;
   word-break: break-word;
-  transition: color var(--duration-fast) var(--ease-editorial);
+  transition: color 180ms ease;
 }
 
-a.bev-contact-value:hover,
-a.bev-contact-value:focus-visible {
+.bev-contact-channel--link:hover .bev-contact-value,
+.bev-contact-channel--link:focus-visible .bev-contact-value,
+.bev-contact-channel__main:hover .bev-contact-value,
+.bev-contact-channel__main:focus-visible .bev-contact-value {
   color: var(--brand-accent);
-  text-decoration: none;
 }
 
-.bev-contact-channel--whatsapp a.bev-contact-value:hover,
-.bev-contact-channel--whatsapp a.bev-contact-value:focus-visible {
+.bev-contact-channel--whatsapp:hover .bev-contact-value,
+.bev-contact-channel--whatsapp:focus-visible .bev-contact-value {
   color: var(--wa-green-strong);
 }
 
-a.bev-contact-value:focus-visible {
-  outline: 2px solid var(--brand-accent);
-  outline-offset: 2px;
+/* Botón discreto para copiar correo electrónico */
+.bev-copy-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+  padding: 0.2rem 0.5rem;
+  min-height: 28px;
   border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+  background-color: var(--bg-surface-card);
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+.bev-copy-btn svg,
+.bev-copy-btn__icon {
+  width: 14px;
+  height: 14px;
+  min-width: 14px;
+  min-height: 14px;
+  display: block;
+  flex-shrink: 0;
+}
+
+.bev-copy-btn .bev-copy-btn__icon--check {
+  display: none;
+}
+
+.bev-copy-btn:hover,
+.bev-copy-btn:focus-visible {
+  background-color: var(--bg-body);
+  border-color: var(--accent-subtle);
+  color: var(--text-heading);
+}
+
+.bev-copy-btn:focus-visible {
+  outline: 2px solid var(--a11y-focus-ring);
+  outline-offset: 2px;
+}
+
+.bev-copy-btn.is-copied {
+  background-color: var(--state-valid-bg);
+  border-color: var(--state-valid-border);
+  color: var(--state-valid);
+}
+
+.bev-copy-btn.is-copied .bev-copy-btn__icon--copy {
+  display: none;
+}
+
+.bev-copy-btn.is-copied .bev-copy-btn__icon--check {
+  display: block;
 }
 
 /* Bloque de horario de atención editorial */
@@ -413,41 +545,102 @@ a.bev-contact-value:focus-visible {
   transform: none;
 }
 
-/* Enlace secundario de WhatsApp */
-a.bev-contact-wa-link,
-a.bev-contact-wa-link:link,
-a.bev-contact-wa-link:visited {
+/* Bloque minimalista de canales directos debajo del botón de envío */
+.bev-direct-contact {
+  margin-top: 1.5rem;
+}
+
+.bev-direct-contact__divider {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.bev-direct-contact__divider::before,
+.bev-direct-contact__divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: var(--hairline);
+}
+
+.bev-direct-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.65rem;
+}
+
+a.bev-direct-btn,
+a.bev-direct-btn:link,
+a.bev-direct-btn:visited {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  flex-wrap: wrap;
   gap: 0.45rem;
-  padding: 0.55rem 0.95rem;
+  min-height: 42px;
+  padding: 0.55rem 0.75rem;
   border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+  background-color: var(--bg-body);
+  color: var(--text-heading);
   font-family: var(--font-body);
-  font-size: 0.88rem;
-  font-weight: 500;
-  color: var(--text-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
   text-decoration: none;
-  transition: background-color var(--duration-fast) var(--ease-editorial),
-    color var(--duration-fast) var(--ease-editorial);
+  white-space: nowrap;
+  transition: background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
 }
 
-.bev-contact-wa-link__icon {
-  color: var(--wa-green-strong);
-  font-size: 1.05rem;
+.bev-direct-btn svg,
+.bev-direct-btn__icon {
+  width: 16px;
+  height: 16px;
+  min-width: 16px;
+  min-height: 16px;
+  display: block;
   flex-shrink: 0;
+  color: var(--icon-badge-color);
+  transition: color 180ms ease;
 }
 
-a.bev-contact-wa-link:hover,
-a.bev-contact-wa-link:focus-visible {
+a.bev-direct-btn:hover,
+a.bev-direct-btn:focus-visible {
   background-color: var(--bg-hover);
+  border-color: var(--brand-accent);
   color: var(--text-heading);
   text-decoration: none;
 }
 
-a.bev-contact-wa-link:focus-visible {
-  outline: 2px solid var(--wa-green-strong);
+a.bev-direct-btn:hover .bev-direct-btn__icon,
+a.bev-direct-btn:focus-visible .bev-direct-btn__icon {
+  color: var(--brand-accent);
+}
+
+a.bev-direct-btn--wa:hover,
+a.bev-direct-btn--wa:focus-visible {
+  background-color: var(--state-valid-bg);
+  border-color: var(--wa-green-strong);
+  color: var(--text-heading);
+}
+
+a.bev-direct-btn--wa:hover .bev-direct-btn__icon,
+a.bev-direct-btn--wa:focus-visible .bev-direct-btn__icon {
+  color: var(--wa-green-strong);
+}
+
+a.bev-direct-btn:focus-visible {
+  outline: 2px solid var(--a11y-focus-ring);
   outline-offset: 2px;
 }
 
@@ -487,11 +680,27 @@ a.bev-contact-wa-link:focus-visible {
     min-height: 48px;
   }
 
-  a.bev-contact-wa-link,
-  a.bev-contact-wa-link:link,
-  a.bev-contact-wa-link:visited {
-    width: 100%;
+  .bev-direct-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.65rem;
+  }
+
+  a.bev-direct-btn,
+  a.bev-direct-btn:link,
+  a.bev-direct-btn:visited {
     min-height: 44px;
+    padding: 0.6rem 0.75rem;
+  }
+
+  .bev-copy-btn {
+    min-height: 36px;
+    padding: 0.35rem 0.65rem;
+  }
+}
+
+@media (max-width: 479.98px) {
+  .bev-contact-channel--email-row .bev-copy-btn {
+    margin-left: calc(42px + 0.9rem);
   }
 }
 
@@ -510,31 +719,58 @@ a.bev-contact-wa-link:focus-visible {
 [data-a11y-contrast="high"] .bev-contact-info,
 [data-a11y-contrast="high"] .bev-contact-form,
 [data-a11y-contrast="high"] .bev-contact-icon,
-[data-a11y-contrast="high"] .bev-form-input {
+[data-a11y-contrast="high"] .bev-form-input,
+[data-a11y-contrast="high"] a.bev-direct-btn,
+[data-a11y-contrast="high"] .bev-copy-btn {
   border-width: 2px;
+  border-color: var(--border-soft);
+}
+
+[data-a11y-contrast="high"] a.bev-direct-btn,
+[data-a11y-contrast="high"] a.bev-direct-btn:link,
+[data-a11y-contrast="high"] a.bev-direct-btn:visited,
+[data-a11y-contrast="high"] .bev-copy-btn {
+  background-color: var(--bg-surface-card);
+  color: var(--text-primary);
+}
+
+[data-a11y-contrast="high"] a.bev-direct-btn:hover,
+[data-a11y-contrast="high"] a.bev-direct-btn:focus-visible,
+[data-a11y-contrast="high"] .bev-copy-btn:hover,
+[data-a11y-contrast="high"] .bev-copy-btn:focus-visible {
+  background-color: var(--text-primary);
+  border-color: var(--text-primary);
+  color: var(--bg-body);
+}
+
+[data-a11y-contrast="high"] a.bev-direct-btn:hover .bev-direct-btn__icon,
+[data-a11y-contrast="high"] a.bev-direct-btn:focus-visible .bev-direct-btn__icon {
+  color: var(--bg-body);
 }
 
 [data-a11y-contrast="high"] .bev-btn-submit {
-  background-color: var(--pr-black);
-  border: 2px solid var(--pr-white);
-  color: var(--pr-white);
+  background-color: var(--bg-surface-card);
+  border: 2px solid var(--border-soft);
+  color: var(--text-primary);
 }
 
 [data-a11y-contrast="high"] .bev-btn-submit:hover:not(:disabled),
 [data-a11y-contrast="high"] .bev-btn-submit:focus-visible:not(:disabled) {
-  background-color: var(--pr-white);
-  border-color: var(--pr-white);
-  color: var(--pr-black);
+  background-color: var(--text-primary);
+  border-color: var(--text-primary);
+  color: var(--bg-body);
 }
 
 /* Reducción de movimiento */
 @media (prefers-reduced-motion: reduce) {
   .bev-contact-channel,
   .bev-contact-icon,
-  a.bev-contact-value,
+  .bev-contact-value,
+  .bev-copy-btn,
+  .bev-direct-btn,
+  .bev-direct-btn__icon,
   .bev-form-input,
-  .bev-btn-submit,
-  a.bev-contact-wa-link {
+  .bev-btn-submit {
     transition: none;
   }
 

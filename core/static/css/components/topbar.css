@@ -1,99 +1,198 @@
+/* ============================================
+   TOPBAR EDITORIAL MINIMALISTA (3 ZONAS)
+   ============================================ */
+
 .bev-topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
   background-color: var(--topbar-bg);
   border-bottom: 1px solid var(--topbar-border);
-  padding: 0.6rem 0.5rem;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  line-height: 1;
+  color: var(--topbar-muted);
 }
 
-.bev-topbar > .container-fluid {
+/* Misma alineación y ancho máximo que .bev-navbar-inner */
+.bev-topbar__inner {
+  width: 100%;
   max-width: var(--container-max);
   margin-inline: auto;
-  gap: 0.5rem;
+  padding-inline: var(--gutter-x);
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
 }
 
-.bev-topbar-info {
-  color: var(--topbar-muted);
-  font-size: 0.88rem;
-  letter-spacing: 0.04em;
+@media (min-width: 1200px) {
+  .bev-topbar__inner {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+  }
+}
+
+.bev-topbar__group {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  text-decoration: none;
-  transition: color var(--duration-fast) var(--ease-editorial);
-  padding: 0.25rem 0.15rem;
-  white-space: nowrap;
-}
-
-.bev-topbar-info:hover,
-.bev-topbar-link:hover {
-  color: var(--topbar-hover);
-}
-
-.bev-topbar-marca {
-  color: var(--topbar-text);
-  font-size: clamp(0.7rem, 0.62rem + 0.35vw, 0.85rem);
-  letter-spacing: clamp(0.12em, 0.35vw, 0.32em);
-  text-transform: uppercase;
-  text-align: center;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  gap: 0.65rem;
   min-width: 0;
 }
 
-.bev-topbar-link {
-  color: var(--topbar-muted);
-  font-size: 0.88rem;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.38rem;
-  transition: color var(--duration-fast) var(--ease-editorial);
-  padding: 0.25rem 0.15rem;
-  white-space: nowrap;
+.bev-topbar__left {
+  justify-content: flex-start;
+}
+
+.bev-topbar__right {
+  justify-content: flex-end;
+}
+
+/* Separador vertical discreto */
+.bev-topbar__sep {
+  display: inline-block;
+  width: 1px;
+  height: 12px;
+  background-color: var(--topbar-divider);
   flex-shrink: 0;
 }
 
+/* Íconos SVG uniformes de trazo fino */
+.bev-topbar__icon {
+  width: 14px;
+  height: 14px;
+  display: block;
+  flex-shrink: 0;
+}
+
+/* Enlaces de contacto (izquierda) */
+.bev-topbar__item,
+.bev-topbar__item:link,
+.bev-topbar__item:visited {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--topbar-muted);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  padding-block: 0.3rem;
+  transition: color 180ms ease;
+}
+
+.bev-topbar__item:hover,
+.bev-topbar__item:focus-visible {
+  color: var(--topbar-hover);
+  text-decoration: none;
+}
+
+/* Zona central editorial */
+.bev-topbar__center {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+  color: var(--topbar-text);
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.bev-topbar__center-icon {
+  opacity: 0.82;
+}
+
+.bev-topbar__tagline {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Redes y accesos rápidos (derecha) */
+.bev-topbar__action,
+.bev-topbar__action:link,
+.bev-topbar__action:visited {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.38rem;
+  color: var(--topbar-muted);
+  text-decoration: none;
+  font-style: normal;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  padding: 0.3rem 0.1rem;
+  transition: color 180ms ease;
+}
+
+.bev-topbar__action--icon {
+  min-width: 24px;
+  min-height: 24px;
+}
+
+.bev-topbar__action:hover,
+.bev-topbar__action:focus-visible {
+  color: var(--topbar-accent);
+  text-decoration: none;
+}
+
+.bev-topbar__item:focus-visible,
+.bev-topbar__action:focus-visible {
+  outline: 2px solid var(--a11y-focus-ring);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* Tablet (768px - 991px): oculta correo para conservar las 3 zonas equilibradas en 1 fila */
 @media (max-width: 991.98px) {
-  .bev-topbar {
-    padding: 0.35rem 0.5rem;
+  .bev-topbar__item--mail,
+  .bev-topbar__sep--mail {
+    display: none;
   }
 
-  .bev-topbar > .container-fluid {
-    flex-wrap: nowrap;
-    gap: 0.45rem;
-  }
-
-  .bev-topbar-mobile-actions {
-    flex-shrink: 0;
-  }
-
-  .bev-topbar-info,
-  .bev-topbar-link {
-    min-width: 34px;
-    min-height: 34px;
-    justify-content: center;
-    padding: 0.15rem 0.25rem;
-    font-size: 0.9rem;
+  .bev-topbar__tagline {
+    letter-spacing: 0.1em;
   }
 }
 
-@media (max-width: 575.98px) {
-  .bev-topbar {
-    padding: 0.25rem 0.35rem;
+/* Móvil (< 768px): 1 sola fila compacta con íconos esenciales bien espaciados */
+@media (max-width: 767.98px) {
+  .bev-topbar__inner {
+    min-height: 36px;
+    gap: 0.5rem;
   }
 
-  .bev-topbar-info,
-  .bev-topbar-link {
-    min-width: 32px;
-    min-height: 32px;
-    font-size: 0.88rem;
+  .bev-topbar__center,
+  .bev-topbar__label {
+    display: none;
   }
 
-  .bev-topbar-marca {
-    font-size: 0.64rem;
-    letter-spacing: 0.1em;
+  .bev-topbar__group {
+    gap: 0.35rem;
+  }
+
+  .bev-topbar__icon {
+    width: 15px;
+    height: 15px;
+  }
+
+  .bev-topbar__item,
+  .bev-topbar__action {
+    min-width: 34px;
+    min-height: 34px;
+    justify-content: center;
+    padding: 0.25rem;
+  }
+}
+
+/* Alto contraste */
+[data-a11y-contrast="high"] .bev-topbar {
+  border-bottom-width: 2px;
+}
+
+/* Reducción de movimiento */
+@media (prefers-reduced-motion: reduce) {
+  .bev-topbar__item,
+  .bev-topbar__action {
+    transition: none;
   }
 }
